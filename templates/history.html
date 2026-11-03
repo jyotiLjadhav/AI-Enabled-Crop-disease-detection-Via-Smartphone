@@ -1,15 +1,15 @@
 {% extends "import.html" %}
 {% block content %}
 
-<div style="min-height:100vh; padding:30px;">
+<div class="history-page" style="min-height:100vh; padding:30px;">
     <div class="container">
         <div class="d-flex justify-content-between align-items-end flex-wrap" style="gap:12px;">
             <div>
-                <h2 style="color:var(--text-color); font-weight:800; margin:0;">History Dashboard</h2>
-                <div style="color:#78909c; margin-top:6px;">Past predictions, images, and disease trends</div>
+                <h2 data-i18n="history_title" style="color:var(--text-color); font-weight:800; margin:0;">History Dashboard</h2>
+                <div data-i18n="history_subtitle" style="color:#68766F; margin-top:6px;">Past predictions, images, and disease trends</div>
             </div>
             <a href="{{ url_for('index') }}" class="btn btn-light btn-sm" style="font-weight:700;">
-                New Prediction
+                <span data-i18n="new_prediction">New Prediction</span>
             </a>
         </div>
 
@@ -17,10 +17,10 @@
             <div class="col-md-4 mb-3">
                 <div class="card shadow-sm" style="border-radius:12px; background:var(--card-bg); color:var(--text-color); border:1px solid var(--border-color);">
                     <div class="card-body">
-                        <div style="color:#607d8b; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
-                            Total Predictions
+                        <div style="color:#68766F; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
+                            <span data-i18n="total_predictions">Total Predictions</span>
                         </div>
-                        <div style="font-size:34px; font-weight:900; color:#4caf50; line-height:1.1; margin-top:6px;">
+                        <div style="font-size:34px; font-weight:900; color:#278653; line-height:1.1; margin-top:6px;">
                             {{ total }}
                         </div>
                     </div>
@@ -29,14 +29,14 @@
             <div class="col-md-4 mb-3">
                 <div class="card shadow-sm" style="border-radius:12px; background:var(--card-bg); color:var(--text-color); border:1px solid var(--border-color);">
                     <div class="card-body">
-                        <div style="color:#607d8b; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
-                            Most Common
+                        <div style="color:#68766F; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
+                            <span data-i18n="most_common">Most Common</span>
                         </div>
-                        <div style="font-size:24px; font-weight:900; color:#42a5f5; margin-top:10px;">
-                            {{ most_common or "-" }}
+                        <div style="font-size:24px; font-weight:900; color:#287A58; margin-top:10px;">
+                            <span data-disease-name>{{ most_common or "-" }}</span>
                         </div>
-                        <div style="color:#78909c; margin-top:4px; font-size:14px;">
-                            Based on stored history
+                        <div style="color:#68766F; margin-top:4px; font-size:14px;">
+                            <span data-i18n="based_on_history">Based on stored history</span>
                         </div>
                     </div>
                 </div>
@@ -44,18 +44,18 @@
             <div class="col-md-4 mb-3">
                 <div class="card shadow-sm" style="border-radius:12px; background:var(--card-bg); color:var(--text-color); border:1px solid var(--border-color);">
                     <div class="card-body">
-                        <div style="color:#607d8b; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
-                            Latest Prediction
+                        <div style="color:#68766F; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.6px;">
+                            <span data-i18n="latest_prediction">Latest Prediction</span>
                         </div>
                         <div style="font-size:16px; font-weight:800; color:var(--text-color); margin-top:10px;">
                             {% if items and items[0] %}
-                                {{ items[0].created_at }} ({{ items[0].disease }})
+                                {{ items[0].created_at }} (<span data-disease-name>{{ items[0].disease }}</span>)
                             {% else %}
                                 -
                             {% endif %}
                         </div>
-                        <div style="color:#78909c; margin-top:4px; font-size:14px;">
-                            Stored locally on this machine
+                        <div style="color:#68766F; margin-top:4px; font-size:14px;">
+                            <span data-i18n="stored_locally">Stored locally on this machine</span>
                         </div>
                     </div>
                 </div>
@@ -66,8 +66,8 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:10px;">
                     <div>
-                        <div style="font-weight:900; color:var(--text-color); font-size:18px;">Disease Trends</div>
-                        <div style="color:#607d8b; font-size:14px;">Daily counts (line chart)</div>
+                        <div data-i18n="disease_trends" style="font-weight:900; color:var(--text-color); font-size:18px;">Disease Trends</div>
+                        <div data-i18n="daily_counts" style="color:#68766F; font-size:14px;">Daily counts (line chart)</div>
                     </div>
                 </div>
                 <div style="margin-top:12px;">
@@ -79,13 +79,13 @@
         <div class="card shadow-lg" style="border-radius:14px; margin-top:18px; background:var(--card-bg); color:var(--text-color); border:1px solid var(--border-color);">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:10px;">
-                    <div style="font-weight:900; color:var(--text-color); font-size:18px;">Prediction Log</div>
+                    <div data-i18n="prediction_log" style="font-weight:900; color:var(--text-color); font-size:18px;">Prediction Log</div>
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                        <div style="color:#607d8b; font-size:14px;">Showing latest {{ items|length }} records</div>
+                        <div style="color:#68766F; font-size:14px;"><span data-i18n="showing_latest">Showing latest</span> {{ items|length }} <span data-i18n="records">records</span></div>
                         {% if items|length > 0 %}
-                            <form method="post" action="{{ url_for('history_clear') }}" style="margin:0;" onsubmit="return confirm('Delete ALL history records? This cannot be undone.');">
+                            <form method="post" action="{{ url_for('history_clear') }}" style="margin:0;" onsubmit="return confirm(window.agriT ? window.agriT('confirm_clear_history') : 'Delete ALL history records? This cannot be undone.');">
                                 <button type="submit" class="btn btn-sm btn-outline-danger" style="font-weight:800;">
-                                    Clear History
+                                    <span data-i18n="clear_history">Clear History</span>
                                 </button>
                             </form>
                         {% endif %}
@@ -96,18 +96,18 @@
                     <table class="table table-hover" style="margin:0;">
                         <thead>
                             <tr>
-                                <th style="white-space:nowrap; color:var(--text-color);">Date</th>
-                                <th style="color:var(--text-color);">Image</th>
-                                <th style="color:var(--text-color);">Disease</th>
-                                <th style="white-space:nowrap; color:var(--text-color);">Confidence</th>
-                                <th style="white-space:nowrap; color:var(--text-color);">Action</th>
+                                <th data-i18n="date" style="white-space:nowrap; color:var(--text-color);">Date</th>
+                                <th data-i18n="image" style="color:var(--text-color);">Image</th>
+                                <th data-i18n="disease" style="color:var(--text-color);">Disease</th>
+                                <th data-i18n="confidence" style="white-space:nowrap; color:var(--text-color);">Confidence</th>
+                                <th data-i18n="action" style="white-space:nowrap; color:var(--text-color);">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% if items|length == 0 %}
                                 <tr>
-                                    <td colspan="5" style="color:#78909c; padding:18px;">
-                                        No history yet. Run a prediction to start building your dashboard.
+                                    <td colspan="5" style="color:#68766F; padding:18px;">
+                                        <span data-i18n="no_history">No history yet. Run a prediction to start building your dashboard.</span>
                                     </td>
                                 </tr>
                             {% endif %}
@@ -122,7 +122,7 @@
                                             <img src="{{ row.image_url }}"
                                                  alt="Leaf"
                                                  style="width:54px; height:54px; border-radius:10px; object-fit:cover; border:1px solid var(--border-color);">
-                                            <span style="color:#42a5f5; font-weight:800;">View</span>
+                                            <span data-i18n="view" style="color:#287A58; font-weight:800;">View</span>
                                         </a>
                                     </td>
                                     <td style="font-weight:900; color:var(--text-color);">{{ row.disease }}</td>
@@ -138,9 +138,9 @@
                                             <a href="{{ url_for('download_report', pred_id=row.id) }}" class="btn btn-sm btn-info" style="font-weight:800; color:#fff;">
                                                 PDF
                                             </a>
-                                            <form method="post" action="{{ url_for('history_delete', pred_id=row.id) }}" style="margin:0;" onsubmit="return confirm('Delete this record?');">
+                                            <form method="post" action="{{ url_for('history_delete', pred_id=row.id) }}" style="margin:0;" onsubmit="return confirm(window.agriT ? window.agriT('confirm_delete_history') : 'Delete this record?');">
                                                 <button type="submit" class="btn btn-sm btn-danger" style="font-weight:800;">
-                                                    Delete
+                                                <span data-i18n="delete">Delete</span>
                                                 </button>
                                             </form>
                                         </div>
@@ -165,19 +165,35 @@
     if (!el || !payload) return;
 
     const ctx = el.getContext('2d');
+    const text = key => window.agriT ? window.agriT(key) : key;
 
     const hasAnyData = Array.isArray(payload.labels) && payload.labels.length > 0 &&
         Array.isArray(payload.datasets) && payload.datasets.some(ds => Array.isArray(ds.data) && ds.data.some(v => v > 0));
 
+    window.onAgriGuardLanguageChange = () => {
+        if (window.historyTrendChart && Array.isArray(window.historyTrendChart.data.datasets)) {
+            window.historyTrendChart.data.datasets[0].label = text('chart_daily_predictions');
+            window.historyTrendChart.update();
+        }
+        if (!hasAnyData) {
+            ctx.clearRect(0, 0, el.width, el.height);
+            ctx.fillText(text('chart_no_data'), 10, 24);
+        }
+    };
+
     if (!hasAnyData) {
         // Light placeholder when there is no history yet.
         ctx.font = "14px Segoe UI, sans-serif";
-        ctx.fillStyle = "#607d8b";
-        ctx.fillText("No trend data yet. Make a prediction to see the chart.", 10, 24);
+        ctx.fillStyle = "#68766F";
+        ctx.fillText(text('chart_no_data'), 10, 24);
         return;
     }
 
-    new Chart(ctx, {
+    if (Array.isArray(payload.datasets)) {
+        payload.datasets = payload.datasets.map(dataset => ({ ...dataset, label: text('chart_daily_predictions') }));
+    }
+
+    window.historyTrendChart = new Chart(ctx, {
         type: 'line',
         data: payload,
         options: {
@@ -200,6 +216,7 @@
             }
         }
     });
+
 })();
 </script>
 

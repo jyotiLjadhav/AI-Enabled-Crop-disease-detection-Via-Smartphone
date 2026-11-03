@@ -240,3 +240,316 @@ Processing Grad-CAM for 78b9b1a636b34649a1af887f0ad14a68_8b741acf9c3342ae.jpg ->
 2026-05-15 08:31:40.227076: Starting make_gradcam_heatmap for conv2d_1
 Heatmap generated. Max val: 3.085022035520524e-05
 Image saved to static/uploads\gradcam_03050be458ad492ea12a0bb206dceec5.jpg: True
+Validation: Organic pixel ratio for 9c727fea5f1e495e852c9afd5fb617ef_camera.jpg is 0.5081
+Processing Grad-CAM for 9c727fea5f1e495e852c9afd5fb617ef_camera.jpg -> gradcam_ac1ba524f044497ba5b41b5b460f40f5.jpg
+2026-05-20 21:07:18.936942: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.5898982130456716e-05
+Image saved to static/uploads\gradcam_ac1ba524f044497ba5b41b5b460f40f5.jpg: True
+Validation: Organic pixel ratio for e5adaef29055499fa65555a975c182d8_camera.jpg is 0.5081
+Processing Grad-CAM for e5adaef29055499fa65555a975c182d8_camera.jpg -> gradcam_9fd9aaf6c3bd4862b6489bfad2b0ff55.jpg
+2026-05-20 21:08:16.487994: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.5898982130456716e-05
+Image saved to static/uploads\gradcam_9fd9aaf6c3bd4862b6489bfad2b0ff55.jpg: True
+Validation: Organic pixel ratio for f71fefc7cd6c4b5ba68a8ceafe181cf9_camera.jpg is 0.4699
+Processing Grad-CAM for f71fefc7cd6c4b5ba68a8ceafe181cf9_camera.jpg -> gradcam_a78cf7651c1044dfa7abdc64c19c8f4f.jpg
+2026-05-20 21:08:37.343398: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.0002722459612414241
+Image saved to static/uploads\gradcam_a78cf7651c1044dfa7abdc64c19c8f4f.jpg: True
+Validation: Organic pixel ratio for ede7e3edfe044a09a9c610a82328b7f0_camera.jpg is 0.8265
+Processing Grad-CAM for ede7e3edfe044a09a9c610a82328b7f0_camera.jpg -> gradcam_8dec908f8a2f4ec292a6850152645a66.jpg
+2026-05-20 21:09:01.852521: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.2152937347870846e-14
+Image saved to static/uploads\gradcam_8dec908f8a2f4ec292a6850152645a66.jpg: True
+Validation: Organic pixel ratio for 6fdd27cbef594e35a1fa80af0e217e1d_camera.jpg is 0.7641
+Processing Grad-CAM for 6fdd27cbef594e35a1fa80af0e217e1d_camera.jpg -> gradcam_02f8e216ca6f462792cd5a0520f16f85.jpg
+2026-05-20 21:09:28.737306: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.0006803093128837645
+Image saved to static/uploads\gradcam_02f8e216ca6f462792cd5a0520f16f85.jpg: True
+Validation: Organic pixel ratio for c3ad05c1778e4583b29ce16a263cb34f_camera.jpg is 0.9872
+Processing Grad-CAM for c3ad05c1778e4583b29ce16a263cb34f_camera.jpg -> gradcam_67024f4217064528b30c201fd9b193cc.jpg
+2026-05-20 21:09:44.479033: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.0356263828725787e-06
+Image saved to static/uploads\gradcam_67024f4217064528b30c201fd9b193cc.jpg: True
+Validation: Organic pixel ratio for 6128747ab4e046a2b790b13c10246161_camera.jpg is 0.7540
+Processing Grad-CAM for 6128747ab4e046a2b790b13c10246161_camera.jpg -> gradcam_c9c85aecd5c34fb9abbee5081011839e.jpg
+2026-05-20 21:12:19.456650: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.753586133825593e-05
+Image saved to static/uploads\gradcam_c9c85aecd5c34fb9abbee5081011839e.jpg: True
+Validation: Organic pixel ratio for f739a31ef58f48a5a590adea2308eabb_camera.jpg is 0.9283
+Processing Grad-CAM for f739a31ef58f48a5a590adea2308eabb_camera.jpg -> gradcam_13fce7da74ef457dbac2eaccc54a871e.jpg
+2026-05-20 21:12:48.039025: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00013896540622226894
+Image saved to static/uploads\gradcam_13fce7da74ef457dbac2eaccc54a871e.jpg: True
+Validation: Organic pixel ratio for 0885051b82f444c69357e0705a2f83e1_camera.jpg is 0.6175
+Processing Grad-CAM for 0885051b82f444c69357e0705a2f83e1_camera.jpg -> gradcam_8d395da07fc04d5d8ac88cec1aca7b09.jpg
+2026-05-20 21:13:09.617061: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.8636278582562227e-06
+Image saved to static/uploads\gradcam_8d395da07fc04d5d8ac88cec1aca7b09.jpg: True
+Validation: Organic pixel ratio for ce47a03deb2d43c285f81849e0dde33c_camera.jpg is 0.1892
+Processing Grad-CAM for ce47a03deb2d43c285f81849e0dde33c_camera.jpg -> gradcam_719dfb124ba34aeeb4dde935b2671799.jpg
+2026-05-20 21:13:45.502503: Starting make_gradcam_heatmap for conv2d_1
+Error in make_gradcam_heatmap: 'float' object has no attribute 'numpy'
+Image saved to static/uploads\gradcam_719dfb124ba34aeeb4dde935b2671799.jpg: True
+Validation: Organic pixel ratio for 9c5c6a10b0464acfa78bdc97100b4a7e_camera.jpg is 0.8741
+Processing Grad-CAM for 9c5c6a10b0464acfa78bdc97100b4a7e_camera.jpg -> gradcam_80d621fd4777435faf42aea55cfd8ce1.jpg
+2026-05-20 21:14:05.692494: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00011311256093904376
+Image saved to static/uploads\gradcam_80d621fd4777435faf42aea55cfd8ce1.jpg: True
+Validation: Organic pixel ratio for ff2c45df1cb84370b0d6086ba565e8fd_camera.jpg is 0.9153
+Processing Grad-CAM for ff2c45df1cb84370b0d6086ba565e8fd_camera.jpg -> gradcam_c15ab1c37f964d92a7168aded37a60ab.jpg
+2026-05-20 21:14:22.029663: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00016440617037005723
+Image saved to static/uploads\gradcam_c15ab1c37f964d92a7168aded37a60ab.jpg: True
+Validation: Organic pixel ratio for 35c6ecaebbff4e9494272e9ce18a7422_camera.jpg is 0.9019
+Processing Grad-CAM for 35c6ecaebbff4e9494272e9ce18a7422_camera.jpg -> gradcam_1ef53242090844fabb6a65c5409f9617.jpg
+2026-05-20 21:14:42.241437: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 4.206476205581566e-06
+Image saved to static/uploads\gradcam_1ef53242090844fabb6a65c5409f9617.jpg: True
+Validation: Organic pixel ratio for 722fba5f231b4680be4752d8c60de7ed_camera.jpg is 0.8337
+Processing Grad-CAM for 722fba5f231b4680be4752d8c60de7ed_camera.jpg -> gradcam_a147cfa6bfc44a2285c2a441817fac16.jpg
+2026-05-20 21:15:05.011698: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 4.773524457657441e-12
+Image saved to static/uploads\gradcam_a147cfa6bfc44a2285c2a441817fac16.jpg: True
+Validation: Organic pixel ratio for 436969124e0f441f981f9eb2be4bbc84_8b741acf9c3342ae.jpg is 0.8007
+Processing Grad-CAM for 436969124e0f441f981f9eb2be4bbc84_8b741acf9c3342ae.jpg -> gradcam_ed083112730849c4bdb6bf2c777aaf04.jpg
+2026-05-21 09:47:00.106883: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.085022035520524e-05
+Image saved to static/uploads\gradcam_ed083112730849c4bdb6bf2c777aaf04.jpg: True
+Validation: Organic pixel ratio for 44bee12fc2c04aeb96db189931c90fd7_8b741acf9c3342ae.jpg is 0.8007
+Processing Grad-CAM for 44bee12fc2c04aeb96db189931c90fd7_8b741acf9c3342ae.jpg -> gradcam_cea5047219424283bd853fbb0f2c7d1e.jpg
+2026-05-21 10:02:36.982288: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.085022035520524e-05
+Image saved to static/uploads\gradcam_cea5047219424283bd853fbb0f2c7d1e.jpg: True
+Validation: Organic pixel ratio for a33df259edff4ff0bc4382d79de136be_OIP_1.webp is 0.8012
+Processing Grad-CAM for a33df259edff4ff0bc4382d79de136be_OIP_1.webp -> gradcam_c882c9e7d7ad4541af537ccdc9cbbcd6.jpg
+2026-11-02 12:41:51.710550: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.39352644371138e-08
+Image saved to static/uploads\gradcam_c882c9e7d7ad4541af537ccdc9cbbcd6.jpg: True
+Validation: Organic pixel ratio for 19e3422a21df418e95a428116d78c89a_OIP_4.webp is 0.9125
+Processing Grad-CAM for 19e3422a21df418e95a428116d78c89a_OIP_4.webp -> gradcam_4ca9960e39db405ebcedd9e8257b161a.jpg
+2026-11-02 12:42:14.365510: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.8327398467808962e-05
+Image saved to static/uploads\gradcam_4ca9960e39db405ebcedd9e8257b161a.jpg: True
+Validation: Organic pixel ratio for e659a0823db04284a5c4814391d7478d_94b78d183adc3b43.jpg is 0.9710
+Processing Grad-CAM for e659a0823db04284a5c4814391d7478d_94b78d183adc3b43.jpg -> gradcam_9fbb56dc712a430e9e02ec0b70c42eaa.jpg
+2026-11-02 12:51:42.968062: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.883049066644162e-05
+Image saved to static/uploads\gradcam_9fbb56dc712a430e9e02ec0b70c42eaa.jpg: True
+Validation: Organic pixel ratio for 3705ca415f294792b85db59736f74194_OIP_1.webp is 0.8012
+Processing Grad-CAM for 3705ca415f294792b85db59736f74194_OIP_1.webp -> gradcam_d7c8db5705f6474a866a2157ba3bcbec.jpg
+2026-11-02 12:51:56.182739: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.39352644371138e-08
+Image saved to static/uploads\gradcam_d7c8db5705f6474a866a2157ba3bcbec.jpg: True
+Validation: Organic pixel ratio for 86ceed332f2a41e6a0641ae08a8d2405_ddca2303c383d9b9.jpg is 0.7518
+Processing Grad-CAM for 86ceed332f2a41e6a0641ae08a8d2405_ddca2303c383d9b9.jpg -> gradcam_a3218b522ff74953bd3f9aa03d6819cc.jpg
+2026-11-02 12:52:09.556329: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.3500433851731941e-05
+Image saved to static/uploads\gradcam_a3218b522ff74953bd3f9aa03d6819cc.jpg: True
+Validation: Organic pixel ratio for f0df52f313c841378dad30103da05634_camera.jpg is 0.5342
+Processing Grad-CAM for f0df52f313c841378dad30103da05634_camera.jpg -> gradcam_d4c73d1b4e32449bb94a7a21ab883d5c.jpg
+2026-11-02 13:16:25.353014: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.2963936569576617e-05
+Image saved to static/uploads\gradcam_d4c73d1b4e32449bb94a7a21ab883d5c.jpg: True
+Validation: Organic pixel ratio for dd6774d9763948278de3a4eef7d71ee1_camera.jpg is 0.9567
+Processing Grad-CAM for dd6774d9763948278de3a4eef7d71ee1_camera.jpg -> gradcam_2d6c5e20568a49ac93620b900b80a7fe.jpg
+2026-11-02 13:16:50.086936: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.4053728086291812e-06
+Image saved to static/uploads\gradcam_2d6c5e20568a49ac93620b900b80a7fe.jpg: True
+Validation: Organic pixel ratio for 998acbb62e144bc2acef30c4032afb2d_camera.jpg is 0.9518
+Processing Grad-CAM for 998acbb62e144bc2acef30c4032afb2d_camera.jpg -> gradcam_f8e3e432c095426b86bc4e56c9ca7f92.jpg
+2026-11-02 13:17:05.673066: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 7.053407671264722e-07
+Image saved to static/uploads\gradcam_f8e3e432c095426b86bc4e56c9ca7f92.jpg: True
+Validation: Organic pixel ratio for 2e53981751ea4ea9a1ac433fef372881_camera.jpg is 0.9518
+Processing Grad-CAM for 2e53981751ea4ea9a1ac433fef372881_camera.jpg -> gradcam_7300623f8fa8473c8d66171ab71d56bc.jpg
+2026-11-02 13:17:12.444727: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 7.053407671264722e-07
+Image saved to static/uploads\gradcam_7300623f8fa8473c8d66171ab71d56bc.jpg: True
+Validation: Organic pixel ratio for 9ff39160b2bc4bdb914cbe4f81e5afd6_camera.jpg is 0.3930
+Processing Grad-CAM for 9ff39160b2bc4bdb914cbe4f81e5afd6_camera.jpg -> gradcam_28a8c5c07f46469eb9ff4ed0651190d9.jpg
+2026-11-02 13:17:27.904838: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.2619901756115723e-06
+Image saved to static/uploads\gradcam_28a8c5c07f46469eb9ff4ed0651190d9.jpg: True
+Validation: Organic pixel ratio for c58976863bed42f6ba87a82158fe2f9b_camera.jpg is 0.4667
+Processing Grad-CAM for c58976863bed42f6ba87a82158fe2f9b_camera.jpg -> gradcam_3eca034efdb04a08adc95d29c4f9d8bd.jpg
+2026-11-02 13:17:50.348365: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.8891610782011412e-05
+Image saved to static/uploads\gradcam_3eca034efdb04a08adc95d29c4f9d8bd.jpg: True
+Validation: Organic pixel ratio for 2c56b10a710246bb935f0fe4b9c25608_camera.jpg is 0.5245
+Processing Grad-CAM for 2c56b10a710246bb935f0fe4b9c25608_camera.jpg -> gradcam_cbb5f285a5804c1eb20110d95a551209.jpg
+2026-11-02 13:18:10.082770: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.284787913391483e-06
+Image saved to static/uploads\gradcam_cbb5f285a5804c1eb20110d95a551209.jpg: True
+Validation: Organic pixel ratio for 69b06efdbee943f0b4af118d20f7a103_camera.jpg is 0.7646
+Processing Grad-CAM for 69b06efdbee943f0b4af118d20f7a103_camera.jpg -> gradcam_d438aca467f04a9da50a756e70148ca7.jpg
+2026-11-02 13:18:32.688277: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00032759044552221894
+Image saved to static/uploads\gradcam_d438aca467f04a9da50a756e70148ca7.jpg: True
+Validation: Organic pixel ratio for 1f86ef70cecc4a5a8a4bf1395135fbb9_camera.jpg is 0.7514
+Processing Grad-CAM for 1f86ef70cecc4a5a8a4bf1395135fbb9_camera.jpg -> gradcam_4289998b97c741fba5e58fbc586351b7.jpg
+2026-11-02 13:18:53.736291: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.0009349161409772933
+Image saved to static/uploads\gradcam_4289998b97c741fba5e58fbc586351b7.jpg: True
+Validation: Organic pixel ratio for 6cd467c7dcd8452183d3bf2cf5c7a38a_camera.jpg is 0.5919
+Processing Grad-CAM for 6cd467c7dcd8452183d3bf2cf5c7a38a_camera.jpg -> gradcam_01cd82ae501e4083845335166251127d.jpg
+2026-11-02 13:19:35.263799: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.657707591424696e-05
+Image saved to static/uploads\gradcam_01cd82ae501e4083845335166251127d.jpg: True
+Validation: Organic pixel ratio for 827df164575348468fffce18381cff5f_camera.jpg is 0.9971
+Processing Grad-CAM for 827df164575348468fffce18381cff5f_camera.jpg -> gradcam_da71a804ab954f3ea629a9d881c0519c.jpg
+2026-11-02 13:19:56.990347: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00012395117664709687
+Image saved to static/uploads\gradcam_da71a804ab954f3ea629a9d881c0519c.jpg: True
+Validation: Organic pixel ratio for 6f322388cfbd48aab04fa7fdecc51244_camera.jpg is 0.9847
+Processing Grad-CAM for 6f322388cfbd48aab04fa7fdecc51244_camera.jpg -> gradcam_3e33b1528a76461f968e254ce27a9e6e.jpg
+2026-11-02 13:21:10.144929: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.4128560198732885e-06
+Image saved to static/uploads\gradcam_3e33b1528a76461f968e254ce27a9e6e.jpg: True
+Validation: Organic pixel ratio for 1a8c4c3e0df64e4dbfb724008d00e2eb_camera.jpg is 0.8980
+Processing Grad-CAM for 1a8c4c3e0df64e4dbfb724008d00e2eb_camera.jpg -> gradcam_d7ea472d42b94a268dec5396366900c2.jpg
+2026-11-02 13:21:28.082305: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 5.631499152514152e-05
+Image saved to static/uploads\gradcam_d7ea472d42b94a268dec5396366900c2.jpg: True
+Validation: Organic pixel ratio for c22e1e210490462291d21d011c7b25e6_8e4c2456576bb52b.jpg is 0.8111
+Processing Grad-CAM for c22e1e210490462291d21d011c7b25e6_8e4c2456576bb52b.jpg -> gradcam_ddee86de2cb846709fe66716b106b710.jpg
+2026-11-02 18:08:13.868080: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.0442475943127647e-05
+Image saved to static/uploads\gradcam_ddee86de2cb846709fe66716b106b710.jpg: True
+Validation: Organic pixel ratio for 67f3695ff53b44c89a12469bf46fdbd7_camera.jpg is 0.5490
+Processing Grad-CAM for 67f3695ff53b44c89a12469bf46fdbd7_camera.jpg -> gradcam_6efaa84a0ac4445eba5c32e270083b2d.jpg
+2026-11-02 18:11:00.970717: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00013765650510322303
+Image saved to static/uploads\gradcam_6efaa84a0ac4445eba5c32e270083b2d.jpg: True
+Validation: Organic pixel ratio for 8d37304fca68433a92ea8f4723081778_8e4c2456576bb52b.jpg is 0.8111
+Processing Grad-CAM for 8d37304fca68433a92ea8f4723081778_8e4c2456576bb52b.jpg -> gradcam_133bffcd5ddc43af936bae0496fd8952.jpg
+2026-11-02 18:13:15.610128: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.0442475943127647e-05
+Image saved to static/uploads\gradcam_133bffcd5ddc43af936bae0496fd8952.jpg: True
+Validation: Organic pixel ratio for af941e434a5344ad8ecf380e0507896b_9ac3c5851b3d75c2.jpg is 0.9817
+Processing Grad-CAM for af941e434a5344ad8ecf380e0507896b_9ac3c5851b3d75c2.jpg -> gradcam_252919aaf68746008108acdce08036ed.jpg
+2026-11-02 18:14:17.239548: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 9.418071567779407e-05
+Image saved to static/uploads\gradcam_252919aaf68746008108acdce08036ed.jpg: True
+Validation: Organic pixel ratio for de562151951e4292b6308f411440d3a1_9ac3c5851b3d75c2.jpg is 0.9817
+Processing Grad-CAM for de562151951e4292b6308f411440d3a1_9ac3c5851b3d75c2.jpg -> gradcam_986b3ccdf6db4bf583c866f3ac144dbf.jpg
+2026-11-02 18:14:37.062189: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 9.418071567779407e-05
+Image saved to static/uploads\gradcam_986b3ccdf6db4bf583c866f3ac144dbf.jpg: True
+Validation: Organic pixel ratio for 8fa8725d54084be9b692008b1c8eb22a_8e4c2456576bb52b.jpg is 0.8111
+Validation: Organic pixel ratio for 629f7f82e7e548fa814e655553758356_8e4c2456576bb52b.jpg is 0.8111
+Validation: Organic pixel ratio for f4f50e53fcb84770ac8c7412b8ad3a90_9ac3c5851b3d75c2.jpg is 0.9817
+Validation: Organic pixel ratio for 9300625306cf48afb722c03069ea66ce_OIP_4.webp is 0.9125
+Validation: Organic pixel ratio for 08c75d8185b144048320f87e442f86dd_OIP_4.webp is 0.9125
+Validation: Organic pixel ratio for 1ff9dba435934afd8a20a0f56b3df9e4_OIP_4.webp is 0.9125
+Validation: Organic pixel ratio for 8ea00c5f6a7e49d09d6406b261b7298f_8f0d749f8cc01b3e.jpg is 0.9880
+Validation: Organic pixel ratio for 24d3ae8bbe5040f69d8606299b90295c_OIP.jpg is 0.7670
+Validation: Organic pixel ratio for bcac58c23afb4a209996d01bd41d44b6_OIP_1.webp is 0.8012
+Processing Grad-CAM for bcac58c23afb4a209996d01bd41d44b6_OIP_1.webp -> gradcam_a128ba89de0e4e4798caee255a19c345.jpg
+2026-11-03 15:00:54.162007: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.39352644371138e-08
+Image saved to static/uploads\gradcam_a128ba89de0e4e4798caee255a19c345.jpg: True
+Validation: Organic pixel ratio for 7edadddab6514c67ad71d0f72ba3cc62_8e4c2456576bb52b.jpg is 0.8111
+Processing Grad-CAM for 7edadddab6514c67ad71d0f72ba3cc62_8e4c2456576bb52b.jpg -> gradcam_bc25ab88601f45f2ae9d92e6da2b042b.jpg
+2026-11-03 15:02:32.518864: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.0442475943127647e-05
+Image saved to static/uploads\gradcam_bc25ab88601f45f2ae9d92e6da2b042b.jpg: True
+Validation: Organic pixel ratio for 480318623ea942feb9642ff9edadc740_OIP_4.webp is 0.9125
+Processing Grad-CAM for 480318623ea942feb9642ff9edadc740_OIP_4.webp -> gradcam_33c79179c1a643f7891b59444de7a99f.jpg
+2026-11-03 15:03:22.027778: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.8327398467808962e-05
+Image saved to static/uploads\gradcam_33c79179c1a643f7891b59444de7a99f.jpg: True
+Validation: Organic pixel ratio for 6f221bb445094bc1bc52bb4aa5de8674_8f0d749f8cc01b3e.jpg is 0.9880
+Processing Grad-CAM for 6f221bb445094bc1bc52bb4aa5de8674_8f0d749f8cc01b3e.jpg -> gradcam_7c3fe4a541284734a474b5099d098b5b.jpg
+2026-11-03 15:03:35.237895: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00011501906556077302
+Image saved to static/uploads\gradcam_7c3fe4a541284734a474b5099d098b5b.jpg: True
+Validation: Organic pixel ratio for 39afadc6fc7c4c629576c68d743675ea_OIP.jpg is 0.7670
+Processing Grad-CAM for 39afadc6fc7c4c629576c68d743675ea_OIP.jpg -> gradcam_b2a03936d8b147589c5f0e28ab8a06c4.jpg
+2026-11-03 15:08:39.212180: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_b2a03936d8b147589c5f0e28ab8a06c4.jpg: True
+Validation: Organic pixel ratio for ec080bd93fed40d5897de720eadc2c5d_OIP_1.webp is 0.8012
+Processing Grad-CAM for ec080bd93fed40d5897de720eadc2c5d_OIP_1.webp -> gradcam_861b36213ba041e7928684ec9467a7ba.jpg
+2026-11-03 15:10:08.555380: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.39352644371138e-08
+Image saved to static/uploads\gradcam_861b36213ba041e7928684ec9467a7ba.jpg: True
+Validation: Organic pixel ratio for 50d89174509c4a7b84687122cdd7495d_OIP_1.webp is 0.8012
+Processing Grad-CAM for 50d89174509c4a7b84687122cdd7495d_OIP_1.webp -> gradcam_923757b5839d49909083c6e6469ff1ac.jpg
+2026-11-03 15:16:46.114761: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.39352644371138e-08
+Image saved to static/uploads\gradcam_923757b5839d49909083c6e6469ff1ac.jpg: True
+Validation: Organic pixel ratio for bbbc1ea811854709916565d5d14897f1_8f0d749f8cc01b3e.jpg is 0.9880
+Processing Grad-CAM for bbbc1ea811854709916565d5d14897f1_8f0d749f8cc01b3e.jpg -> gradcam_c948dd1ebabf4cfcb2665306eafc9bc0.jpg
+2026-11-03 15:17:21.587981: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00011501906556077302
+Image saved to static/uploads\gradcam_c948dd1ebabf4cfcb2665306eafc9bc0.jpg: True
+Validation: Organic pixel ratio for bf08f876877e4dbbbf22dacf25443997_8d8185d0d995bdb9.jpg is 0.9800
+Processing Grad-CAM for bf08f876877e4dbbbf22dacf25443997_8d8185d0d995bdb9.jpg -> gradcam_8cd01eaa14f548baa2a4181e16d76c26.jpg
+2026-11-03 15:17:42.996181: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 4.891119260719279e-07
+Image saved to static/uploads\gradcam_8cd01eaa14f548baa2a4181e16d76c26.jpg: True
+Validation: Organic pixel ratio for 70c3ffffc16d465f87b9183ccc99d07d_158772.jpg is 0.7670
+Processing Grad-CAM for 70c3ffffc16d465f87b9183ccc99d07d_158772.jpg -> gradcam_dcc80d568a69493983d4cff5c2eab4ce.jpg
+2026-11-03 15:41:59.971573: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_dcc80d568a69493983d4cff5c2eab4ce.jpg: True
+Validation: Organic pixel ratio for 680c912de5e5426b839530fcd9a43150_8e4c2456576bb52b.jpg is 0.8111
+Processing Grad-CAM for 680c912de5e5426b839530fcd9a43150_8e4c2456576bb52b.jpg -> gradcam_9f0039d1474640709a32d97873440a85.jpg
+2026-11-03 15:53:43.985872: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.0442475943127647e-05
+Image saved to static/uploads\gradcam_9f0039d1474640709a32d97873440a85.jpg: True
+Validation: Organic pixel ratio for 748d3b86c6aa4a3f8fa082254c714e9b_OIP.jpg is 0.7670
+Processing Grad-CAM for 748d3b86c6aa4a3f8fa082254c714e9b_OIP.jpg -> gradcam_f7cf7fa952644da19fc9b6da4b6517ee.jpg
+2026-11-03 15:54:34.317670: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_f7cf7fa952644da19fc9b6da4b6517ee.jpg: True
+Validation: Organic pixel ratio for 40aa78b5349440b28496e3d08e7beb10_OIP.jpg is 0.7670
+Processing Grad-CAM for 40aa78b5349440b28496e3d08e7beb10_OIP.jpg -> gradcam_334c244120784c858c1b99c987888ff5.jpg
+2026-11-03 15:57:48.570957: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_334c244120784c858c1b99c987888ff5.jpg: True
+Validation: Organic pixel ratio for 5138f1f1b68345e59bd5af4339c4b439_OIP.jpg is 0.7670
+Processing Grad-CAM for 5138f1f1b68345e59bd5af4339c4b439_OIP.jpg -> gradcam_07bbca145032400f9aa9a3e2c7fea336.jpg
+2026-11-03 15:58:28.642779: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_07bbca145032400f9aa9a3e2c7fea336.jpg: True
+Validation: Organic pixel ratio for 8beceed83a6e49e08faebbff5af109d4_OIP_4.webp is 0.9125
+Processing Grad-CAM for 8beceed83a6e49e08faebbff5af109d4_OIP_4.webp -> gradcam_6a5fde6cbc6e4ac68ce1cee4b8b0ca52.jpg
+2026-11-03 16:04:01.016916: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 2.8327398467808962e-05
+Image saved to static/uploads\gradcam_6a5fde6cbc6e4ac68ce1cee4b8b0ca52.jpg: True
+Validation: Organic pixel ratio for 3587966508524883baa53b51e5da6340_OIP.jpg is 0.7670
+Processing Grad-CAM for 3587966508524883baa53b51e5da6340_OIP.jpg -> gradcam_3ce3f10789b346be93c34f129d0dbdc5.jpg
+2026-11-03 16:19:29.138979: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 1.1151284340371603e-08
+Image saved to static/uploads\gradcam_3ce3f10789b346be93c34f129d0dbdc5.jpg: True
+Validation: Organic pixel ratio for e2f554088f0447a99e1be33ff5309f1e_camera.jpg is 0.9103
+Processing Grad-CAM for e2f554088f0447a99e1be33ff5309f1e_camera.jpg -> gradcam_66b8d818a129435fb0dfed3b98251627.jpg
+2026-11-03 16:21:09.766688: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 3.792590405282681e-06
+Image saved to static/uploads\gradcam_66b8d818a129435fb0dfed3b98251627.jpg: True
+Validation: Organic pixel ratio for 348b95593f804745bacd2b27a120f330_camera.jpg is 0.8949
+Processing Grad-CAM for 348b95593f804745bacd2b27a120f330_camera.jpg -> gradcam_14441e2dc7bf479f902748eecdb2645d.jpg
+2026-11-03 16:21:31.918538: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.00020364791271276772
+Image saved to static/uploads\gradcam_14441e2dc7bf479f902748eecdb2645d.jpg: True
+Validation: Organic pixel ratio for f413ffa577a4420192d73f3c3a4aab10_camera.jpg is 0.7410
+Processing Grad-CAM for f413ffa577a4420192d73f3c3a4aab10_camera.jpg -> gradcam_87095add6e1f48f08908fa461f5ed07b.jpg
+2026-11-03 16:21:47.768153: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.0009057693532668054
+Image saved to static/uploads\gradcam_87095add6e1f48f08908fa461f5ed07b.jpg: True
+Validation: Organic pixel ratio for 95a5a8b61e204e5caee0f63cc740b269_camera.jpg is 0.7410
+Processing Grad-CAM for 95a5a8b61e204e5caee0f63cc740b269_camera.jpg -> gradcam_e54597040c954bbd84a07e9570e1ddb7.jpg
+2026-11-03 16:21:51.345451: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 0.0009057693532668054
+Image saved to static/uploads\gradcam_e54597040c954bbd84a07e9570e1ddb7.jpg: True
+Validation: Organic pixel ratio for a63637a5654f44ba936eb0f048f3f722_camera.jpg is 0.7343
+Processing Grad-CAM for a63637a5654f44ba936eb0f048f3f722_camera.jpg -> gradcam_2ea1d17da6e04863af000bdf96a0a0db.jpg
+2026-11-03 16:22:11.331272: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 7.313146852538921e-06
+Image saved to static/uploads\gradcam_2ea1d17da6e04863af000bdf96a0a0db.jpg: True
+Validation: Organic pixel ratio for d6964cfe2c0441d28bbe842e8606a6a5_9ac3c5851b3d75c2.jpg is 0.9817
+Processing Grad-CAM for d6964cfe2c0441d28bbe842e8606a6a5_9ac3c5851b3d75c2.jpg -> gradcam_3d72a8272a8549879137c34baa0c1337.jpg
+2026-11-03 16:31:54.723851: Starting make_gradcam_heatmap for conv2d_1
+Heatmap generated. Max val: 9.418071567779407e-05
+Image saved to static/uploads\gradcam_3d72a8272a8549879137c34baa0c1337.jpg: True

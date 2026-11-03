@@ -1,137 +1,236 @@
 {% extends "import.html" %} 
 {% block content %}
 
+{% macro weather_controls() %}
+<div class="weather-panel">
+    <div class="weather-panel__heading">
+        <span class="weather-panel__icon" aria-hidden="true">☁</span>
+        <div>
+            <h3 data-i18n="weather_conditions">Local growing conditions</h3>
+            <p data-i18n="weather_description">Get practical suggestions based on your current weather.</p>
+        </div>
+    </div>
+    <div class="weather-controls">
+        <label class="sr-only" for="locationInput" data-i18n="location_label">City or location</label>
+        <input type="text" id="locationInput" class="form-control" data-i18n-placeholder="location_placeholder" placeholder="Enter city or location">
+        <button id="detectLocation" class="btn weather-action" type="button">◎ <span data-i18n="weather_detect">Detect location</span></button>
+        <button id="fetchWeather" class="btn weather-action weather-action--subtle" type="button">↻ <span data-i18n="weather_check">Check weather</span></button>
+    </div>
+    <div id="weatherInfo" class="weather-info" style="display:none;" aria-live="polite">
+        <!-- Current conditions and recommendations are rendered here. -->
+    </div>
+</div>
+{% endmacro %}
+
 <div style="min-height:100vh;">
 
 {% if show_hero %}
-    <!-- ===== HERO BANNER ===== -->
-    <div id="heroSection" style="
-        position: relative;
-        width: 100%;
-        min-height: 92vh;
-        background: url('/static/agri_hero_banner.png') center center / cover no-repeat;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    ">
-        <!-- Dark gradient overlay for readability -->
-        <div style="
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(10,40,12,0.88) 0%, rgba(27,94,32,0.75) 50%, rgba(0,0,0,0.6) 100%);
-        "></div>
-
-        <!-- Animated particle dots -->
-        <div class="hero-particles"></div>
-
-        <!-- HERO CONTENT -->
-        <div style="position:relative; z-index:2; text-align:center; padding: 40px 20px; max-width: 900px;">
-            
-            <!-- Badge -->
-            <div style="display:inline-block; background:rgba(129,199,132,0.2); border:1px solid rgba(129,199,132,0.5); border-radius:50px; padding:6px 20px; margin-bottom:24px;">
-                <span style="color:#a5d6a7; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">🛡️ AI-Powered Crop Intelligence</span>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home-hero.css') }}">
+    <section id="heroSection" class="agri-hero" aria-labelledby="heroTitle">
+        <div id="hero3dCanvas" class="agri-hero__canvas" aria-hidden="true"></div>
+        <div class="agri-hero__wash" aria-hidden="true"></div>
+        <div class="agri-hero__content">
+            <div class="agri-hero__badge">
+                <span class="agri-hero__badge-icon" aria-hidden="true">✦</span>
+                <span data-i18n="hero_badge">AI-Powered Crop Intelligence</span>
             </div>
-
-            <!-- Main Title -->
-            <h1 style="
-                font-size: clamp(2.8rem, 7vw, 5.5rem);
-                font-weight: 900;
-                color: white;
-                line-height: 1.1;
-                margin-bottom: 20px;
-                text-shadow: 0 4px 30px rgba(0,0,0,0.4);
-            ">
-                AgriGuard <span style="background: linear-gradient(90deg, #81c784, #4caf50, #a5d6a7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI</span>
+            <h1 id="heroTitle" class="agri-hero__title">
+                AgriGuard <span>AI</span>
             </h1>
-
-            <!-- Tagline -->
-            <p style="
-                font-size: clamp(1rem, 2.5vw, 1.4rem);
-                color: rgba(255,255,255,0.85);
-                font-weight: 500;
-                max-width: 650px;
-                margin: 0 auto 40px;
-                line-height: 1.7;
-            ">
+            <p class="agri-hero__copy" data-i18n="hero_copy">
                 Detect plant diseases in seconds using Deep Learning.<br>
-                Protect your harvest. Empower your farm. <strong style="color:#a5d6a7;">Save every crop.</strong>
+                Protect your harvest. Empower your farm. <strong>Save every crop.</strong>
             </p>
-
-            <!-- CTA Buttons -->
-            <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:60px;">
-                <a href="#detectSection" onclick="document.getElementById('detectSection').scrollIntoView({behavior:'smooth'}); return false;"
-                   style="
-                    background: linear-gradient(135deg, #2e7d32, #4caf50);
-                    color: white;
-                    padding: 16px 36px;
-                    border-radius: 50px;
-                    font-weight: 800;
-                    font-size: 1.05rem;
-                    text-decoration: none;
-                    box-shadow: 0 8px 25px rgba(46,125,50,0.5);
-                    transition: all 0.3s;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                " onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-                    🔬 Predict Disease Now
+            <div class="agri-hero__actions">
+                <a class="agri-hero__button agri-hero__button--primary" href="{{ url_for('detect') }}">
+                    <span aria-hidden="true">✳</span>
+                    <span data-i18n="hero_predict">Predict Disease Now</span>
                 </a>
-                <a href="{{ url_for('map_view') }}"
-                   style="
-                    background: rgba(255,255,255,0.12);
-                    color: white;
-                    padding: 16px 36px;
-                    border-radius: 50px;
-                    font-weight: 800;
-                    font-size: 1.05rem;
-                    text-decoration: none;
-                    border: 2px solid rgba(255,255,255,0.35);
-                    backdrop-filter: blur(10px);
-                    transition: all 0.3s;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                " onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">
-                    🌍 View Outbreak Map
+                <a class="agri-hero__button agri-hero__button--secondary" href="#features">
+                    <span aria-hidden="true">⌄</span>
+                    <span data-i18n="hero_features">Explore Features</span>
                 </a>
             </div>
-
-            <!-- Stats Row -->
-            <div style="display:flex; gap:40px; justify-content:center; flex-wrap:wrap;">
-                <div style="text-align:center;">
-                    <div style="font-size:2rem; font-weight:900; color:#81c784;"></div>
-                    <div style="color:rgba(255,255,255,0.6); font-size:0.85rem; font-weight:600;"></div>
+            <div class="agri-hero__stats" aria-label="System statistics">
+                <div class="agri-hero__stat">
+                    <span class="agri-hero__stat-value">~90%</span>
+                    <span class="agri-hero__stat-label" data-i18n="stat_accuracy">AI Accuracy</span>
                 </div>
-                <div style="width:1px; background:rgba(255,255,255,0.2);"></div>
-                <div style="text-align:center;">
-                    <div style="font-size:2rem; font-weight:900; color:#81c784;">90</div>
-                    <div style="color:rgba(255,255,255,0.6); font-size:0.85rem; font-weight:600;">AI Accuracy</div>
+                <span class="agri-hero__stat-divider" aria-hidden="true"></span>
+                <div class="agri-hero__stat">
+                    <span class="agri-hero__stat-value">&lt;2s</span>
+                    <span class="agri-hero__stat-label" data-i18n="stat_speed">Detection Speed</span>
                 </div>
-                <div style="width:1px; background:rgba(255,255,255,0.2);"></div>
-                <div style="text-align:center;">
-                    <div style="font-size:2rem; font-weight:900; color:#81c784;">3s</div>
-                    <div style="color:rgba(255,255,255,0.6); font-size:0.85rem; font-weight:600;">Detection Speed</div>
+                <span class="agri-hero__stat-divider" aria-hidden="true"></span>
+                <div class="agri-hero__stat">
+                    <span class="agri-hero__stat-value">3</span>
+                    <span class="agri-hero__stat-label" data-i18n="stat_classes">Disease Classes</span>
                 </div>
             </div>
         </div>
+        <button class="agri-hero__scroll" type="button" aria-label="Scroll to features"
+                onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </button>
+    </section>
+    <script type="module" src="{{ url_for('static', filename='js/home-hero-3d.js') }}"></script>
+{% endif %}
 
-        <!-- Scroll down indicator -->
-        <div style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); animation: bounce 2s infinite; cursor:pointer;"
-             onclick="document.getElementById('detectSection').scrollIntoView({behavior:'smooth'})">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+{% if not show_hero %}
+<div id="detect3dBackground" class="detect-scene-background" aria-hidden="true"></div>
+<script type="module" src="{{ url_for('static', filename='js/home-hero-3d.js') }}"></script>
+{% endif %}
+
+{% if show_hero %}
+<main class="homepage-content">
+    {% if broadcast_msg %}
+    <aside class="home-broadcast" role="status">
+        <div class="landing-container">
+            <span class="home-broadcast__label" data-i18n="farm_advisory">Farm advisory</span>
+            <p>{{ broadcast_msg }}</p>
         </div>
-    </div>
+    </aside>
+    {% endif %}
+    <section id="features" class="landing-section features-section">
+        <div class="landing-container">
+            <div class="section-heading">
+                <span class="section-eyebrow" data-i18n="features_eyebrow">Built for confident decisions</span>
+                <h2 data-i18n="features_title">Our Powerful Features</h2>
+                <p data-i18n="features_description">Practical crop intelligence from the first photo to the next field decision.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-card__icon">✳</span>
+                    <h3 data-i18n="feature_detection">AI Detection</h3>
+                    <p data-i18n="feature_detection_description">Analyze a leaf image with a trained deep-learning model and receive a clear prediction.</p>
+                    <a class="feature-card__link" href="{{ url_for('detect') }}"><span data-i18n="feature_start_diagnosis">Start a diagnosis</span> <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card__icon">⌕</span>
+                    <h3 data-i18n="feature_gradcam">Grad-CAM Insights</h3>
+                    <p data-i18n="feature_gradcam_description">See the image regions that influenced the model's prediction with an explainability heatmap.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card__icon">☼</span>
+                    <h3 data-i18n="feature_weather">Weather Suggestions</h3>
+                    <p data-i18n="feature_weather_description">Pair local temperature and humidity with practical fungal-risk guidance.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card__icon">⌖</span>
+                    <h3 data-i18n="feature_map">Outbreak Map</h3>
+                    <p data-i18n="feature_map_description">Explore reported disease observations and regional patterns on the interactive map.</p>
+                    <a class="feature-card__link" href="{{ url_for('map_view') }}"><span data-i18n="feature_explore_map">Explore the map</span> <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card__icon">◷</span>
+                    <h3 data-i18n="feature_history">Prediction History</h3>
+                    <p data-i18n="feature_history_description">Review previous analyses and revisit the results saved to your account.</p>
+                    <a class="feature-card__link" href="{{ url_for('history') }}"><span data-i18n="feature_view_history">View history</span> <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card__icon">↓</span>
+                    <h3 data-i18n="feature_reports">PDF Reports</h3>
+                    <p data-i18n="feature_reports_description">Download a convenient report of your diagnosis and recommendations.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="diseaseGuide" class="landing-section disease-section">
+        <div class="landing-container">
+            <div class="section-heading">
+                <span class="section-eyebrow" data-i18n="disease_eyebrow">Know what to look for</span>
+                <h2 data-i18n="disease_guide">Disease Guide</h2>
+                <p data-i18n="disease_guide_description">Explore the three leaf conditions supported by the current model.</p>
+            </div>
+            <div class="disease-grid">
+                <article class="disease-card disease-card--healthy">
+                    <div class="disease-card__visual" aria-hidden="true"><span>✿</span></div>
+                    <div class="disease-card__body">
+                        <span class="status-pill status-pill--healthy" data-i18n="healthy">Healthy</span>
+                        <h3 data-i18n="healthy_leaf">Healthy Leaf</h3>
+                        <p data-i18n="healthy_description">Even green color and intact leaf tissue are common signs of healthy growth.</p>
+                    </div>
+                </article>
+                <article class="disease-card disease-card--mildew">
+                    <div class="disease-card__visual" aria-hidden="true"><span>❋</span></div>
+                    <div class="disease-card__body">
+                        <span class="status-pill status-pill--monitor" data-i18n="monitor">Monitor</span>
+                        <h3 data-i18n="powdery_mildew">Powdery Mildew</h3>
+                        <p data-i18n="powdery_description">Look for pale, powder-like patches. Keep foliage monitored, especially in humid conditions.</p>
+                    </div>
+                </article>
+                <article class="disease-card disease-card--rust">
+                    <div class="disease-card__visual" aria-hidden="true"><span>◉</span></div>
+                    <div class="disease-card__body">
+                        <span class="status-pill status-pill--monitor" data-i18n="monitor">Monitor</span>
+                        <h3 data-i18n="rust">Rust</h3>
+                        <p data-i18n="rust_description">Small orange-brown spots may indicate rust. Check nearby leaves for similar symptoms.</p>
+                    </div>
+                </article>
+            </div>
+            <p class="disease-note" data-i18n="disease_disclaimer">AI results are a helpful screening aid and do not replace advice from a qualified agricultural expert.</p>
+        </div>
+    </section>
+
+    <section id="farmingInsights" class="landing-section insights-section">
+        <div class="landing-container insights-layout">
+            <div class="insights-copy">
+                <span class="section-eyebrow" data-i18n="insights_eyebrow">Field-aware guidance</span>
+                <h2 data-i18n="insights_title">Smart Farming Insights</h2>
+                <p data-i18n="insights_description">Check local weather conditions and get a timely reminder to monitor crop health.</p>
+                <ul class="insights-points">
+                    <li><span>✓</span> <span data-i18n="insights_temperature">Current temperature</span></li>
+                    <li><span>✓</span> <span data-i18n="insights_humidity">Relative humidity</span></li>
+                    <li><span>✓</span> <span data-i18n="insights_risk">Contextual fungal-risk suggestions</span></li>
+                </ul>
+            </div>
+            {{ weather_controls() }}
+        </div>
+    </section>
+
+    <section id="howItWorks" class="landing-section steps-section">
+        <div class="landing-container">
+            <div class="section-heading">
+                <span class="section-eyebrow" data-i18n="steps_eyebrow">From photo to plan</span>
+                <h2 data-i18n="steps_title">How It Works</h2>
+                <p data-i18n="steps_description">Five straightforward steps to keep your crop records organized.</p>
+            </div>
+            <ol class="steps-grid">
+                <li class="step-card"><span class="step-card__number">01</span><h3 data-i18n="step_register">Create an account</h3><p data-i18n="step_register_description">Register to save and revisit your diagnoses.</p></li>
+                <li class="step-card"><span class="step-card__number">02</span><h3 data-i18n="step_upload">Upload a leaf photo</h3><p data-i18n="step_upload_description">Choose an image or capture one with your camera.</p></li>
+                <li class="step-card"><span class="step-card__number">03</span><h3 data-i18n="step_analyze">Run AI analysis</h3><p data-i18n="step_analyze_description">Get a prediction and confidence breakdown.</p></li>
+                <li class="step-card"><span class="step-card__number">04</span><h3 data-i18n="step_review">Review guidance</h3><p data-i18n="step_review_description">Explore the heatmap, treatment notes and weather advice.</p></li>
+                <li class="step-card"><span class="step-card__number">05</span><h3 data-i18n="step_report">Download your report</h3><p data-i18n="step_report_description">Keep a PDF copy of your analysis for reference.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="aboutSection" class="landing-section about-section">
+        <div class="landing-container about-panel">
+            <div>
+                <span class="section-eyebrow" data-i18n="about_eyebrow">Technology in service of agriculture</span>
+                <h2 data-i18n="about_heading">Helping growers act with clarity</h2>
+                <p data-i18n="about_description">AgriGuard AI brings crop-image analysis, explainable AI and weather-aware insights together in one accessible tool.</p>
+            </div>
+            <a class="about-link" href="{{ url_for('about') }}"><span data-i18n="about_learn">Learn about the project</span> <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+</main>
 {% endif %}
 
     <!-- ===== DETECT SECTION ===== -->
-    <div id="detectSection" style="padding:30px;">
+    <div id="detectSection" style="padding:30px;{% if show_hero %} display:none;{% endif %}">
         <!-- GLOBAL ADVISORY ALERT (ADMIN CONTROLLED) -->
         {% if broadcast_msg %}
         <div class="alert alert-warning border-0 shadow rounded-4 p-4 mb-4 d-flex align-items-center gap-3" 
-             style="background: linear-gradient(135deg, #fffbe6, #ffffff); border-left: 6px solid #ffc107 !important; transition: all 0.3s;">
-            <div style="background: #fff3cd; padding: 12px; border-radius: 12px; font-size: 28px;">📢</div>
+             style="background: linear-gradient(135deg, #FBF3E2, #ffffff); border-left: 6px solid #D69A32 !important; transition: all 0.3s;">
+            <div style="background: #FBF3E2; padding: 12px; border-radius: 12px; font-size: 28px;">📢</div>
             <div>
-                <h5 class="fw-bold mb-1" style="color: #856404;">Expert Agricultural Advisory</h5>
+                <h5 class="fw-bold mb-1" data-i18n="expert_advisory" style="color: #D69A32;">Expert Agricultural Advisory</h5>
                 <p class="mb-0 text-dark opacity-75 fw-bold">{{ broadcast_msg }}</p>
             </div>
         </div>
@@ -141,59 +240,29 @@
             style="border-radius:24px; padding:35px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); transition: background 0.3s;">
 
             <!-- WEATHER & LOCATION -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div style="background: #f8f9fa; border-radius: 16px; padding: 20px; border: 1px solid #e0e0e0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                            <div style="background: #e3f2fd; padding: 8px; border-radius: 10px;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19c2.5 0 4.5-2 4.5-4.5 0-2.4-1.9-4.3-4.3-4.5-1-4.2-4.7-7-9.2-5.5C5.1 5.9 3 9.2 3 13c0 3.3 2.7 6 6 6h8.5Z"/></svg>
-                            </div>
-                            <h5 data-i18n="weather_title" style="margin: 0; font-weight: 700; color: #1976d2; font-size: 1.1rem;">Weather-Based Suggestions</h5>
-                        </div>
-                        
-                        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-                            <div style="position: relative; flex: 1; min-width: 200px;">
-                                <input type="text" id="locationInput" class="form-control" placeholder="Enter city or location" 
-                                    style="border-radius: 12px; padding: 10px 15px; border: 2px solid #dee2e6; transition: border-color 0.2s;">
-                            </div>
-                            <div style="display: flex; gap: 8px;">
-                                <button id="detectLocation" class="btn" style="background: #1976d2; color: white; border-radius: 12px; font-weight: 600; padding: 10px 18px; border: none; display: flex; align-items: center; gap: 6px; transition: transform 0.2s;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    <span data-i18n="weather_detect">Detect</span>
-                                </button>
-                                <button id="fetchWeather" class="btn" style="background: #2e7d32; color: white; border-radius: 12px; font-weight: 600; padding: 10px 18px; border: none; display: flex; align-items: center; gap: 6px; transition: transform 0.2s;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.89 16.7c.31-.05.62-.07.94-.07 2.1 0 3.82 1.57 4.12 3.63.13.9-.62 1.74-1.53 1.74H4.58c-.9 0-1.66-.84-1.53-1.74.3-2.06 2.02-3.63 4.12-3.63.32 0 .63.02.94.07.6-.82 1.53-1.39 2.59-1.57.34-.06.7-.09 1.07-.09.37 0 .73.03 1.07.09 1.06.18 1.99.75 2.59 1.57Z"/><path d="m17.66 17.66 1.41 1.41"/><path d="m2 2 20 20"/></svg>
-                                    <span data-i18n="weather_check">Check</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="weatherInfo" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; display: none;">
-                            <!-- Content injected via JS -->
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {% if not show_hero %}
+            {{ weather_controls() }}
+            {% endif %}
 
             <div class="row text-center mb-4">
                 <div class="col-md-6 mb-3">
-                    <h5 data-i18n="upload_title" style="font-weight:bold; color:#1b5e20; margin-bottom: 15px;">
+                    <h5 data-i18n="upload_title" style="font-weight:bold; color:#173B32; margin-bottom: 15px;">
                         Upload Image
                     </h5>
                     <form id="upload-file" method="post" enctype="multipart/form-data">
                         <label class="btn w-100 action-btn"
-                            style="background:linear-gradient(135deg, #1b5e20, #4caf50); color:white; padding:20px; border-radius:15px; cursor:pointer; font-weight:700; font-size:1.1rem; box-shadow: 0 4px 15px rgba(27,94,32,0.25); border: none; transition: all 0.3s ease;">
+                            style="background:linear-gradient(135deg, #173B32, #278653); color:white; padding:20px; border-radius:15px; cursor:pointer; font-weight:700; font-size:1.1rem; box-shadow: 0 4px 15px rgba(23,59,50,0.25); border: none; transition: all 0.3s ease;">
                             <span data-i18n="btn_choose">Choose File</span>
                             <input type="file" name="file" id="imageUpload" accept="image/*" style="display:none;">
                         </label>
                     </form>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <h5 data-i18n="camera_title" style="font-weight:bold; color:#e65100; margin-bottom: 15px;">
+                    <h5 data-i18n="camera_title" style="font-weight:bold; color:#287A58; margin-bottom: 15px;">
                         Use Camera
                     </h5>
                     <button data-i18n="btn_camera" id="openCamera" class="btn w-100 action-btn"
-                        style="background:linear-gradient(135deg, #e65100, #ff9800); color:white; padding:20px; border-radius:15px; font-weight:700; font-size:1.1rem; box-shadow: 0 4px 15px rgba(230,81,0,0.25); border:none; transition: all 0.3s ease;">
+                        style="background:linear-gradient(135deg, #1F6F64, #278A78); color:white; padding:20px; border-radius:15px; font-weight:700; font-size:1.1rem; box-shadow: 0 4px 15px rgba(31,111,100,0.28); border:none; transition: all 0.3s ease;">
                         Open Camera
                     </button>
                 </div>
@@ -201,26 +270,26 @@
 
             <!-- CAMERA BUTTONS & VIDEO -->
             <div id="cameraSection" class="text-center mt-3" style="display:none;">
-                <p id="cameraTip" style="color:#d32f2f; font-weight:bold; font-size:14px; margin-bottom:10px;">
+                <p id="cameraTip" data-i18n="camera_tip" style="color:#C74747; font-weight:bold; font-size:14px; margin-bottom:10px;">
                      Tip: Ensure the leaf is well-lit and clearly centered before capturing!
                 </p>
                 
                 <!-- Use a wrapper to constrain video size and maintain aspect ratio dynamically -->
-                <div style="position:relative; width:100%; max-width:400px; margin:0 auto; overflow:hidden; border-radius:12px; border:3px solid #ff9800; background:#000;">
+                <div style="position:relative; width:100%; max-width:400px; margin:0 auto; overflow:hidden; border-radius:12px; border:3px solid #D69A32; background:#000;">
                     <video id="video" autoplay playsinline muted style="width:100%; height:auto; display:block; object-fit:cover;"></video>
                 </div>
 
                 <div class="mt-3">
-                    <button id="captureBtn" class="btn btn-danger" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px;">
+                    <button id="captureBtn" data-i18n="capture_frame" class="btn btn-success" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px;">
                         Capture Frame
                     </button>
 
-                    <button id="switchCamera" class="btn btn-secondary" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px; margin-left:10px;">
+                    <button id="switchCamera" data-i18n="switch_camera" class="btn btn-secondary" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px; margin-left:10px;">
                         Switch Lens
                     </button>
 
                     <!-- NEW BUTTON -->
-                    <button id="closeCamera" class="btn btn-dark" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px; margin-left:10px;">
+                    <button id="closeCamera" data-i18n="close_camera" class="btn btn-dark" style="padding:10px 20px; border-radius:10px; font-weight:bold; font-size:16px; margin-left:10px;">
                         Close Camera
                     </button>
                 </div>
@@ -229,8 +298,8 @@
 
             <!-- IMAGE PREVIEW -->
             <div class="image-section mt-4 text-center" style="display:none;">
-                <div style="display:inline-block; padding:10px; border-radius:15px; background:#f5f5f5; box-shadow:0px 4px 12px rgba(0,0,0,0.2);">
-                    <img id="imagePreview" style="width:100%; max-width:300px; border-radius:12px; border:3px solid #1b5e20; object-fit:contain;">
+                <div style="display:inline-block; padding:10px; border-radius:15px; background:#F4F7F4; box-shadow:0px 4px 12px rgba(0,0,0,0.2);">
+                    <img id="imagePreview" style="width:100%; max-width:300px; border-radius:12px; border:3px solid #173B32; object-fit:contain;">
                 </div>
                 <br><br>
                 <button data-i18n="btn_predict" id="btn-predict" class="btn btn-primary" style="padding:12px 30px; border-radius:12px; font-size:20px; font-weight:bold;">
@@ -243,17 +312,17 @@
                 <div style="position: relative; display: inline-block;">
                     <div class="spinner-border text-success" style="width: 5rem; height: 5rem; border-width: 0.35rem;"></div>
                     <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-pulse"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8A7 7 0 0 1 11 20Z"/><path d="m9 13 2 2 4-4"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#287A58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-pulse"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8A7 7 0 0 1 11 20Z"/><path d="m9 13 2 2 4-4"/></svg>
                     </div>
                 </div>
                 <div class="mt-4">
-                    <h4 id="loader-text" style="font-weight:800; color:var(--text-color); margin:0;">Uploading image...</h4>
-                    <p style="color:#78909c; font-size:0.95rem; margin-top:8px;">Our AI is scanning your plant for symptoms</p>
+                    <h4 id="loader-text" data-i18n="uploading_image" style="font-weight:800; color:var(--text-color); margin:0;">Uploading image...</h4>
+                    <p data-i18n="scanning_symptoms" style="color:#68766F; font-size:0.95rem; margin-top:8px;">Our AI is scanning your plant for symptoms</p>
                 </div>
                 
                 <!-- Progress Bar -->
                 <div style="max-width: 300px; margin: 20px auto 0; height: 6px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden;">
-                    <div id="loader-progress" style="width: 10%; height: 100%; background: linear-gradient(90deg, #4caf50, #81c784); transition: width 0.5s ease;"></div>
+                    <div id="loader-progress" style="width: 10%; height: 100%; background: linear-gradient(90deg, #278653, #D6A044); transition: width 0.5s ease;"></div>
                 </div>
             </div>
 
@@ -265,12 +334,18 @@
                 <div style="background:#ffffff; border-radius:18px; padding:18px; box-shadow:0px 6px 18px rgba(0,0,0,0.12);">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                         <div>
-                            <div style="font-weight:900; color:#263238; font-size:18px;">Voice AI Assistant</div>
-                            <div style="color:#607d8b; font-size:14px;">Ask: what disease, how to treat, is it dangerous</div>
+                            <div data-i18n="voice_assistant" style="font-weight:900; color:#202B27; font-size:18px;">Voice AI Assistant</div>
+                            <div data-i18n="voice_prompt" style="color:#68766F; font-size:14px;">Ask: what disease, how to treat, is it dangerous</div>
                         </div>
                         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                            <button id="vaMicBtn" class="btn btn-sm btn-primary" style="font-weight:800;">Start Mic</button>
-                            <button id="vaSpeakBtn" class="btn btn-sm btn-outline-secondary" style="font-weight:800;">Speak Answer</button>
+                            <button id="vaMicBtn" data-i18n="start_mic" class="btn btn-sm btn-primary" style="font-weight:800;">Start Mic</button>
+                            <button id="vaSpeakBtn" data-i18n="speech_play" class="btn btn-sm btn-outline-secondary" style="font-weight:800;">Play Answer</button>
+                            <div class="agri-speech-controls" data-speech-controls data-speech-source="#vaResponse">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-speech-action="pause" data-i18n="speech_pause">Pause</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-speech-action="resume" data-i18n="speech_resume">Resume</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-speech-action="stop" data-i18n="speech_stop">Stop</button>
+                                <span class="speech-status" role="status" aria-live="polite"></span>
+                            </div>
                         </div>
                     </div>
 
@@ -280,14 +355,14 @@
                     </div>
 
                     <div style="margin-top:12px;">
-                        <div style="font-weight:800; color:#37474f; margin-bottom:6px;">You said</div>
-                        <div id="vaTranscript" style="background:#f5f5f5; border-radius:12px; padding:10px; color:#263238; min-height:44px;"></div>
+                        <div data-i18n="you_said" style="font-weight:800; color:#202B27; margin-bottom:6px;">You said</div>
+                        <div id="vaTranscript" style="background:#F4F7F4; border-radius:12px; padding:10px; color:#202B27; min-height:44px;"></div>
                     </div>
 
                     <div style="margin-top:12px;">
-                        <div style="font-weight:800; color:#37474f; margin-bottom:6px;">Assistant</div>
-                        <div id="vaResponse" style="background:#e8f5e9; border-radius:12px; padding:12px; color:#1b5e20; min-height:54px;"></div>
-                        <div id="vaHint" style="margin-top:8px; color:#78909c; font-size:13px;"></div>
+                        <div data-i18n="assistant" style="font-weight:800; color:#202B27; margin-bottom:6px;">Assistant</div>
+                        <div id="vaResponse" style="background:#EAF1EC; border-radius:12px; padding:12px; color:#173B32; min-height:54px;"></div>
+                        <div id="vaHint" style="margin-top:8px; color:#68766F; font-size:13px;"></div>
                     </div>
                 </div>
             </div>
@@ -307,8 +382,8 @@
     box-shadow: 0 8px 25px rgba(0,0,0,0.2) !important;
 }
 .form-control:focus {
-    border-color: #1976d2 !important;
-    box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.15) !important;
+    border-color: #287A58 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 122, 88, 0.15) !important;
 }
 @keyframes scanLine {
     0% { top: 0%; opacity: 0; }
@@ -336,7 +411,8 @@ const fetchWeatherBtn = document.getElementById("fetchWeather");
  
  // Detect location using browser geolocation + IP Fallback
 detectLocationBtn.onclick = function() {
-    weatherInfo.innerHTML = "Detecting location...";
+    weatherInfo.style.display = "block";
+    weatherInfo.textContent = window.agriT ? window.agriT("loc_detecting") : "Detecting location...";
     
     // First try IP-based location (often better for laptops/Hubli ISP issues)
     fetch("http://ip-api.com/json")
@@ -344,7 +420,7 @@ detectLocationBtn.onclick = function() {
         .then(ipData => {
             if (ipData && ipData.city) {
                 locationInput.value = ipData.city;
-                weatherInfo.innerHTML = "Location detected (IP).";
+                weatherInfo.textContent = window.agriT ? window.agriT("loc_ip") : "Location detected (IP).";
             } else {
                 throw new Error("IP detection failed");
             }
@@ -352,7 +428,7 @@ detectLocationBtn.onclick = function() {
         .catch(() => {
             // Fallback to Browser Geolocation if IP fails
             if (!navigator.geolocation) {
-                weatherInfo.innerHTML = "Location detection not supported.";
+                weatherInfo.textContent = window.agriT ? window.agriT("loc_unsupported") : "Location detection not supported.";
                 return;
             }
             navigator.geolocation.getCurrentPosition(function(pos) {
@@ -368,10 +444,10 @@ detectLocationBtn.onclick = function() {
                         } else {
                             locationInput.value = `${lat.toFixed(3)},${lon.toFixed(3)}`;
                         }
-                        weatherInfo.innerHTML = "Location detected (GPS).";
+                        weatherInfo.textContent = window.agriT ? window.agriT("loc_gps") : "Location detected (GPS).";
                     });
             }, function() {
-                weatherInfo.innerHTML = "Location access denied.";
+                weatherInfo.textContent = window.agriT ? window.agriT("loc_denied") : "Location access denied.";
             });
         });
 };
@@ -395,17 +471,17 @@ function renderWeather(temp, humidity) {
     
     if (lastWeatherHumidity !== null) {
         if (lastWeatherHumidity > 80) {
-            risk = "High humidity -> Powdery mildew risk increased";
+            risk = window.agriT ? window.agriT("weather_risk_high") : "High humidity -> Powdery mildew risk increased";
             riskIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
-            riskColor = "#c62828";
+            riskColor = "#C74747";
         } else if (lastWeatherHumidity > 60) {
-            risk = "Moderate humidity -> Monitor for fungal diseases";
+            risk = window.agriT ? window.agriT("weather_risk_moderate") : "Moderate humidity -> Monitor for fungal diseases";
             riskIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
-            riskColor = "#fbc02d";
+            riskColor = "#D69A32";
         } else {
-            risk = "Low humidity -> Fungal risk is low";
+            risk = window.agriT ? window.agriT("weather_risk_low") : "Low humidity -> Fungal risk is low";
             riskIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
-            riskColor = "#388e3c";
+            riskColor = "#287A58";
         }
     }
 
@@ -415,12 +491,12 @@ function renderWeather(temp, humidity) {
     weatherInfoDiv.innerHTML = `
         <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
             <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: #607d8b; font-size: 0.9rem; font-weight: 600;">TEMPERATURE</span>
-                <span style="font-size: 1.2rem; font-weight: 800; color: #263238;">${tempText}</span>
+                <span style="color: #68766F; font-size: 0.9rem; font-weight: 600;">${window.agriT ? window.agriT("weather_temp") : "TEMPERATURE"}</span>
+                <span style="font-size: 1.2rem; font-weight: 800; color: #202B27;">${tempText}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: #607d8b; font-size: 0.9rem; font-weight: 600;">HUMIDITY</span>
-                <span style="font-size: 1.2rem; font-weight: 800; color: #263238;">${humText}</span>
+                <span style="color: #68766F; font-size: 0.9rem; font-weight: 600;">${window.agriT ? window.agriT("weather_humidity") : "HUMIDITY"}</span>
+                <span style="font-size: 1.2rem; font-weight: 800; color: #202B27;">${humText}</span>
             </div>
         </div>
         <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px; color: ${riskColor}; font-weight: 700; font-size: 0.95rem; background: ${riskColor}10; padding: 8px 12px; border-radius: 8px;">
@@ -460,14 +536,16 @@ async function geocodeOpenMeteo(query) {
 fetchWeatherBtn.onclick = async function() {
     const loc = locationInput.value.trim();
     if (!loc) {
-        weatherInfo.innerHTML = "Please enter a location.";
+        weatherInfo.style.display = "block";
+        weatherInfo.textContent = window.agriT ? window.agriT("weather_enter_location") : "Please enter a location.";
         return;
     }
 
     // SAVE TO MEMORY
     localStorage.setItem("lastPlantLocation", loc);
 
-    weatherInfo.innerHTML = "Fetching weather...";
+    weatherInfo.style.display = "block";
+    weatherInfo.textContent = window.agriT ? window.agriT("weather_loading") : "Fetching weather...";
     lastWeatherTemp = null;
     lastWeatherHumidity = null;
     lastWeatherLat = null;
@@ -493,7 +571,8 @@ fetchWeatherBtn.onclick = async function() {
         const { temp, humidity } = await fetchOpenMeteo(lat, lon);
         renderWeather(temp, humidity);
     } catch (e) {
-        weatherInfo.innerHTML = "Weather fetch failed.";
+        weatherInfo.style.display = "block";
+        weatherInfo.textContent = window.agriT ? window.agriT("weather_error") : "Weather fetch failed.";
         lastWeatherTemp = null;
         lastWeatherHumidity = null;
         lastWeatherLat = null;
@@ -523,6 +602,7 @@ let cameraSection = document.getElementById("cameraSection");
 let openCamera = document.getElementById("openCamera");
 let switchCamera = document.getElementById("switchCamera");
 let captureBtn = document.getElementById("captureBtn");
+let closeCameraBtn = document.getElementById("closeCamera");
 
 let stream;
 let currentFacingMode = "environment"; // back camera default
@@ -530,25 +610,38 @@ let selectedFile = null;
 
 // Prediction context (used by Voice AI Assistant)
 let lastPrediction = null;
+let currentPredictionData = null;
 let confidenceChart = null;
+
+function localizedText(key) {
+    return window.agriT ? window.agriT(key) : key;
+}
+
+function localizedDiseaseName(disease) {
+    const value = String(disease || "");
+    if (/healthy/i.test(value)) return localizedText("healthy_leaf");
+    if (/powdery/i.test(value)) return localizedText("powdery_mildew");
+    if (/rust/i.test(value)) return localizedText("rust");
+    return value;
+}
 
 function reliabilityInfo(conf) {
     const c = Number(conf);
-    if (!Number.isFinite(c)) return { label: "Unknown Reliability", color: "#546e7a" };
-    if (c > 85) return { label: "High Reliability", color: "#2e7d32" };
-    if (c >= 70) return { label: "Moderate Confidence", color: "#f9a825" };
-    return { label: "Low Confidence - Retake Image", color: "#c62828" };
+    if (!Number.isFinite(c)) return { label: "Unknown Reliability", color: "#68766F" };
+    if (c > 85) return { label: "High Reliability", color: "#287A58" };
+    if (c >= 70) return { label: "Moderate Confidence", color: "#D69A32" };
+    return { label: "Low Confidence - Retake Image", color: "#C74747" };
 }
 
 function urgencyInfo(disease, conf) {
     const d = String(disease || "");
     const c = Number(conf);
     if (!d || d.toLowerCase().includes("healthy")) {
-        return { label: "No Action Needed", color: "#2e7d32" };
+        return { label: "No Action Needed", color: "#287A58" };
     }
-    if (Number.isFinite(c) && c >= 85) return { label: "Immediate Action Required", color: "#c62828" };
-    if (Number.isFinite(c) && c >= 70) return { label: "Preventive Care Suggested", color: "#f57c00" };
-    return { label: "Low Confidence - Retake Image", color: "#c62828" };
+    if (Number.isFinite(c) && c >= 85) return { label: "Immediate Action Required", color: "#C74747" };
+    if (Number.isFinite(c) && c >= 70) return { label: "Preventive Care Suggested", color: "#D69A32" };
+    return { label: "Low Confidence - Retake Image", color: "#C74747" };
 }
 
 function productRecommendations(disease, conf) {
@@ -632,7 +725,7 @@ function renderConfidenceChart(top3) {
                 {
                     label: "Confidence (%)",
                     data: values,
-                    backgroundColor: ["#2e7d32", "#f9a825", "#c62828"],
+                    backgroundColor: ["#287A58", "#D69A32", "#C74747"],
                     borderRadius: 10,
                     borderSkipped: false,
                 },
@@ -678,22 +771,96 @@ function setAssistantVisible(on) {
 }
 
 function speakText(text) {
-    if (!("speechSynthesis" in window)) return;
-    const lang = localStorage.getItem("lang") || "en";
-    const langMap = {
-        "en": "en-IN",
-        "hi": "hi-IN",
-        "mr": "mr-IN",
-        "kn": "kn-IN"
-    };
+    const controls = document.querySelector("#assistantBox [data-speech-controls]");
+    if (window.agriSpeech) window.agriSpeech.speak(text, controls);
+}
 
-    try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(String(text || ""));
-        utter.lang = langMap[lang] || "en-IN";
-        utter.rate = 1.0;
-        window.speechSynthesis.speak(utter);
-    } catch (e) {}
+function localizedReliability(label) {
+    const key = {
+        "Unknown Reliability": "reliability_unknown",
+        "High Reliability": "reliability_high",
+        "Moderate Confidence": "reliability_moderate",
+        "Low Confidence - Retake Image": "reliability_low"
+    }[label];
+    return key ? localizedText(key) : label;
+}
+
+function localizedUrgency(label) {
+    const key = {
+        "No Action Needed": "urgency_none",
+        "Immediate Action Required": "urgency_immediate",
+        "Preventive Care Suggested": "urgency_preventive",
+        "Low Confidence - Retake Image": "reliability_low"
+    }[label];
+    return key ? localizedText(key) : label;
+}
+
+function localizedProductName(name) {
+    const lang = localStorage.getItem("lang") || "en";
+    const names = {
+        kn: {
+            "Sulfur Fungicide (Wettable Sulfur)": "ಸಲ್ಫರ್ ಶಿಲೀಂಧ್ರನಾಶಕ",
+            "Neem Oil Spray": "ಬೇವಿನ ಎಣ್ಣೆ ಸಿಂಪಡಣೆ",
+            "Mancozeb Fungicide": "ಮ್ಯಾಂಕೋಜೆಬ್ ಶಿಲೀಂಧ್ರನಾಶಕ",
+            "Chlorothalonil Fungicide": "ಕ್ಲೋರೋಥಲೊನಿಲ್ ಶಿಲೀಂಧ್ರನಾಶಕ",
+            "Balanced NPK Fertilizer (19-19-19)": "ಸಮತೋಲಿತ NPK ಗೊಬ್ಬರ (19-19-19)",
+            "Seaweed Extract (Biostimulant)": "ಕಡಲಕಳೆ ಸಾರ (ಜೈವಿಕ ಉತ್ತೇಜಕ)",
+            "General Plant Fungicide": "ಸಾಮಾನ್ಯ ಸಸ್ಯ ಶಿಲೀಂಧ್ರನಾಶಕ"
+        },
+        hi: {
+            "Sulfur Fungicide (Wettable Sulfur)": "सल्फर कवकनाशी",
+            "Neem Oil Spray": "नीम तेल स्प्रे",
+            "Mancozeb Fungicide": "मैनकोजेब कवकनाशी",
+            "Chlorothalonil Fungicide": "क्लोरोथालोनिल कवकनाशी",
+            "Balanced NPK Fertilizer (19-19-19)": "संतुलित NPK उर्वरक (19-19-19)",
+            "Seaweed Extract (Biostimulant)": "समुद्री शैवाल अर्क",
+            "General Plant Fungicide": "सामान्य पौधा कवकनाशी"
+        },
+        mr: {
+            "Sulfur Fungicide (Wettable Sulfur)": "गंधक बुरशीनाशक",
+            "Neem Oil Spray": "कडुनिंब तेल फवारणी",
+            "Mancozeb Fungicide": "मॅन्कोझेब बुरशीनाशक",
+            "Chlorothalonil Fungicide": "क्लोरोथॅलोनिल बुरशीनाशक",
+            "Balanced NPK Fertilizer (19-19-19)": "संतुलित NPK खत (19-19-19)",
+            "Seaweed Extract (Biostimulant)": "समुद्री शैवाल अर्क",
+            "General Plant Fungicide": "सामान्य वनस्पती बुरशीनाशक"
+        }
+    };
+    return names[lang] && names[lang][name] ? names[lang][name] : name;
+}
+
+function localizedProductUse(use) {
+    const lang = localStorage.getItem("lang") || "en";
+    const uses = {
+        kn: {
+            "Spray on affected leaves; follow label dosage. Avoid spraying in extreme heat.": "ಬಾಧಿತ ಎಲೆಗಳ ಮೇಲೆ ಸಿಂಪಡಿಸಿ; ಲೇಬಲ್ ಪ್ರಮಾಣ ಅನುಸರಿಸಿ. ತೀವ್ರ ಬಿಸಿಲಿನಲ್ಲಿ ಸಿಂಪಡಿಸಬೇಡಿ.",
+            "Preventive + early-stage control. Spray both sides of leaves every 5-7 days.": "ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು ಆರಂಭಿಕ ನಿಯಂತ್ರಣಕ್ಕೆ ಬಳಸಿ. ಪ್ರತಿ 5–7 ದಿನಗಳಿಗೊಮ್ಮೆ ಎಲೆಯ ಎರಡೂ ಬದಿಗೆ ಸಿಂಪಡಿಸಿ.",
+            "Protectant fungicide. Use as per label; repeat after rain if needed.": "ರಕ್ಷಕ ಶಿಲೀಂಧ್ರನಾಶಕ. ಲೇಬಲ್ ಸೂಚನೆಯಂತೆ ಬಳಸಿ; ಅಗತ್ಯವಿದ್ದರೆ ಮಳೆಯ ನಂತರ ಮತ್ತೆ ಬಳಸಿ.",
+            "Broad-spectrum control. Ensure full leaf coverage; follow safety instructions.": "ವ್ಯಾಪಕ ನಿಯಂತ್ರಣಕ್ಕೆ ಬಳಸಿ. ಎಲೆಯ ಎರಡೂ ಬದಿಗೆ ತಲುಪುವಂತೆ ಸಿಂಪಡಿಸಿ ಮತ್ತು ಸುರಕ್ಷತಾ ಸೂಚನೆ ಪಾಲಿಸಿ.",
+            "Supports overall growth. Apply in recommended dose; avoid over-fertilizing.": "ಬೆಳವಣಿಗೆಗೆ ಸಹಕಾರಿ. ಶಿಫಾರಸು ಮಾಡಿದ ಪ್ರಮಾಣ ಬಳಸಿ; ಅತಿಯಾಗಿ ಗೊಬ್ಬರ ಹಾಕಬೇಡಿ.",
+            "Improves stress tolerance. Use as foliar spray as per label.": "ಒತ್ತಡ ಸಹಿಷ್ಣುತೆಗೆ ಸಹಕಾರಿ. ಲೇಬಲ್ ಸೂಚನೆಯಂತೆ ಎಲೆಗಳ ಮೇಲೆ ಸಿಂಪಡಿಸಿ.",
+            "Use a broad-spectrum fungicide suitable for your crop; follow label directions.": "ಬೆಳೆಗೆ ಸೂಕ್ತವಾದ ಶಿಲೀಂಧ್ರನಾಶಕ ಬಳಸಿ ಮತ್ತು ಲೇಬಲ್ ಸೂಚನೆ ಪಾಲಿಸಿ."
+        },
+        hi: {
+            "Spray on affected leaves; follow label dosage. Avoid spraying in extreme heat.": "प्रभावित पत्तियों पर छिड़कें और लेबल की मात्रा का पालन करें। तेज़ गर्मी में छिड़काव न करें।",
+            "Preventive + early-stage control. Spray both sides of leaves every 5-7 days.": "रोकथाम और शुरुआती नियंत्रण के लिए 5–7 दिन में पत्तियों के दोनों ओर छिड़कें।",
+            "Protectant fungicide. Use as per label; repeat after rain if needed.": "सुरक्षात्मक कवकनाशी को लेबल के अनुसार उपयोग करें; ज़रूरत पर बारिश के बाद दोहराएं।",
+            "Broad-spectrum control. Ensure full leaf coverage; follow safety instructions.": "पूरी पत्ती पर छिड़कें और सुरक्षा निर्देशों का पालन करें।",
+            "Supports overall growth. Apply in recommended dose; avoid over-fertilizing.": "विकास में सहायक। सुझाई मात्रा में दें और अधिक उर्वरक से बचें।",
+            "Improves stress tolerance. Use as foliar spray as per label.": "तनाव सहनशीलता में सहायक। लेबल के अनुसार पत्तियों पर छिड़कें।",
+            "Use a broad-spectrum fungicide suitable for your crop; follow label directions.": "फसल के लिए उपयुक्त कवकनाशी का उपयोग करें और लेबल निर्देशों का पालन करें।"
+        },
+        mr: {
+            "Spray on affected leaves; follow label dosage. Avoid spraying in extreme heat.": "बाधित पानांवर फवारणी करा आणि लेबलवरील मात्रा पाळा. तीव्र उन्हात फवारणी करू नका.",
+            "Preventive + early-stage control. Spray both sides of leaves every 5-7 days.": "प्रतिबंध आणि सुरुवातीच्या नियंत्रणासाठी दर 5–7 दिवसांनी पानांच्या दोन्ही बाजूंना फवारणी करा.",
+            "Protectant fungicide. Use as per label; repeat after rain if needed.": "लेबलनुसार संरक्षक बुरशीनाशक वापरा; गरज असल्यास पावसानंतर पुन्हा वापरा.",
+            "Broad-spectrum control. Ensure full leaf coverage; follow safety instructions.": "पानांवर सर्वत्र फवारणी करा आणि सुरक्षा सूचना पाळा.",
+            "Supports overall growth. Apply in recommended dose; avoid over-fertilizing.": "वाढीस मदत करते. शिफारस केलेली मात्रा वापरा आणि जास्त खत टाळा.",
+            "Improves stress tolerance. Use as foliar spray as per label.": "ताण सहन करण्यास मदत करते. लेबलनुसार पानांवर फवारणी करा.",
+            "Use a broad-spectrum fungicide suitable for your crop; follow label directions.": "पिकासाठी योग्य बुरशीनाशक वापरा आणि लेबलवरील सूचना पाळा."
+        }
+    };
+    return uses[lang] && uses[lang][use] ? uses[lang][use] : use;
 }
 
 function setAssistantAnswer(text, { speak = false } = {}) {
@@ -708,6 +875,7 @@ function buildAssistantAnswer(question) {
     
     const templates = {
         en: {
+            recommended_prefix: " Recommended: ",
             no_q: "Ask a question like: what disease is this, how to treat, is it dangerous.",
             no_pred: "Run a prediction first, then ask me about the disease, confidence, remedy, or danger level.",
             disease: (d, c, r) => `The predicted disease is ${d} with ${c}% confidence (${r}).`,
@@ -719,6 +887,7 @@ function buildAssistantAnswer(question) {
             fallback: (d, c, r, rem) => `For ${d}, confidence is ${c}% (${r}). Remedy: ${rem}. Ask: how to treat or is it dangerous.`
         },
         kn: {
+            recommended_prefix: " ಶಿಫಾರಸು: ",
             no_q: "ಈ ರೋಗ ಯಾವುದು, ಚಿಕಿತ್ಸೆ ಹೇಗೆ, ಇದು ಅಪಾಯಕಾರಿಯೇ ಎಂದು ಕೇಳಿ.",
             no_pred: "ಮೊದಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ನಂತರ ರೋಗ, ವಿಶ್ವಾಸಾರ್ಹತೆ ಅಥವಾ ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ಕೇಳಿ.",
             disease: (d, c, r) => `ಪತ್ತೆಯಾದ ರೋಗ ${d}, ವಿಶ್ವಾಸಾರ್ಹತೆ ${c}% (${r}).`,
@@ -730,6 +899,7 @@ function buildAssistantAnswer(question) {
             fallback: (d, c, r, rem) => `${d} ರೋಗ, ವಿಶ್ವಾಸಾರ್ಹತೆ ${c}% (${r}). ಪರಿಹಾರ: ${rem}. ಚಿಕಿತ್ಸೆ ಅಥವಾ ಅಪಾಯದ ಬಗ್ಗೆ ಕೇಳಿ.`
         },
         hi: {
+            recommended_prefix: " सुझाव: ",
             no_q: "पूछें: यह कौन सी बीमारी है, इसका इलाज क्या है, क्या यह खतरनाक है।",
             no_pred: "पहले स्कैन करें, फिर मुझसे बीमारी, आत्मविश्वास या उपचार के बारे में पूछें।",
             disease: (d, c, r) => `पहचानी गई बीमारी ${d} है, आत्मविश्वास ${c}% (${r})।`,
@@ -739,32 +909,49 @@ function buildAssistantAnswer(question) {
             products: (d, p, urg) => `${d} के लिए, आप इन पर विचार कर सकते हैं: ${p}। (${urg})`,
             no_products: (d) => `मेरे पास ${d} के लिए उत्पाद सुझाव नहीं हैं।`,
             fallback: (d, c, r, rem) => `${d} के लिए, आत्मविश्वास ${c}% (${r}) है। उपाय: ${rem}।`
+        },
+        mr: {
+            recommended_prefix: " शिफारस: ",
+            no_q: "हा कोणता रोग आहे, उपचार काय आहेत किंवा तो धोकादायक आहे का, असे विचारा.",
+            no_pred: "प्रथम अंदाज घ्या, नंतर रोग, विश्वास पातळी किंवा उपचाराबद्दल विचारा.",
+            disease: (d, c, r) => `ओळखलेला रोग ${d} आहे. विश्वास पातळी ${c}% (${r}).`,
+            treat: (d, rem, urg, extra) => `${d} साठी उपाय: ${rem}.${extra} (${urg}).`,
+            danger: (urg, c, r) => `धोक्याची पातळी: ${urg}. विश्वास पातळी ${c}% (${r}). लक्षणे पसरल्यास झाड वेगळे ठेवा.`,
+            conf: (c, r) => `मॉडेलचा विश्वास ${c}% आहे: ${r}.`,
+            products: (d, p, urg) => `${d} साठी हे पर्याय विचारात घ्या: ${p}. (${urg})`,
+            no_products: (d) => `${d} साठी उत्पादन सूचना उपलब्ध नाहीत.`,
+            fallback: (d, c, r, rem) => `${d} साठी विश्वास पातळी ${c}% (${r}). उपाय: ${rem}.`
         }
     };
 
     const t = templates[lang] || templates.en;
-
     if (!q) return t.no_q;
     if (!lastPrediction) return t.no_pred;
 
-    const disease = lastPrediction.result || "Unknown";
+    const rawDisease = lastPrediction.result || "Unknown";
+    const disease = localizedDiseaseName(rawDisease);
     const confVal = lastPrediction.confidence ? lastPrediction.confidence : 0;
     const confStr = confVal.toFixed(2);
-    const remedy = lastPrediction.remedy || "Not available";
-    const rel = reliabilityInfo(confVal).label;
-    const urg = urgencyInfo(disease, confVal).label;
+    const rawRel = reliabilityInfo(confVal).label;
+    const rawUrg = urgencyInfo(rawDisease, confVal).label;
+    const rel = localizedReliability(rawRel);
+    const urg = localizedUrgency(rawUrg);
+    const remedy = lastPrediction.remedy || localizedText("prediction_retry");
 
     const wantsDisease = q.includes("what disease") || q.includes("which disease") || q.includes("disease is this") || q.includes("ರೋಗ") || q.includes("बीमारी");
     const wantsTreat = q.includes("treat") || q.includes("treatment") || q.includes("remedy") || q.includes("ಪರಿಹಾರ") || q.includes("ಚಿಕಿತ್ಸೆ") || q.includes("उपाय") || q.includes("इलाज");
     const wantsDanger = q.includes("danger") || q.includes("dangerous") || q.includes("risk") || q.includes("ಅಪಾಯ") || q.includes("ಖತರಾ") || q.includes("खतरा");
-    const wantsConfidence = q.includes("confidence") || q.includes("reliable") || q.includes("ಖಚಿತ") || q.includes("भरोसा");
-    const wantsProducts = q.includes("buy") || q.includes("product") || q.includes("ಖರೀದಿ") || q.includes("ಉತ್ಪನ್ನ") || q.includes("खरीदें") || q.includes("प्रोडक्ट");
+    const wantsConfidence = q.includes("confidence") || q.includes("reliable") || q.includes("ಖಚಿತ") || q.includes("ವಿಶ್ವಾಸಾರ್ಹತೆ") || q.includes("भरोसा");
+    const wantsProducts = q.includes("buy") || q.includes("product") || q.includes("ಖರೀದಿ") || q.includes("ಉತ್ಪನ್ನ") || q.includes("ಉತ್ಪನ್ನಗಳು") || q.includes("खरीदें") || q.includes("प्रोडक्ट");
 
     if (wantsDisease) return t.disease(disease, confStr, rel);
     
     if (wantsTreat) {
-        const { recs } = productRecommendations(disease, confVal);
-        const extra = recs && recs.length ? ` Recommended: ${recs.slice(0, 2).map(r => r.name).join(", ")}.` : "";
+        const { recs } = productRecommendations(rawDisease, confVal);
+        const names = recs && recs.length
+            ? recs.slice(0, 2).map(r => localizedProductName(r.name)).join(", ")
+            : "";
+        const extra = names ? `${t.recommended_prefix}${names}.` : "";
         return t.treat(disease, remedy, urg, extra);
     }
 
@@ -772,9 +959,9 @@ function buildAssistantAnswer(question) {
     if (wantsConfidence) return t.conf(confStr, rel);
 
     if (wantsProducts) {
-        const { recs } = productRecommendations(disease, confVal);
+        const { recs } = productRecommendations(rawDisease, confVal);
         if (!recs || recs.length === 0) return t.no_products(disease);
-        return t.products(disease, recs.slice(0, 3).map(r => r.name).join(", "), urg);
+        return t.products(disease, recs.slice(0, 3).map(r => localizedProductName(r.name)).join(", "), urg);
     }
 
     return t.fallback(disease, confStr, rel, remedy);
@@ -803,12 +990,12 @@ function ensureRecognition() {
     };
     r.onerror = () => {
         isListening = false;
-        if (vaMicBtn) vaMicBtn.textContent = "Start Mic";
-        if (vaHint) vaHint.textContent = "Mic error. If prompted, allow microphone permission and try again.";
+        if (vaMicBtn) vaMicBtn.textContent = localizedText("start_mic");
+        if (vaHint) vaHint.textContent = localizedText("mic_error");
     };
     r.onend = () => {
         isListening = false;
-        if (vaMicBtn) vaMicBtn.textContent = "Start Mic";
+        if (vaMicBtn) vaMicBtn.textContent = localizedText("start_mic");
     };
 
     return r;
@@ -818,22 +1005,29 @@ if (vaMicBtn) {
     vaMicBtn.onclick = () => {
         recognition = recognition || ensureRecognition();
         if (!recognition) {
-            if (vaHint) vaHint.textContent = "Speech recognition is not supported in this browser. Use the text box to ask.";
+            if (vaHint) vaHint.textContent = localizedText("speech_unavailable");
             return;
         }
 
         if (isListening) {
             try { recognition.stop(); } catch (e) {}
             isListening = false;
-            vaMicBtn.textContent = "Start Mic";
+            vaMicBtn.textContent = localizedText("start_mic");
             return;
         }
 
-        if (vaHint) vaHint.textContent = "Listening...";
+        if (vaHint) vaHint.textContent = localizedText("listening");
         if (vaTranscript) vaTranscript.textContent = "";
         isListening = true;
-        vaMicBtn.textContent = "Stop Mic";
-        try { recognition.start(); } catch (e) { isListening = false; vaMicBtn.textContent = "Start Mic"; }
+        vaMicBtn.textContent = localizedText("stop_mic");
+        const speechLang = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", kn: "kn-IN" };
+        recognition.lang = speechLang[localStorage.getItem("lang") || "en"] || "en-IN";
+        try {
+            recognition.start();
+        } catch (e) {
+            isListening = false;
+            vaMicBtn.textContent = localizedText("start_mic");
+        }
     };
 }
 
@@ -882,7 +1076,7 @@ async function startCamera(facingMode) {
         cameraSection.style.display = "block";
         imageSection.style.display = "none"; // Hide previous preview
     } catch (err) {
-        alert("Camera access denied or not supported.");
+        alert(localizedText("camera_error"));
     }
 }
 
@@ -924,21 +1118,31 @@ captureBtn.onclick = function () {
     }, "image/jpeg", 1.0);
 };
 
+closeCameraBtn.onclick = function () {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+    }
+    video.srcObject = null;
+    cameraSection.style.display = "none";
+    imageSection.style.display = selectedFile && preview.src ? "block" : "none";
+};
+
 /* PREDICT */
 document.getElementById("btn-predict").onclick = function () {
     if (!selectedFile) {
-        alert("Please upload an image or capture from camera first.");
+        alert(localizedText("upload_first"));
         return;
     }
 
     const loaderText = document.getElementById("loader-text");
     const loaderProgress = document.getElementById("loader-progress");
     const messages = [
-        { text: "Uploading image...", progress: 20 },
-        { text: "Analyzing leaf patterns...", progress: 45 },
-        { text: "Running neural diagnosis...", progress: 65 },
-        { text: "Generating focus heatmap...", progress: 85 },
-        { text: "Finalizing report...", progress: 95 }
+        { text: localizedText("uploading_image"), progress: 20 },
+        { text: localizedText("analyzing_patterns"), progress: 45 },
+        { text: localizedText("running_diagnosis"), progress: 65 },
+        { text: localizedText("generating_heatmap"), progress: 85 },
+        { text: localizedText("finalizing_report"), progress: 95 }
     ];
 
     let msgIndex = 0;
@@ -968,38 +1172,63 @@ document.getElementById("btn-predict").onclick = function () {
         method: "POST",
         body: formData
     })
-    .then(res => res.json())
+    .then(async res => {
+        const contentType = res.headers.get("content-type") || "";
+        if (res.redirected && new URL(res.url).pathname.endsWith("/login")) {
+            throw new Error(localizedText("session_expired"));
+        }
+        if (!contentType.includes("application/json")) {
+            const status = res.status ? ` (HTTP ${res.status})` : "";
+            throw new Error(`${localizedText("unexpected_response")}${status}. ${localizedText("prediction_retry")}`);
+        }
+        const data = await res.json();
+        if (!res.ok && !data.error) {
+            throw new Error(localizedText("prediction_failed"));
+        }
+        return data;
+    })
     .then(data => {
         clearInterval(interval);
         loader.style.display = "none";
         
         if (data.error) {
+            currentPredictionData = null;
+            const errorText = localizedText(data.error_code || "prediction_failed");
+            const suggestionText = data.suggestion_code
+                ? localizedText(data.suggestion_code)
+                : localizedText("prediction_retry");
             resultBox.innerHTML = `
-                <div style="background:#fff4f4; border: 2px solid #ffcdd2; padding:25px; border-radius:20px; color:#c62828; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <div style="background:#FBE9E9; border: 2px solid #FBE9E9; padding:25px; border-radius:20px; color:#C74747; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
                     <div style="font-size: 3rem; margin-bottom: 15px;">⚠️</div>
-                    <h4 style="font-weight: 800; margin-bottom: 10px;">${data.error}</h4>
-                    <p style="color: #546e7a; font-weight: 500; line-height: 1.5;">${data.suggestion || 'Please try again with a different image.'}</p>
-                    <button class="btn btn-outline-danger mt-3" onclick="location.reload()" style="border-radius: 10px; font-weight: 700;">Try Again</button>
+                    <h4 style="font-weight: 800; margin-bottom: 10px;">${errorText}</h4>
+                    <p style="color: #68766F; font-weight: 500; line-height: 1.5;">${suggestionText}</p>
+                    <button class="btn btn-outline-danger mt-3" onclick="location.reload()" style="border-radius: 10px; font-weight: 700;">${localizedText("prediction_try_again")}</button>
                 </div>`;
             return;
         }
 
         const isHealthy = data.result.toLowerCase().includes('healthy');
-        const statusColor = isHealthy ? '#2e7d32' : '#e65100';
+        const statusColor = isHealthy ? '#287A58' : '#D69A32';
         const confVal = data.confidence;
+        const selectedLang = localStorage.getItem('lang') || 'en';
+        const localizedResult = (data.localized && data.localized[selectedLang]) || data.localized?.en || data;
+        currentPredictionData = data;
+        const resultDescription = localizedResult.description || data.description;
+        const resultRemedy = localizedResult.remedy || data.remedy;
+        const diseaseName = localizedDiseaseName(data.result);
         const buyLink = `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(data.result + " treatment fungicide")}`;
 
         resultBox.innerHTML = `
             <div class="fade-in" style="background: var(--card-bg); border-radius: 30px; border: 1px solid var(--border-color); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); margin-top: 30px; text-align: left;">
-                <div style="background: linear-gradient(90deg, #1b5e20, #4caf50); padding: 30px; color: white;">
+                <div style="background: linear-gradient(90deg, #173B32, #278653); padding: 30px; color: white;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div>
-                            <div style="text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: 2px; opacity: 0.8; margin-bottom: 8px;">AI Diagnostic Report</div>
-                            <h2 style="font-weight: 900; font-size: 2.2rem; margin: 0;">${data.result}</h2>
+                            <div data-i18n="analysis_report" style="text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: 2px; opacity: 0.8; margin-bottom: 8px;">AI Diagnostic Report</div>
+                            <h2 id="predictedDiseaseName" style="font-weight: 900; font-size: 2.2rem; margin: 0;">${diseaseName}</h2>
                         </div>
                         <div style="text-align: right;">
                             <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 1.2rem;">
-                                ${confVal.toFixed(2)}% <span style="font-size: 0.8rem; font-weight: 500;">Confidence</span>
+                                ${confVal.toFixed(2)}% <span data-i18n="confidence_label" style="font-size: 0.8rem; font-weight: 500;">Confidence</span>
                             </div>
                         </div>
                     </div>
@@ -1010,18 +1239,18 @@ document.getElementById("btn-predict").onclick = function () {
                         <div class="col-lg-6">
                             <div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
                                 <img src="${data.gradcam || preview.src}" style="width: 100%; display: block;">
-                                <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6); color: white; padding: 6px 12px; border-radius: 8px; font-size: 10px; font-weight: 800;">Grad-CAM Analysis</div>
+                                <div data-i18n="gradcam_analysis" style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6); color: white; padding: 6px 12px; border-radius: 8px; font-size: 10px; font-weight: 800;">Grad-CAM Analysis</div>
                             </div>
-                            <p style="margin-top:15px; font-size:12px; color:#78909c; font-style:italic;">Heatmap shows symptoms detection area.</p>
+                            <p data-i18n="heatmap_description" style="margin-top:15px; font-size:12px; color:#68766F; font-style:italic;">Heatmap shows the area where symptoms were detected.</p>
                         </div>
 
                         <div class="col-lg-6">
                             <div style="background: rgba(0,0,0,0.02); border: 1px solid var(--border-color); border-radius: 20px; padding: 24px; height:100%;">
-                                <h6 style="font-weight: 800; font-size: 0.75rem; color: #78909c; text-transform: uppercase; margin-bottom: 20px;">Confidence Analysis</h6>
+                                <h6 data-i18n="confidence_analysis" style="font-weight: 800; font-size: 0.75rem; color: #68766F; text-transform: uppercase; margin-bottom: 20px;">Confidence Analysis</h6>
                                 <div style="height:150px; position:relative; margin-bottom:25px;">
                                     <canvas id="confidenceChart"></canvas>
                                 </div>
-                                <h6 style="font-weight: 800; font-size: 0.75rem; color: #78909c; text-transform: uppercase; margin-bottom: 15px;">Multi-Model Consensus</h6>
+                                <h6 data-i18n="primary_cnn_model" style="font-weight: 800; font-size: 0.75rem; color: #68766F; text-transform: uppercase; margin-bottom: 15px;">Primary CNN Model</h6>
                                 ${(data.classifiers || []).map(c => `
                                     <div style="margin-bottom: 12px;">
                                         <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
@@ -1033,6 +1262,9 @@ document.getElementById("btn-predict").onclick = function () {
                                         </div>
                                     </div>
                                 `).join('')}
+                                <p style="margin: 12px 0 0; color: #68766F; font-size: 0.8rem; line-height: 1.5;">
+                                    <span data-i18n="model_disclaimer">The model score is not a guarantee of field accuracy. This model predicts Healthy, Powdery Mildew, or Rust only; confirm important treatment decisions with a local agricultural expert.</span>
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -1041,30 +1273,30 @@ document.getElementById("btn-predict").onclick = function () {
                         <div class="col-md-6">
                             <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 24px; border-left: 6px solid ${statusColor}; height:100%;">
                                 <h6 data-i18n="disease_profile" style="color: ${statusColor}; font-weight: 800; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 10px;">Disease Profile</h6>
-                                <p style="margin: 0; color: var(--text-color); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap;">${data.description}</p>
+                                <p id="result-description" style="margin: 0; color: var(--text-color); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap;">${resultDescription}</p>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div style="background: rgba(255, 152, 0, 0.05); border: 1px solid #ffe0b2; border-radius: 20px; padding: 24px; border-left: 6px solid #ff9800; height:100%;">
-                                <h6 data-i18n="general_remedy" style="color: #e65100; font-weight: 800; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 10px;">General Remedy</h6>
-                                <p style="margin: 0; color: var(--text-color); font-size: 0.95rem; line-height: 1.6; font-weight: 500; white-space: pre-wrap;">${data.remedy}</p>
+                            <div style="background: rgba(214, 154, 50, 0.05); border: 1px solid #FBF3E2; border-radius: 20px; padding: 24px; border-left: 6px solid #D69A32; height:100%;">
+                                <h6 data-i18n="general_remedy" style="color: #D69A32; font-weight: 800; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 10px;">General Remedy</h6>
+                                <p id="result-remedy" style="margin: 0; color: var(--text-color); font-size: 0.95rem; line-height: 1.6; font-weight: 500; white-space: pre-wrap;">${resultRemedy}</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- NEW: Recommended Products Marketplace -->
                     <div style="margin-top: 30px;">
-                        <h6 style="font-weight: 800; font-size: 0.75rem; color: #78909c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
-                            <i class="fas fa-shopping-basket me-2"></i>Recommended Products & Treatment
+                        <h6 style="font-weight: 800; font-size: 0.75rem; color: #68766F; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                            <i class="fas fa-shopping-basket me-2"></i><span data-i18n="recommended_products">Recommended Products &amp; Treatment</span>
                         </h6>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
                             ${(productRecommendations(data.result, data.confidence).recs || []).map(p => `
-                                <div style="background: white; border: 1px solid #e0e0e0; border-radius: 18px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                                    <div style="font-weight: 900; color: #1b5e20; font-size: 1.1rem; margin-bottom: 8px;">${p.name}</div>
-                                    <div style="font-size: 0.85rem; color: #607d8b; line-height: 1.4; margin-bottom: 15px;">${p.use}</div>
+                                <div style="background: white; border: 1px solid #E1E8E2; border-radius: 18px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    <div class="result-product-name" data-product-name="${p.name}" style="font-weight: 900; color: #173B32; font-size: 1.1rem; margin-bottom: 8px;">${localizedProductName(p.name)}</div>
+                                    <div class="result-product-use" data-product-use="${p.use}" style="font-size: 0.85rem; color: #68766F; line-height: 1.4; margin-bottom: 15px;">${localizedProductUse(p.use)}</div>
                                     <a href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(p.name)}" target="_blank" 
-                                       style="display: block; text-align: center; background: #1976d2; color: white; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.9rem;">
-                                        Buy on Marketplace
+                                       style="display: block; text-align: center; background: #287A58; color: white; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.9rem;">
+                                        <span data-i18n="buy_marketplace">Buy on Marketplace</span>
                                     </a>
                                 </div>
                             `).join('')}
@@ -1072,27 +1304,33 @@ document.getElementById("btn-predict").onclick = function () {
                     </div>
 
                     ${data.weather_advice ? `
-                    <div style="background: #e3f2fd; border: 1px solid #bbdefb; border-radius: 20px; padding: 24px; margin-top: 24px; display: flex; align-items: center; gap: 15px;">
+                    <div style="background: #EAF1EC; border: 1px solid #EAF1EC; border-radius: 20px; padding: 24px; margin-top: 24px; display: flex; align-items: center; gap: 15px;">
                         <div style="font-size: 2rem;">🌦️</div>
                         <div>
-                            <h6 style="color: #1565c0; font-weight: 800; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 5px;">Weather Suggestion</h6>
-                            <p style="margin: 0; color: #0d47a1; font-size: 0.95rem; font-weight: 600;">${data.weather_advice}</p>
+                            <h6 data-i18n="weather_suggestion" style="color: #287A58; font-weight: 800; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 5px;">Weather Suggestion</h6>
+                            <p id="result-weather-advice" style="margin: 0; color: #287A58; font-size: 0.95rem; font-weight: 600;">${localizedResult.weather_advice || data.weather_advice}</p>
                         </div>
                     </div>` : ''}
 
                     <div style="margin-top: 35px; display: flex; gap: 15px; flex-wrap: wrap;">
-                        <button class="btn" onclick="speakResult('${data.result}', '${data.remedy}')" 
-                                style="background: white; color: #1b5e20; border: 2px solid #1b5e20; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                            <i class="fas fa-volume-up"></i> Listen
+                        <button class="btn" onclick="speakResult('${data.result}', this)"
+                                style="background: white; color: #173B32; border: 2px solid #173B32; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <i class="fas fa-volume-up"></i> <span data-i18n="listen">Listen</span>
                         </button>
+                        <div class="agri-speech-controls" data-speech-controls>
+                            <button type="button" class="btn btn-outline-secondary" data-speech-action="pause" data-i18n="speech_pause">Pause</button>
+                            <button type="button" class="btn btn-outline-secondary" data-speech-action="resume" data-i18n="speech_resume">Resume</button>
+                            <button type="button" class="btn btn-outline-secondary" data-speech-action="stop" data-i18n="speech_stop">Stop</button>
+                            <span class="speech-status" role="status" aria-live="polite"></span>
+                        </div>
                         <a href="/download_report/${data.id}" target="_blank" class="btn" 
-                           style="background: #1b5e20; color: white; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none;">
-                            <i class="fas fa-file-pdf"></i> PDF Report
+                           style="background: #173B32; color: white; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none;">
+                            <i class="fas fa-file-pdf"></i> <span data-i18n="view_report">PDF Report</span>
                         </a>
                         ${!isHealthy ? `
                         <a href="${buyLink}" target="_blank" class="btn" 
-                           style="background: #e65100; color: white; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none;">
-                            <i class="fas fa-shopping-cart"></i> Buy Now
+                           style="background: #D69A32; color: white; border-radius: 14px; padding: 14px 24px; font-weight: 700; flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none;">
+                            <i class="fas fa-shopping-cart"></i> <span data-i18n="buy_now">Buy Now</span>
                         </a>` : ''}
                     </div>
                 </div>
@@ -1104,10 +1342,10 @@ document.getElementById("btn-predict").onclick = function () {
         window.myChart = new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: data.top3.map(i => i.label),
+                labels: data.top3.map(i => localizedDiseaseName(i.label)),
                 datasets: [{
                     data: data.top3.map(i => i.confidence),
-                    backgroundColor: [statusColor, '#90a4ae', '#cfd8dc'],
+                    backgroundColor: [statusColor, '#68766F', '#E1E8E2'],
                     borderRadius: 8
                 }]
             },
@@ -1118,34 +1356,93 @@ document.getElementById("btn-predict").onclick = function () {
                 plugins: { legend: { display: false } },
                 scales: {
                     x: { beginAtZero: true, max: 100, display: false },
-                    y: { grid: { display: false }, ticks: { font: { weight: 'bold' }, color: '#78909c' } }
+                    y: { grid: { display: false }, ticks: { font: { weight: 'bold' }, color: '#68766F' } }
                 }
             }
         });
 
-        lastPrediction = { result: data.result, confidence: confVal, remedy: data.remedy, description: data.description, top3: data.top3 };
+        lastPrediction = {
+            result: data.result,
+            confidence: confVal,
+            remedy: resultRemedy,
+            description: resultDescription,
+            top3: data.top3,
+            lang: selectedLang
+        };
         setAssistantVisible(true);
         resultBox.scrollIntoView({ behavior: 'smooth' });
         
         // Re-apply language to translate the new dashboard headers
-        if (window.applyLanguage) {
-            applyLanguage(localStorage.getItem('lang') || 'en');
-        }
+        if (window.applyLanguage) window.applyLanguage(selectedLang);
     })
     .catch(err => {
+        clearInterval(interval);
         loader.style.display = "none";
-        console.error(err);
+        console.error("Prediction failed:", err);
+        const errorCard = document.createElement("div");
+        errorCard.className = "prediction-error";
+        const errorTitle = document.createElement("h4");
+        errorTitle.textContent = localizedText("prediction_error_title");
+        const errorMessage = document.createElement("p");
+        errorMessage.textContent = err.message || localizedText("prediction_retry");
+        errorCard.append(errorTitle, errorMessage);
+        resultBox.replaceChildren(errorCard);
+        resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 };
 
-window.speakResult = function(disease, remedy) {
-    const lang = localStorage.getItem('lang') || 'en';
-    const text = `${disease}. Treatment: ${remedy}`;
-    const ut = new SpeechSynthesisUtterance(text);
-    const langMap = { 'hi': 'hi-IN', 'kn': 'kn-IN', 'mr': 'mr-IN', 'en': 'en-US' };
-    ut.lang = langMap[lang] || 'en-US';
-    ut.rate = 0.9;
-    window.speechSynthesis.speak(ut);
+window.onAgriGuardLanguageChange = function(lang) {
+    if (Number.isFinite(lastWeatherTemp) && Number.isFinite(lastWeatherHumidity)) {
+        renderWeather(lastWeatherTemp, lastWeatherHumidity);
+    }
+
+    if (vaMicBtn && !isListening) vaMicBtn.textContent = localizedText("start_mic");
+    if (!currentPredictionData) return;
+
+    const localized = (currentPredictionData.localized && currentPredictionData.localized[lang])
+        || (currentPredictionData.localized && currentPredictionData.localized.en)
+        || currentPredictionData;
+    const diseaseName = document.getElementById("predictedDiseaseName");
+    const description = document.getElementById("result-description");
+    const remedy = document.getElementById("result-remedy");
+    const weatherAdvice = document.getElementById("result-weather-advice");
+    if (diseaseName) diseaseName.textContent = localizedDiseaseName(currentPredictionData.result);
+    if (description && localized.description) description.textContent = localized.description;
+    if (remedy && localized.remedy) remedy.textContent = localized.remedy;
+    if (weatherAdvice && localized.weather_advice) weatherAdvice.textContent = localized.weather_advice;
+
+    if (lastPrediction) {
+        lastPrediction.remedy = localized.remedy || lastPrediction.remedy;
+        lastPrediction.description = localized.description || lastPrediction.description;
+        lastPrediction.lang = lang;
+    }
+    document.querySelectorAll(".result-product-name").forEach(el => {
+        el.textContent = localizedProductName(el.dataset.productName || "");
+    });
+    document.querySelectorAll(".result-product-use").forEach(el => {
+        el.textContent = localizedProductUse(el.dataset.productUse || "");
+    });
+    if (window.myChart && currentPredictionData.top3) {
+        window.myChart.data.labels = currentPredictionData.top3.map(item => localizedDiseaseName(item.label));
+        window.myChart.update();
+    }
+};
+
+window.speakResult = function(disease, button) {
+    const prediction = currentPredictionData || {};
+    const topPredictions = (prediction.top3 || []).map(item =>
+        `${localizedDiseaseName(item.label)}: ${Number(item.confidence || 0).toFixed(1)}%`
+    );
+    const answerParts = [
+        localizedDiseaseName(disease || prediction.result),
+        `${localizedText("confidence_label")}: ${Number(prediction.confidence || (lastPrediction && lastPrediction.confidence) || 0).toFixed(1)}%`,
+        topPredictions.length ? `${localizedText("confidence_analysis")}: ${topPredictions.join(", ")}` : "",
+        document.getElementById("result-description")?.textContent,
+        document.getElementById("result-remedy")?.textContent,
+        document.getElementById("result-weather-advice")?.textContent
+    ].filter(part => part && part.trim());
+    const controls = button && button.parentElement.querySelector("[data-speech-controls]");
+    if (window.agriSpeech) window.agriSpeech.speak(answerParts.join(". "), controls);
 };
 </script>
 

@@ -1,0 +1,1244 @@
+:root {
+    --agri-forest: #173B32;
+    --agri-emerald: #287A58;
+    --agri-mint: #EAF4EC;
+    --agri-pale: #F4F8F4;
+    --agri-white: #FFFFFF;
+    --agri-ink: #202B27;
+    --agri-muted: #68766F;
+    --agri-border: #E1E8E2;
+    --agri-shadow: 0 16px 42px rgba(23, 59, 50, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    isolation: isolate;
+}
+
+body:has(.homepage-content) {
+    background: #EAF3EC;
+}
+
+body:has(#detect3dBackground) {
+    background: #EAF3EC;
+}
+
+.homepage-content {
+    position: relative;
+    z-index: 2;
+    color: #101915;
+    isolation: isolate;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(40, 122, 88, 0.13);
+    background: linear-gradient(105deg, #FFFFFF 0%, #F2F8F3 55%, #E8F4EA 100%) !important;
+    color: var(--agri-forest) !important;
+    box-shadow: 0 5px 22px rgba(23, 59, 50, 0.08);
+}
+
+.content-area {
+    position: relative;
+    z-index: 1;
+}
+
+.main-footer {
+    position: relative;
+    z-index: 1;
+}
+
+body > .agri-hero__canvas {
+    z-index: 0;
+}
+
+body > .detect-scene-background {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    opacity: 0.88;
+}
+
+.detect-scene-background canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#detectSection > .card {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(7px);
+}
+
+.navbar-wrapper {
+    min-height: 48px;
+}
+
+.mobile-menu-panel {
+    top: 68px;
+    max-height: calc(100vh - 68px);
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--agri-forest) !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.top-bar .navbar-brand {
+    color: var(--agri-forest) !important;
+}
+
+.navbar-brand > span:first-child {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid #D7E9DA;
+    border-radius: 12px;
+    background: #EAF4EC;
+    font-size: 19px !important;
+}
+
+.nav-links-desktop {
+    align-items: center;
+    gap: 2px;
+}
+
+.top-bar .nav-links-desktop .nav-link-custom,
+.top-bar .nav-links-desktop .nav-link-custom:visited {
+    color: var(--agri-forest) !important;
+}
+
+.nav-link-custom {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--agri-forest) !important;
+    font-size: 0.84rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom:focus-visible {
+    background: #E1F0E4;
+    color: #145A3D !important;
+}
+
+.nav-controls {
+    border: 1px solid #DCE9DE;
+    background: rgba(255, 255, 255, 0.76) !important;
+}
+
+.top-bar #langSelect {
+    color: var(--agri-forest) !important;
+}
+
+.top-bar #themeToggle {
+    border-color: #D7E5D9;
+    background: #EAF4EC;
+}
+
+.top-bar #themeIcon {
+    stroke: var(--agri-forest);
+}
+
+.top-bar .user-profile-pill {
+    border-radius: 999px;
+    background: #EAF4EC;
+    color: var(--agri-forest) !important;
+}
+
+.top-bar .mobile-menu-btn span {
+    background: var(--agri-forest);
+}
+
+.nav-btn-login,
+.nav-btn-register {
+    min-width: 76px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-weight: 750;
+}
+
+.top-bar .nav-btn-login {
+    border: 1px solid #AFCDB5;
+    background: #FFFFFF;
+    color: var(--agri-forest) !important;
+}
+
+.top-bar .nav-btn-register {
+    border: 1px solid var(--agri-emerald);
+    background: var(--agri-emerald);
+    color: #FFFFFF !important;
+}
+
+.top-bar .nav-btn-register:hover {
+    border-color: var(--agri-forest);
+    background: var(--agri-forest);
+    color: #FFFFFF !important;
+}
+
+.mobile-menu-panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--agri-forest);
+    box-shadow: 0 18px 35px rgba(23, 59, 50, 0.2);
+}
+
+.main-footer {
+    margin-top: 0;
+    padding: 32px 20px;
+    background: var(--agri-forest);
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.footer-inner {
+    display: flex;
+    max-width: 1180px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.footer-brand:hover,
+.footer-links a:hover {
+    color: #CBE8D3;
+    text-decoration: none;
+}
+
+.footer-inner p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+.homepage-content {
+    color: var(--agri-ink);
+    background: transparent;
+}
+
+.home-broadcast {
+    padding: 18px 22px;
+    border-bottom: 1px solid #E8D9B7;
+    background: #FBF7EC;
+    color: #594923;
+}
+
+.home-broadcast .landing-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-broadcast__label {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #F0E4C6;
+    color: #725B25;
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.home-broadcast p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.landing-section {
+    padding: clamp(62px, 8vw, 106px) 22px;
+}
+
+.landing-container {
+    width: min(100%, 1160px);
+    margin: 0 auto;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--agri-emerald);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.section-heading h2,
+.insights-copy h2,
+.about-panel h2 {
+    margin: 0 0 12px;
+    color: #101915;
+    font-size: clamp(2.1rem, 3.8vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+}
+
+.section-heading p,
+.insights-copy > p,
+.about-panel p {
+    margin: 0;
+    color: #34443A;
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.features-section {
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(220, 239, 223, 0.28), transparent 55%),
+        rgba(255, 255, 255, 0.42);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.feature-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 206px;
+    padding: 26px;
+    border: 1px solid var(--agri-border);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(23, 59, 50, 0.035);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #BCD7C4;
+    box-shadow: var(--agri-shadow);
+}
+
+.feature-card__icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--agri-mint);
+    color: var(--agri-emerald);
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.feature-card h3,
+.disease-card h3,
+.step-card h3 {
+    margin: 0 0 8px;
+    color: #101915;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.feature-card p,
+.disease-card p,
+.step-card p {
+    margin: 0;
+    color: #34443A;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.feature-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--agri-emerald);
+    font-size: 0.8rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.feature-card__link:hover {
+    color: var(--agri-forest);
+    text-decoration: underline;
+}
+
+.disease-section {
+    background: rgba(244, 248, 244, 0.4);
+}
+
+.disease-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.disease-card {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid var(--agri-border);
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 26px rgba(23, 59, 50, 0.055);
+}
+
+.disease-card__visual {
+    display: grid;
+    height: 158px;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.78) 0 24%, transparent 25%),
+        linear-gradient(140deg, #E6F3E8, #CDE6D2);
+}
+
+.disease-card__visual span {
+    color: #3F9562;
+    font-size: 4.2rem;
+    line-height: 1;
+    text-shadow: 0 7px 20px rgba(39, 134, 83, 0.18);
+}
+
+.disease-card--mildew .disease-card__visual {
+    background: linear-gradient(140deg, #F2F4E9, #E3EAD1);
+}
+
+.disease-card--mildew .disease-card__visual span {
+    color: #A7B77B;
+}
+
+.disease-card--rust .disease-card__visual {
+    background: linear-gradient(140deg, #F5F0E7, #EADCC4);
+}
+
+.disease-card--rust .disease-card__visual span {
+    color: #A97C3E;
+}
+
+.disease-card__body {
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.status-pill {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.status-pill--healthy {
+    background: #EAF4EC;
+    color: #26734C;
+}
+
+.status-pill--monitor {
+    background: #F5F0E4;
+    color: #8A682F;
+}
+
+.disease-note {
+    margin: 22px 0 0;
+    color: #26372D;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.insights-section {
+    background: rgba(255, 255, 255, 0.42);
+}
+
+.insights-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 76px);
+}
+
+.insights-copy h2 {
+    max-width: 440px;
+}
+
+.insights-points {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    color: var(--agri-forest);
+    font-size: 0.93rem;
+    font-weight: 650;
+    list-style: none;
+}
+
+.insights-points li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.insights-points li span {
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--agri-mint);
+    color: var(--agri-emerald);
+    font-size: 0.8rem;
+}
+
+.weather-panel {
+    position: relative;
+    z-index: 1;
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid #DCE9DE;
+    border-radius: 22px;
+    background: #FFFFFF;
+    box-shadow: 0 16px 38px rgba(23, 59, 50, 0.12);
+}
+
+.weather-panel__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.weather-panel__icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 15px;
+    background: #FFFFFF;
+    color: var(--agri-emerald);
+    font-size: 1.45rem;
+    box-shadow: 0 5px 15px rgba(23, 59, 50, 0.06);
+}
+
+.weather-panel__heading h3 {
+    margin: 0 0 4px;
+    color: var(--agri-forest);
+    font-size: 1.08rem;
+    font-weight: 750;
+}
+
+.weather-panel__heading p {
+    margin: 0;
+    color: var(--agri-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+.weather-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.weather-controls .form-control {
+    min-width: 180px;
+    min-height: 44px;
+    flex: 1 1 190px;
+    border: 1px solid #D5E2D7;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--agri-ink);
+}
+
+.weather-action {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--agri-emerald);
+    border-radius: 10px;
+    background: var(--agri-emerald);
+    color: #FFFFFF;
+    font-size: 0.83rem;
+    font-weight: 700;
+}
+
+.weather-action:hover,
+.weather-action:focus {
+    border-color: var(--agri-forest);
+    background: var(--agri-forest);
+    color: #FFFFFF;
+}
+
+.weather-action--subtle {
+    border-color: #C7DCCB;
+    background: #FFFFFF;
+    color: var(--agri-forest);
+}
+
+.weather-action--subtle:hover,
+.weather-action--subtle:focus {
+    border-color: var(--agri-emerald);
+    background: #F2F8F3;
+    color: var(--agri-forest);
+}
+
+.weather-info {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #D6E4D8;
+}
+
+.steps-section {
+    background: rgba(244, 248, 244, 0.4);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step-card {
+    position: relative;
+    z-index: 1;
+    min-height: 190px;
+    padding: 22px 18px;
+    border: 1px solid var(--agri-border);
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.step-card__number {
+    display: block;
+    margin-bottom: 24px;
+    color: #7FAE8B;
+    font-size: 0.75rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+}
+
+.step-card h3 {
+    font-size: 0.95rem;
+}
+
+.step-card p {
+    font-size: 0.82rem;
+}
+
+.about-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    background: rgba(255, 255, 255, 0.42);
+}
+
+.about-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: clamp(28px, 5vw, 52px);
+    border: 1px solid #D7E8DA;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #F0F7F1, #E4F1E7);
+}
+
+@media (hover: hover) {
+    .disease-card,
+    .weather-panel,
+    .step-card,
+    .about-panel {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .disease-card:hover,
+    .weather-panel:hover,
+    .step-card:hover,
+    .about-panel:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 42px rgba(23, 59, 50, 0.12);
+    }
+}
+
+.about-panel > div {
+    max-width: 690px;
+}
+
+.about-panel p {
+    max-width: 650px;
+}
+
+.about-link {
+    display: inline-flex;
+    min-width: max-content;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border-radius: 10px;
+    background: var(--agri-forest);
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.about-link:hover {
+    background: var(--agri-emerald);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+#detectSection > .card {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+#detectSection .action-btn {
+    min-height: 64px;
+}
+
+#result > .fade-in {
+    box-shadow: var(--agri-shadow) !important;
+}
+
+.prediction-error {
+    max-width: 760px;
+    margin: 30px auto 0;
+    padding: 24px;
+    border: 1px solid #E8BABA;
+    border-radius: 16px;
+    background: #FFF7F7;
+    color: #842F2F;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(80, 28, 28, 0.08);
+}
+
+.prediction-error h4 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.prediction-error p {
+    margin: 0;
+    color: #5B4545;
+    line-height: 1.6;
+}
+
+#assistantBox > div {
+    border: 1px solid var(--agri-border);
+    box-shadow: var(--agri-shadow) !important;
+}
+
+.history-page,
+.map-page {
+    background: var(--agri-pale);
+    color: var(--agri-ink);
+}
+
+.history-page > .container,
+.map-page > .container,
+.admin-page {
+    max-width: 1220px;
+}
+
+.history-page .card,
+.map-page .card,
+.admin-page .card,
+.auth-page .card {
+    border: 1px solid var(--agri-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(23, 59, 50, 0.06);
+}
+
+.history-page .table,
+.admin-page .table {
+    color: var(--agri-ink);
+}
+
+.history-page .table thead th,
+.admin-page .table thead th {
+    background: #F1F6F1;
+    color: var(--agri-forest);
+    font-size: 0.77rem;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.history-page img,
+.admin-page img {
+    object-fit: cover;
+}
+
+.auth-page {
+    min-height: 65vh;
+    max-width: 1020px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-scene-shell {
+    position: relative;
+    left: 50%;
+    display: flex;
+    width: 100vw;
+    min-height: min(78vh, 820px);
+    align-items: center;
+    justify-content: center;
+    margin-left: -50vw;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.95), transparent 33%),
+        radial-gradient(ellipse at 86% 78%, rgba(205, 233, 209, 0.8), transparent 38%),
+        linear-gradient(135deg, #F5FAF5 0%, #EAF5EC 52%, #E0F0E3 100%);
+}
+
+.auth-scene-background {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.auth-scene-background canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.auth-scene-shell > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-scene-shell {
+    background: transparent;
+}
+
+.auth-card {
+    padding: 40px;
+    border: 1px solid rgba(209, 226, 212, 0.88);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 70px rgba(23, 59, 50, 0.16);
+    backdrop-filter: blur(12px);
+}
+
+.auth-page .card {
+    overflow: hidden;
+}
+
+.auth-card .form-control {
+    min-height: 48px;
+    background: #F8FBF8 !important;
+}
+
+.auth-card .btn[type="submit"] {
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.auth-card .btn[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 25px rgba(23, 59, 50, 0.24);
+}
+
+.map-page #map,
+#map {
+    min-height: 420px;
+    border: 1px solid var(--agri-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.about-page .glass-card {
+    box-shadow: 0 8px 28px rgba(23, 59, 50, 0.06) !important;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.about-page .glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--agri-shadow) !important;
+}
+
+input.form-control,
+select.form-control,
+textarea.form-control {
+    border-color: var(--agri-border);
+    border-radius: 10px;
+}
+
+input.form-control:focus,
+select.form-control:focus,
+textarea.form-control:focus {
+    border-color: #7EB58F;
+    box-shadow: 0 0 0 0.2rem rgba(40, 122, 88, 0.13);
+}
+
+@media (max-width: 1100px) {
+    .nav-links-desktop,
+    .nav-right-desktop {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    .brand-text {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .insights-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .landing-section {
+        padding: 58px 17px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+    .feature-grid,
+    .disease-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: auto;
+        padding: 22px;
+    }
+
+    .disease-card__visual {
+        height: 130px;
+    }
+
+    .step-card {
+        min-height: auto;
+    }
+
+    .step-card__number {
+        margin-bottom: 14px;
+    }
+
+    .weather-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .weather-controls .form-control {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .brand-text {
+        display: none !important;
+    }
+
+    .agri-hero__stats {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .agri-hero__stat {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    .agri-hero__stat-value {
+        font-size: 1.45rem;
+    }
+
+    .agri-hero__stat-label {
+        font-size: 0.65rem;
+    }
+
+    .weather-action {
+        padding: 9px 8px;
+        font-size: 0.78rem;
+    }
+
+    .about-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-links {
+        gap: 10px 15px;
+    }
+
+    #detectSection {
+        padding: 18px !important;
+    }
+
+    #detectSection > .card {
+        padding: 20px !important;
+    }
+
+    .history-page,
+    .map-page {
+        padding: 18px !important;
+    }
+
+    .map-page #map,
+    #map {
+        min-height: 340px;
+    }
+}
+
+[data-theme="dark"] .homepage-content {
+    background: transparent;
+    color: #E1E8E2;
+}
+
+[data-theme="dark"] .top-bar {
+    border-color: #314238;
+    background: linear-gradient(105deg, #173B32, #1B4938) !important;
+}
+
+[data-theme="dark"] .top-bar .navbar-brand,
+[data-theme="dark"] .top-bar .nav-links-desktop .nav-link-custom,
+[data-theme="dark"] .top-bar .nav-links-desktop .nav-link-custom:visited {
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .top-bar .nav-link-custom:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .top-bar .navbar-brand > span:first-child,
+[data-theme="dark"] .top-bar .nav-controls,
+[data-theme="dark"] .top-bar #themeToggle,
+[data-theme="dark"] .top-bar .user-profile-pill {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .top-bar #themeIcon {
+    stroke: #FFFFFF;
+}
+
+[data-theme="dark"] .top-bar .mobile-menu-btn span {
+    background: #FFFFFF;
+}
+
+[data-theme="dark"] .top-bar .nav-btn-login {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .top-bar .nav-btn-register {
+    border-color: #EAF4EC;
+    background: #EAF4EC;
+    color: var(--agri-forest) !important;
+}
+
+[data-theme="dark"] .features-section,
+[data-theme="dark"] .insights-section,
+[data-theme="dark"] .about-section {
+    background: rgba(18, 27, 23, 0.82);
+}
+
+[data-theme="dark"] .disease-section,
+[data-theme="dark"] .steps-section {
+    background: rgba(23, 35, 29, 0.84);
+}
+
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .disease-card,
+[data-theme="dark"] .step-card {
+    border-color: #314238;
+    background: #1E2B24;
+}
+
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .insights-copy h2,
+[data-theme="dark"] .about-panel h2,
+[data-theme="dark"] .feature-card h3,
+[data-theme="dark"] .disease-card h3,
+[data-theme="dark"] .step-card h3 {
+    color: #E5F1E8;
+}
+
+[data-theme="dark"] .feature-card p,
+[data-theme="dark"] .disease-card p,
+[data-theme="dark"] .step-card p,
+[data-theme="dark"] .section-heading p,
+[data-theme="dark"] .insights-copy > p,
+[data-theme="dark"] .about-panel p,
+[data-theme="dark"] .disease-note {
+    color: #AAB8AE;
+}
+
+[data-theme="dark"] .weather-panel,
+[data-theme="dark"] .about-panel,
+[data-theme="dark"] .auth-card {
+    border-color: #31483A;
+    background: linear-gradient(145deg, #1B2B21, #21382A);
+}
+
+[data-theme="dark"] .auth-card .form-control {
+    border-color: #405147;
+    background: #152019 !important;
+    color: #E1E8E2 !important;
+}
+
+[data-theme="dark"] .auth-scene-shell {
+    background: transparent;
+}
+
+[data-theme="dark"] .auth-scene-background {
+    opacity: 0.48;
+}
+
+[data-theme="dark"] .home-broadcast {
+    border-color: #51472D;
+    background: #302A1C;
+    color: #E8D8AC;
+}
+
+[data-theme="dark"] .home-broadcast__label {
+    background: #4B4027;
+    color: #F0D88F;
+}
+
+[data-theme="dark"] .feature-card__link {
+    color: #9FD7AE;
+}
+
+[data-theme="dark"] .weather-panel__heading h3 {
+    color: #E5F1E8;
+}
+
+[data-theme="dark"] .weather-panel__icon,
+[data-theme="dark"] .weather-action--subtle {
+    border-color: #42604B;
+    background: #23372A;
+    color: #D7EADF;
+}
+
+[data-theme="dark"] .weather-controls .form-control {
+    border-color: #405147;
+    background: #152019;
+    color: #E1E8E2;
+}
+
+[data-theme="dark"] .history-page,
+[data-theme="dark"] .map-page {
+    background: #121B17;
+    color: #E1E8E2;
+}
+
+[data-theme="dark"] .history-page .table,
+[data-theme="dark"] .admin-page .table {
+    color: #E1E8E2;
+}
+
+[data-theme="dark"] .history-page .table thead th,
+[data-theme="dark"] .admin-page .table thead th {
+    background: #22352A;
+    color: #D7EADF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

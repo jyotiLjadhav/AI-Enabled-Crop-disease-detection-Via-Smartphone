@@ -1,0 +1,336 @@
+.agri-hero {
+    --hero-forest: #164b38;
+    --hero-emerald: #278653;
+    position: relative;
+    display: flex;
+    min-height: clamp(620px, 92vh, 860px);
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    background:
+        radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.24), transparent 20%),
+        radial-gradient(ellipse at 82% 18%, rgba(204, 239, 211, 0.2), transparent 34%),
+        linear-gradient(180deg, rgba(245, 251, 245, 0.3) 0%, rgba(232, 245, 234, 0.26) 48%, rgba(215, 236, 217, 0.22) 100%);
+}
+
+.agri-hero::before,
+.agri-hero::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.agri-hero::before {
+    z-index: -1;
+    height: 48%;
+    background:
+    repeating-linear-gradient(104deg, transparent 0 28px, rgba(61, 132, 75, 0.12) 29px, transparent 31px 58px),
+    repeating-linear-gradient(76deg, transparent 0 44px, rgba(26, 91, 52, 0.16) 45px, transparent 49px 88px),
+    linear-gradient(180deg, rgba(170, 212, 165, 0.42), rgba(85, 151, 92, 0.62));
+    clip-path: polygon(0 13%, 15% 23%, 30% 14%, 48% 22%, 62% 12%, 81% 20%, 100% 11%, 100% 100%, 0 100%);
+    opacity: 0.58;
+}
+
+.agri-hero::after {
+    z-index: -1;
+    height: 28%;
+    background:
+    repeating-linear-gradient(165deg, transparent 0 21px, rgba(228, 249, 218, 0.3) 22px, transparent 24px 47px),
+    linear-gradient(180deg, transparent, rgba(41, 104, 55, 0.34));
+    mask-image: linear-gradient(180deg, transparent, #000 34%);
+}
+
+.agri-hero__canvas,
+.agri-hero__wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.agri-hero__canvas {
+    position: fixed;
+    z-index: -1;
+    opacity: 1;
+}
+
+.agri-hero__content,
+.agri-hero__scroll {
+    z-index: 1;
+}
+
+.agri-hero__scroll {
+    z-index: 2;
+}
+
+.agri-hero__canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.agri-hero__wash {
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 50% 43%, rgba(7, 37, 27, 0.12) 0%, rgba(7, 37, 27, 0.25) 51%, rgba(5, 26, 20, 0.3) 100%),
+        linear-gradient(90deg, rgba(3, 26, 18, 0.08), transparent 30%, transparent 70%, rgba(3, 26, 18, 0.12));
+}
+
+.agri-hero__content {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 900px);
+    padding: 46px 20px 56px;
+    text-align: center;
+    text-shadow: 0 2px 24px rgba(255, 255, 255, 0.28);
+}
+
+.agri-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 8px 17px;
+    border: 1px solid rgba(80, 145, 94, 0.3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 5px 24px rgba(29, 82, 44, 0.1), inset 0 1px rgba(255, 255, 255, 0.8);
+    color: #287A58;
+    backdrop-filter: blur(10px);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.agri-hero__badge-icon {
+    color: #287A58;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.agri-hero__title {
+    margin: 0 0 18px;
+    color: #173B32;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 850;
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+}
+
+.agri-hero__title span {
+    background: linear-gradient(105deg, #c9f79a 12%, #63d78d 55%, #efffc5 100%);
+    background-clip: text;
+    filter: drop-shadow(0 5px 18px rgba(48, 196, 109, 0.2));
+    -webkit-text-fill-color: transparent;
+}
+
+.agri-hero__copy {
+    max-width: 660px;
+    margin: 0 auto 34px;
+    color: #42584A;
+    font-size: clamp(1rem, 2.3vw, 1.3rem);
+    font-weight: 550;
+    line-height: 1.75;
+}
+
+.agri-hero__copy strong {
+    color: #287A58;
+    font-weight: 800;
+}
+
+.agri-hero__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 39px;
+}
+
+.agri-hero__button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.agri-hero__button:hover {
+    transform: translateY(-2px);
+}
+
+.agri-hero__button:focus-visible,
+.agri-hero__scroll:focus-visible {
+    outline: 3px solid #D6A044;
+    outline-offset: 4px;
+}
+
+.agri-hero__button--primary {
+    background: linear-gradient(110deg, #1d7b50, #39a768);
+    box-shadow: 0 10px 28px rgba(16, 54, 35, 0.36), inset 0 1px rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+}
+
+.agri-hero__button--primary:hover {
+    background: linear-gradient(110deg, #1d7049, #2c9259);
+    box-shadow: 0 13px 32px rgba(16, 54, 35, 0.46), inset 0 1px rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.agri-hero__button--secondary {
+    border-color: rgba(40, 122, 88, 0.32);
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: 0 8px 22px rgba(23, 59, 50, 0.09), inset 0 1px rgba(255, 255, 255, 0.75);
+    color: #173B32;
+    backdrop-filter: blur(8px);
+}
+
+.agri-hero__button--secondary:hover {
+    border-color: rgba(40, 122, 88, 0.6);
+    background: #FFFFFF;
+    color: #173B32;
+    text-decoration: none;
+}
+
+.agri-hero__button span {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.agri-hero__stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.agri-hero__stat {
+    display: grid;
+    gap: 3px;
+    min-width: 105px;
+}
+
+.agri-hero__stat-value {
+    color: #287A58;
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.agri-hero__stat-label {
+    color: #52685A;
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.agri-hero__stat-divider {
+    width: 1px;
+    height: 42px;
+    background: rgba(40, 122, 88, 0.25);
+}
+
+.agri-hero__scroll {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 50%;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 1px solid rgba(40, 122, 88, 0.22);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.82);
+    color: #287A58;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    animation: agri-hero-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes agri-hero-bob {
+    0%, 100% { margin-bottom: 0; }
+    50% { margin-bottom: 6px; }
+}
+
+@media (max-width: 640px) {
+    .agri-hero {
+        min-height: clamp(600px, 88svh, 760px);
+    }
+
+    .agri-hero__canvas {
+        opacity: 1;
+    }
+
+    .agri-hero__wash {
+        background:
+            radial-gradient(ellipse at center, rgba(255, 255, 255, 0.03) 0%, rgba(238, 248, 239, 0.04) 52%, rgba(205, 232, 209, 0.13) 100%);
+    }
+
+    .agri-hero__content {
+        width: min(100% - 28px, 520px);
+        padding: 42px 10px 52px;
+    }
+
+    .agri-hero__badge {
+        gap: 7px;
+        padding: 7px 12px;
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+    }
+
+    .agri-hero__title {
+        font-size: clamp(2.65rem, 12vw, 4rem);
+    }
+
+    .agri-hero__copy br {
+        display: none;
+    }
+
+    .agri-hero__copy {
+        max-width: 430px;
+        margin-bottom: 27px;
+        font-size: 1rem;
+    }
+
+    .agri-hero__actions {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .agri-hero__button {
+        width: min(100%, 300px);
+        min-height: 49px;
+        padding: 12px 18px;
+        font-size: 0.92rem;
+    }
+
+    .agri-hero__stats {
+        gap: 20px;
+    }
+
+    .agri-hero__stat-value {
+        font-size: 1.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agri-hero__scroll {
+        animation: none;
+    }
+
+    .agri-hero__button {
+        transition: none;
+    }
+}

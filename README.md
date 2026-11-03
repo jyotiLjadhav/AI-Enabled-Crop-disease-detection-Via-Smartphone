@@ -1,6 +1,6 @@
 # 🌿 AI-Enabled Crop Disease Detection via Smartphone
 
-An intelligent deep learning–based web application that detects plant leaf diseases using smartphone images using AI and Computer Vision technologies.
+An intelligent deep learning–based web application that detects plant leaf diseases from smartphone images using AI and Computer Vision.
 
 ---
 
@@ -53,13 +53,13 @@ The solution helps farmers identify diseases quickly and take preventive actions
 
 ## 📌 Features
 
-<<<<<<< HEAD
 ✅ Upload plant leaf images from gallery  
 ✅ Capture images directly using smartphone camera  
 ✅ AI-powered disease prediction using CNN  
 ✅ Weather-based farming suggestions  
 ✅ Grad-CAM heatmap visualization (Explainable AI)  
-✅ Progressive Web App (PWA) support   
+✅ Interactive Three.js 3D backgrounds on the homepage and authentication pages
+✅ Progressive Web App (PWA) support
 ✅ Windows EXE generation using PyInstaller  
 ✅ Android APK support using WebView wrapper  
 
@@ -73,6 +73,7 @@ The solution helps farmers identify diseases quickly and take preventive actions
 | Flask | Web Framework |
 | TensorFlow / Keras | Deep Learning Model |
 | HTML / CSS / JavaScript | Frontend UI |
+| Three.js | Interactive 3D homepage background |
 | OpenCV | Image Processing |
 | Grad-CAM | Explainable AI Visualization |
 | PyInstaller | Windows EXE Packaging |
@@ -128,13 +129,13 @@ cd AI-Enabled-Crop-disease-detection-Via-Smartphone
 ## Create Virtual Environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 ## Activate Environment
 
-```bash
-venv\Scripts\Activate.ps1
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
 ## Install Dependencies
@@ -153,7 +154,7 @@ python app.py
 
 Open browser:
 
-```bash
+```text
 http://127.0.0.1:5000/
 ```
 
@@ -169,12 +170,9 @@ http://127.0.0.1:5000/
 
 # 🖥️ Build Windows EXE
 
-```bash
+```powershell
 powershell -ExecutionPolicy Bypass -File packaging/build_exe.ps1
 ```
-
----
-
 
 ---
 
@@ -208,6 +206,13 @@ GitHub: https://github.com/jyotiLjadhav
 # ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
-=======
-`python test_predict.py`
->>>>>>> 6aea3b926969c7e4d444c0b5b18795ce7e76f088
+
+---
+
+# ✅ Quick Smoke Test
+
+Run a quick model inference test:
+
+```bash
+python test_predict.py
+```

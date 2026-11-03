@@ -5,40 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>Crop Disease AI System</title>
+    <title data-i18n="page_title">Crop Disease AI System</title>
 
     <!-- Bootstrap -->
     <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename='css/test.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/botanical-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/app-polish.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/cursor-effects.css') }}" rel="stylesheet">
 
     <!-- PWA -->
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <meta name="theme-color" content="#1b5e20">
+    <meta name="theme-color" content="#173B32">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
 
     <!-- JS -->
     <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
 
     <style>
         :root {
-            --bg-color: #f4f7fb;
-            --text-color: #333;
+            --bg-color: #F4F7F4;
+            --text-color: #202B27;
             --card-bg: #ffffff;
-            --nav-bg: linear-gradient(90deg, #1b5e20, #2e7d32);
-            --footer-bg: linear-gradient(90deg, #1b5e20, #2e7d32);
-            --border-color: #e0e0e0;
+            --nav-bg: #173B32;
+            --footer-bg: #173B32;
+            --border-color: #E1E8E2;
         }
 
         [data-theme="dark"] {
             --bg-color: #121212;
-            --text-color: #e0e0e0;
+            --text-color: #E1E8E2;
             --card-bg: #1e1e1e;
-            --nav-bg: linear-gradient(90deg, #0a2e0c, #1b5e20);
-            --footer-bg: linear-gradient(90deg, #0a2e0c, #1b5e20);
+            --nav-bg: #173B32;
+            --footer-bg: #173B32;
             --border-color: #333333;
         }
 
@@ -107,7 +109,7 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #1b5e20, #4caf50);
+            background: linear-gradient(135deg, #173B32, #278653);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -184,7 +186,7 @@
 
         .msg-user {
             align-self: flex-end;
-            background: #2e7d32;
+            background: #287A58;
             color: white;
             border-bottom-right-radius: 2px;
         }
@@ -201,8 +203,13 @@
 
                 <!-- LEFT: BRAND -->
                 <a class="navbar-brand" href="{{ url_for('index') }}">
-                    <span style="font-size:24px;">🌿</span>
-                    <span data-i18n="brand" class="brand-text">AgriGuard AI</span>
+                    <span style="font-size:24px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#287A58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 4c-8 0-13 3.8-13 10a6 6 0 0 0 6 6c6.2 0 10-5 10-13V4h-3Z" transform="translate(-2 -1)"/>
+                            <path d="M4 20c3-5 7-8 13-11"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">AgriGuard AI</span>
                 </a>
 
                 <!-- CENTER: NAV LINKS (DESKTOP) -->
@@ -211,9 +218,15 @@
                         <span data-i18n="nav_home">Home</span>
                     </a>
                     <a href="{{ url_for('detect') }}" class="btn btn-sm nav-link-custom">
-                        <span>Detect</span>
+                        <span data-i18n="nav_detect">Detect</span>
                     </a>
-                    <a href="{{ url_for('about') }}" class="btn btn-sm nav-link-custom">
+                    <a href="{{ url_for('index') }}#features" class="btn btn-sm nav-link-custom">
+                        <span data-i18n="nav_features">Features</span>
+                    </a>
+                    <a href="{{ url_for('index') }}#diseaseGuide" class="btn btn-sm nav-link-custom">
+                        <span data-i18n="nav_disease_guide">Disease Guide</span>
+                    </a>
+                    <a href="{{ url_for('index') }}#aboutSection" class="btn btn-sm nav-link-custom">
                         <span data-i18n="nav_about">About</span>
                     </a>
                 </div>
@@ -222,12 +235,12 @@
                 <div class="nav-right-desktop">
                     <!-- System Toggles -->
                     <div class="nav-controls">
-                        <select id="langSelect" class="form-select form-select-sm border-0"
+                        <select id="langSelect" class="form-select form-select-sm border-0" data-i18n-aria-label="language"
                             style="width:auto; background:transparent; color:#fff; font-weight:800; cursor:pointer;">
                             <option value="en" style="color:#000;">EN</option>
                             <option value="hi" style="color:#000;">HI</option>
                             <option value="mr" style="color:#000;">MR</option>
-                            <option value="kn" style="color:#000;">KN</option>
+                            <option value="kn" style="color:#000;">ಕನ್ನಡ</option>
                         </select>
                         <div id="themeToggle" class="theme-toggle">
                             <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -262,7 +275,7 @@
                                 <h6 class="dropdown-header text-danger">System Control</h6>
                             </li>
                             <li><a class="dropdown-item-custom" href="{{ url_for('admin_dashboard') }}"
-                                    style="color: #c62828;">🛡️ Admin Dashboard</a></li>
+                                    style="color: #C74747;">🛡️ Admin Dashboard</a></li>
                             {% endif %}
 
                             <li>
@@ -274,8 +287,8 @@
                     </div>
                     {% else %}
                     <div class="nav-auth-desktop">
-                        <a href="{{ url_for('login') }}" class="btn btn-sm nav-btn-login">Login</a>
-                        <a href="{{ url_for('register') }}" class="btn btn-sm nav-btn-register">Register</a>
+                        <a href="{{ url_for('login') }}" class="btn btn-sm nav-btn-login" data-i18n="login">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-sm nav-btn-register" data-i18n="register">Register</a>
                     </div>
                     {% endif %}
                 </div>
@@ -298,9 +311,15 @@
                 <span data-i18n="nav_home">Home</span>
             </a>
             <a href="{{ url_for('detect') }}" class="mobile-nav-link">
-                <span>Detect</span>
+                <span data-i18n="nav_detect">Detect</span>
             </a>
-            <a href="{{ url_for('about') }}" class="mobile-nav-link">
+            <a href="{{ url_for('index') }}#features" class="mobile-nav-link">
+                <span data-i18n="nav_features">Features</span>
+            </a>
+            <a href="{{ url_for('index') }}#diseaseGuide" class="mobile-nav-link">
+                <span data-i18n="nav_disease_guide">Disease Guide</span>
+            </a>
+            <a href="{{ url_for('index') }}#aboutSection" class="mobile-nav-link">
                 <span data-i18n="nav_about">About</span>
             </a>
 
@@ -308,20 +327,20 @@
 
             <!-- Mobile Controls -->
             <div class="mobile-nav-section">
-                <label style="font-size:12px; font-weight:800; text-transform:uppercase; opacity:0.6;">Language</label>
-                <select id="langSelectMobile" class="form-select form-select-sm border-0 mt-2"
+                <label data-i18n="language" style="font-size:12px; font-weight:800; text-transform:uppercase; opacity:0.6;">Language</label>
+                <select id="langSelectMobile" class="form-select form-select-sm border-0 mt-2" data-i18n-aria-label="language"
                     style="background:rgba(0,0,0,0.1); color:#fff; font-weight:800;">
                     <option value="en" style="color:#000;">English</option>
                     <option value="hi" style="color:#000;">Hindi</option>
                     <option value="mr" style="color:#000;">Marathi</option>
-                    <option value="kn" style="color:#000;">Kannada</option>
+                    <option value="kn" style="color:#000;">ಕನ್ನಡ</option>
                 </select>
             </div>
 
             <div class="mobile-nav-section" style="margin-top:12px;">
                 <button id="themeToggleMobile" class="btn btn-sm w-100" 
                     style="background:rgba(0,0,0,0.1); color:#fff; font-weight:800; border-radius:10px;">
-                    🌙 Toggle Dark Mode
+                    <span data-i18n="toggle_dark_mode">🌙 Toggle Dark Mode</span>
                 </button>
             </div>
 
@@ -330,19 +349,19 @@
             <!-- Mobile Auth -->
             {% if current_user.is_authenticated %}
             <div class="mobile-nav-section">
-                <div style="font-size:12px; font-weight:800; text-transform:uppercase; opacity:0.6;">Account</div>
-                <a href="{{ url_for('history') }}" class="mobile-nav-link-secondary">📊 My History</a>
+                <div data-i18n="account" style="font-size:12px; font-weight:800; text-transform:uppercase; opacity:0.6;">Account</div>
+                <a href="{{ url_for('history') }}" class="mobile-nav-link-secondary">📊 <span data-i18n="my_history">My History</span></a>
                 {% if current_user.is_admin %}
                 <a href="{{ url_for('admin_dashboard') }}" class="mobile-nav-link-secondary">🛡️ Admin Dashboard</a>
                 {% endif %}
-                <a href="{{ url_for('logout') }}" class="mobile-nav-link-secondary" style="color:#ff5252;">🚪 Logout</a>
+                <a href="{{ url_for('logout') }}" class="mobile-nav-link-secondary" style="color:#C74747;">🚪 <span data-i18n="logout">Logout</span></a>
             </div>
             {% else %}
             <div class="mobile-nav-section">
                 <a href="{{ url_for('login') }}" class="btn btn-sm w-100 mb-2" 
-                    style="background:rgba(255,255,255,0.2); color:#fff; font-weight:700; border-radius:8px;">Login</a>
+                    data-i18n="login" style="background:rgba(255,255,255,0.2); color:#fff; font-weight:700; border-radius:8px;">Login</a>
                 <a href="{{ url_for('register') }}" class="btn btn-sm w-100" 
-                    style="background:white; color:#1b5e20; font-weight:800; border-radius:8px;">Register</a>
+                    data-i18n="register" style="background:white; color:#173B32; font-weight:800; border-radius:8px;">Register</a>
             </div>
             {% endif %}
         </div>
@@ -420,7 +439,7 @@
 
         .nav-btn-register {
             background: white;
-            color: #1b5e20;
+            color: #173B32;
             font-weight: 800;
             border-radius: 20px;
             padding: 6px 15px;
@@ -608,7 +627,7 @@
             font-size: 11px;
             text-transform: uppercase;
             font-weight: 800;
-            color: #78909c;
+            color: #68766F;
             padding: 5px 12px;
         }
     </style>
@@ -654,15 +673,15 @@
         });
 
         // Sync language selection between desktop and mobile
-        const langSelectDesktop = document.getElementById('langSelect');
-        const langSelectMobile = document.getElementById('langSelectMobile');
+        const desktopLanguageSelector = document.getElementById('langSelect');
+        const mobileLanguageSelector = document.getElementById('langSelectMobile');
 
-        if (langSelectDesktop && langSelectMobile) {
-            langSelectDesktop.addEventListener('change', function () {
-                langSelectMobile.value = this.value;
+        if (desktopLanguageSelector && mobileLanguageSelector) {
+            desktopLanguageSelector.addEventListener('change', function () {
+                mobileLanguageSelector.value = this.value;
             });
-            langSelectMobile.addEventListener('change', function () {
-                langSelectDesktop.value = this.value;
+            mobileLanguageSelector.addEventListener('change', function () {
+                desktopLanguageSelector.value = this.value;
             });
         }
 
@@ -682,7 +701,7 @@
             {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
             {% for category, message in messages %}
-            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert"
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert" data-flash-message="{{ message }}"
                 style="border-radius: 12px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
                 {{ message }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -696,9 +715,18 @@
     </div>
 
     <!-- FOOTER -->
-    <div class="main-footer">
-        &copy; 2026 | AI Based Crop Disease Detection System | Deep Learning Project
-    </div>
+    <footer class="main-footer">
+        <div class="footer-inner">
+            <a class="footer-brand" href="{{ url_for('index') }}">🌿 AgriGuard AI</a>
+            <p id="footerText">&copy; 2026 | AI Based Crop Disease Detection System | Deep Learning Project</p>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="{{ url_for('index') }}#features" data-i18n="nav_features">Features</a>
+                <a href="{{ url_for('index') }}#diseaseGuide" data-i18n="nav_disease_guide">Disease Guide</a>
+                <a href="{{ url_for('about') }}" data-i18n="nav_about">About</a>
+                <a href="{{ url_for('map_view') }}" data-i18n="nav_map">Outbreak Map</a>
+            </nav>
+        </div>
+    </footer>
 
     <script>
         // Register service worker for offline support (PWA)
@@ -732,26 +760,20 @@
         const likeBtn = document.getElementById('likeBtn');
         const likeIcon = document.getElementById('likeIcon');
 
-        function setLike(isLiked) {
-            if (isLiked) {
-                likeIcon.style.fill = "#ff4d4d";
-                likeIcon.style.stroke = "#ff4d4d";
-                likeBtn.style.transform = "scale(1.1)";
-            } else {
-                likeIcon.style.fill = "none";
-                likeIcon.style.stroke = "white";
-                likeBtn.style.transform = "scale(1)";
+        if (likeBtn && likeIcon) {
+            function setLike(isLiked) {
+                likeIcon.style.fill = isLiked ? "#C74747" : "none";
+                likeIcon.style.stroke = isLiked ? "#C74747" : "white";
+                likeBtn.style.transform = isLiked ? "scale(1.1)" : "scale(1)";
+                localStorage.setItem('liked', isLiked);
             }
-            localStorage.setItem('liked', isLiked);
+
+            setLike(localStorage.getItem('liked') === 'true');
+            likeBtn.addEventListener('click', () => {
+                const currentLiked = localStorage.getItem('liked') === 'true';
+                setLike(!currentLiked);
+            });
         }
-
-        const isLiked = localStorage.getItem('liked') === 'true';
-        setLike(isLiked);
-
-        likeBtn.addEventListener('click', () => {
-            const currentLiked = localStorage.getItem('liked') === 'true';
-            setLike(!currentLiked);
-        });
     </script>
 
     <script>
@@ -782,11 +804,102 @@
             },
             kn: {
                 nav_home: "ಮುಖಪುಟ", nav_history: "ಇತಿಹಾಸ", nav_map: "ನಕ್ಷೆ", nav_about: "ಬಗ್ಗೆ",
+                nav_detect: "ರೋಗ ಪತ್ತೆ", nav_features: "ವೈಶಿಷ್ಟ್ಯಗಳು", nav_disease_guide: "ರೋಗ ಮಾರ್ಗದರ್ಶಿ",
+                login: "ಲಾಗಿನ್", register: "ನೋಂದಣಿ", logout: "ಲಾಗ್ ಔಟ್", language: "ಭಾಷೆ",
+                account: "ಖಾತೆ", my_history: "ನನ್ನ ಇತಿಹಾಸ", toggle_dark_mode: "🌙 ಡಾರ್ಕ್ ಮೋಡ್ ಬದಲಿಸಿ",
                 brand: "ಬೆಳೆ ರೋಗ ಪತ್ತೆ ವ್ಯವಸ್ಥೆ",
                 hero_title: "ಅಗ್ರಿಗಾರ್ಡ್ ಎಐ",
                 hero_subtitle: "AI-ಚಾಲಿತ ಬೆಳೆ ರೋಗ ಪತ್ತೆ",
+                hero_badge: "ಸ್ಮಾರ್ಟ್ ಕೃಷಿಗಾಗಿ ಎಐ", hero_copy: "ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕ್ಯಾಮೆರಾದಿಂದ ಸೆರೆಹಿಡಿದು ರೋಗ ಪತ್ತೆ ಮಾಡಿ.",
+                hero_features: "ತ್ವರಿತ ವಿಶ್ಲೇಷಣೆ · ಗ್ರಾಡ್-CAM ದೃಶ್ಯೀಕರಣ · ಹವಾಮಾನ ಸಲಹೆಗಳು",
+                hero_predict: "ಉಚಿತವಾಗಿ ರೋಗ ಪತ್ತೆ ಮಾಡಿ", monitor: "ನಿಮ್ಮ ಬೆಳೆಗಳ ಆರೋಗ್ಯವನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ",
+                stat_accuracy: "ಮಾದರಿ ನಿಖರತೆ", stat_classes: "ಪತ್ತೆ ಮಾಡಬಹುದಾದ ವರ್ಗಗಳು", stat_speed: "ವಿಶ್ಲೇಷಣೆಯ ಸಮಯ",
+                features_eyebrow: "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್", features_title: "ನಿಮ್ಮ ಬೆಳೆಗಳಿಗೆ ಸಂಪೂರ್ಣ ಮಾಹಿತಿ",
+                features_description: "ಬೆಳೆ ಆರೋಗ್ಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಮುಂದಿನ ಕ್ರಮ ನಿರ್ಧರಿಸಲು ಅಗತ್ಯವಾದ ಸಾಧನಗಳು.",
+                feature_detection: "ಎಐ ರೋಗ ಪತ್ತೆ", feature_detection_description: "ಎಲೆಯ ಚಿತ್ರದಿಂದ ಆರೋಗ್ಯಕರ ಸ್ಥಿತಿ, ತುಕ್ಕು ಅಥವಾ ಬೂದಿ ರೋಗವನ್ನು ಗುರುತಿಸಿ.",
+                feature_gradcam: "ದೃಶ್ಯ ವಿವರಣೆ", feature_gradcam_description: "ಗ್ರಾಡ್-CAM ಮೂಲಕ ಮಾದರಿಯ ಗಮನ ಸೆಳೆದಿರುವ ಎಲೆ ಭಾಗಗಳನ್ನು ನೋಡಿ.",
+                feature_history: "ಭವಿಷ್ಯವಾಣಿ ಇತಿಹಾಸ", feature_history_description: "ಹಿಂದಿನ ತಪಾಸಣೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಮತ್ತು ಕಾಲಕ್ರಮೇಣ ಹೋಲಿಸಿ.",
+                feature_map: "ಸ್ಥಳೀಯ ನಕ್ಷೆ", feature_map_description: "ನಿಮ್ಮ ಪ್ರದೇಶಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಸ್ಥಳ ಮತ್ತು ಕೃಷಿ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಿ.",
+                feature_explore_map: "ನಕ್ಷೆ ಅನ್ವೇಷಿಸಿ",
+                feature_weather: "ಹವಾಮಾನ ಮಾಹಿತಿ", feature_weather_description: "ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಹವಾಮಾನ ಆಧಾರಿತ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+                feature_reports: "ಸ್ಪಷ್ಟ ವರದಿಗಳು", feature_reports_description: "ರೋಗ ಪತ್ತೆ, ವಿಶ್ವಾಸದ ಮಟ್ಟ ಮತ್ತು ಸಲಹೆಗಳನ್ನು ಒಂದೇ ವರದಿಯಲ್ಲಿ ನೋಡಿ.",
+                feature_start_diagnosis: "ಪತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", feature_view_history: "ಇತಿಹಾಸ ವೀಕ್ಷಿಸಿ",
+                insights_eyebrow: "ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗಳು", insights_title: "ಹವಾಮಾನ ಮತ್ತು ಬೆಳೆ ಮಾಹಿತಿ",
+                insights_description: "ನಿಮ್ಮ ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಉಪಯುಕ್ತ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.",
+                insights_temperature: "ತಾಪಮಾನ", insights_humidity: "ಆರ್ದ್ರತೆ", insights_risk: "ರೋಗದ ಅಪಾಯ",
+                history_title: "ಇತಿಹಾಸ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", history_subtitle: "ಹಿಂದಿನ ಭವಿಷ್ಯವಾಣಿಗಳು, ಚಿತ್ರಗಳು ಮತ್ತು ರೋಗದ ಪ್ರವೃತ್ತಿಗಳು",
+                new_prediction: "ಹೊಸ ಭವಿಷ್ಯವಾಣಿ", total_predictions: "ಒಟ್ಟು ಭವಿಷ್ಯವಾಣಿಗಳು", most_common: "ಸಾಮಾನ್ಯವಾಗಿ ಕಂಡದ್ದು",
+                based_on_history: "ಸಂಗ್ರಹಿಸಿದ ಇತಿಹಾಸದ ಆಧಾರದಲ್ಲಿ", latest_prediction: "ಇತ್ತೀಚಿನ ಭವಿಷ್ಯವಾಣಿ",
+                stored_locally: "ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ", disease_trends: "ರೋಗದ ಪ್ರವೃತ್ತಿಗಳು",
+                daily_counts: "ದೈನಂದಿನ ಎಣಿಕೆ (ರೇಖಾ ಚಾರ್ಟ್)", prediction_log: "ಭವಿಷ್ಯವಾಣಿ ದಾಖಲೆ",
+                showing_latest: "ಇತ್ತೀಚಿನ", records: "ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ", clear_history: "ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ",
+                date: "ದಿನಾಂಕ", image: "ಚಿತ್ರ", disease: "ರೋಗ", confidence: "ವಿಶ್ವಾಸಾರ್ಹತೆ", action: "ಕ್ರಮ",
+                no_history: "ಇನ್ನೂ ಇತಿಹಾಸವಿಲ್ಲ. ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪ್ರಾರಂಭಿಸಲು ಮೊದಲು ಭವಿಷ್ಯವಾಣಿ ಮಾಡಿ.",
+                view: "ವೀಕ್ಷಿಸಿ", delete: "ಅಳಿಸಿ",
+                map_title: "ಪ್ರಾದೇಶಿಕ ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ",
+                map_description: "ನಿಮ್ಮ ಪ್ರದೇಶದ ಬೆಳೆ ರೋಗ ವರದಿಗಳ ನೈಜ-ಸಮಯದ ದೃಶ್ಯೀಕರಣ.",
+                live_monitoring: "ನೈಜ-ಸಮಯ ಮೇಲ್ವಿಚಾರಣೆ",
+                live_monitoring_description: "ಪ್ರತಿ ಗುರುತು ದೃಢೀಕರಿಸಿದ ರೋಗ ಪತ್ತೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಬಳಕೆದಾರರು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದಂತೆ ಮಾಹಿತಿ ನವೀಕರಿಸುತ್ತದೆ.",
+                prevention_zones: "ಮುನ್ನೆಚ್ಚರಿಕೆ ವಲಯಗಳು",
+                prevention_zones_description: "ಹೆಚ್ಚಿನ ಗುರುತುಗಳಿರುವ ಪ್ರದೇಶಗಳು ಸಾಧ್ಯವಾದ ರೋಗ ಹರಡುವಿಕೆಯನ್ನು ಸೂಚಿಸುತ್ತವೆ. ಅಲ್ಲಿ ಮುನ್ನೆಚ್ಚರಿಕೆ ಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳಿ.",
+                data_integrity: "ಮಾಹಿತಿ ಗೌಪ್ಯತೆ",
+                data_integrity_description: "ರೋಗದ ಪ್ರಾದೇಶಿಕ ನಿಖರತೆಯನ್ನು ಉಳಿಸಿಕೊಂಡು ಬಳಕೆದಾರರ ಗೌಪ್ಯತೆಗಾಗಿ ಸ್ಥಳ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಅಂದಾಜು ಮಟ್ಟದಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+                welcome_back: "ಮತ್ತೆ ಸ್ವಾಗತ", login_subtitle: "ನಿಮ್ಮ ಎಐ ಕೃಷಿ ರೋಗನಿರ್ಣಯಕ್ಕೆ ಪ್ರವೇಶಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ",
+                username_or_email: "ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್", enter_username: "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+                password: "ಗುಪ್ತಪದ", log_in: "ಲಾಗಿನ್ ಮಾಡಿ", no_account: "ಖಾತೆ ಇಲ್ಲವೇ?", register_now: "ಈಗ ನೋಂದಾಯಿಸಿ",
+                create_account: "ಖಾತೆ ತೆರೆಯಿರಿ", register_subtitle: "ಸ್ಮಾರ್ಟ್ ರೈತರ ಸಮುದಾಯಕ್ಕೆ ಸೇರಿ",
+                username: "ಬಳಕೆದಾರ ಹೆಸರು", choose_username: "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+                email_address: "ಇಮೇಲ್ ವಿಳಾಸ", create_password: "ಬಲವಾದ ಗುಪ್ತಪದವನ್ನು ರಚಿಸಿ",
+                have_account: "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
+                about_project: "ಈ ಯೋಜನೆಯ ಬಗ್ಗೆ", project_overview: "ಯೋಜನೆಯ ಪರಿಚಯ",
+                project_description_1: "ಈ ಯೋಜನೆಯು ಸ್ಮಾರ್ಟ್ ಕೃಷಿಗಾಗಿ ಎಐ ಮತ್ತು ಡೀಪ್ ಲರ್ನಿಂಗ್ ಬಳಕೆಯ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿದ ಸ್ಯಾಮ್‌ಸಂಗ್ ಇನ್ನೋವೇಶನ್ ಕ್ಯಾಂಪಸ್ ಕ್ಯಾಪ್‌ಸ್ಟೋನ್ ಯೋಜನೆಯಾಗಿದೆ.",
+                project_description_2: "ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನಿಂದ ತೆಗೆದ ಎಲೆಗಳ ಚಿತ್ರಗಳಲ್ಲಿ ರೋಗ ಪತ್ತೆ ಮಾಡಲು, ಕಾಗಲ್ ಸಸ್ಯ ರೋಗ ಡೇಟಾಸೆಟ್‌ನಲ್ಲಿ ತರಬೇತಿ ಪಡೆದ ಕನ್ವಲ್ಯೂಷನಲ್ ನ್ಯೂರಲ್ ನೆಟ್‌ವರ್ಕ್ (CNN) ಅನ್ನು ಈ ವ್ಯವಸ್ಥೆ ಬಳಸುತ್ತದೆ.",
+                project_description_3: "ಗ್ರಾಡ್-CAM ವಿವರಣಾತ್ಮಕತೆ, ಭವಿಷ್ಯವಾಣಿ ಇತಿಹಾಸ ಮತ್ತು ರೈತರಿಗಾಗಿ ರೂಪಿಸಿದ ಸರಳ ವೆಬ್ ಇಂಟರ್ಫೇಸ್ ಇದರ ಪ್ರಮುಖ ವೈಶಿಷ್ಟ್ಯಗಳು.",
+                github: "GitHub", demo_video: "ಡೆಮೊ ವೀಡಿಯೊ", developer: "ಅಭಿವರ್ಧಕರು", domain: "ಕ್ಷೇತ್ರ",
+                technology_stack: "ತಂತ್ರಜ್ಞಾನಗಳ ಸಮೂಹ",
+                cnn_model: "CNN ಮಾದರಿ", cnn_model_description: "4 ಬ್ಲಾಕ್‌ಗಳಿರುವ TensorFlow ಮತ್ತು Keras ಮಾದರಿ.",
+                flask_backend: "Flask ಬ್ಯಾಕೆಂಡ್", flask_backend_description: "ರೂಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸುವ Python ಚೌಕಟ್ಟು.",
+                sqlite_database: "SQLite ಡೇಟಾಬೇಸ್", sqlite_database_description: "ಭವಿಷ್ಯವಾಣಿ ಇತಿಹಾಸವನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ.",
+                frontend: "ಫ್ರಂಟ್‌ಎಂಡ್", frontend_description: "Vanilla CSS ಮತ್ತು JavaScript ಬಳಸಿ ರೂಪಿಸಿದ ಆಧುನಿಕ UI.",
+                gradcam_xai: "Grad-CAM XAI", gradcam_xai_description: "ಲಕ್ಷಣಗಳನ್ನು ವಿವರಿಸುವ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ.",
+                cnn_architecture: "CNN ವಿನ್ಯಾಸ", architecture_input: "ಇನ್‌ಪುಟ್<br>224x224x3",
+                conv_block_1: "ಕನ್ವಲ್ಯೂಷನ್ ಬ್ಲಾಕ್ 1<br>32 ಫಿಲ್ಟರ್‌ಗಳು",
+                conv_block_2: "ಕನ್ವಲ್ಯೂಷನ್ ಬ್ಲಾಕ್ 2<br>64 ಫಿಲ್ಟರ್‌ಗಳು",
+                conv_block_3: "ಕನ್ವಲ್ಯೂಷನ್ ಬ್ಲಾಕ್ 3<br>128 ಫಿಲ್ಟರ್‌ಗಳು",
+                conv_block_4: "ಕನ್ವಲ್ಯೂಷನ್ ಬ್ಲಾಕ್ 4<br>256 ಫಿಲ್ಟರ್‌ಗಳು",
+                dense_layer: "ಡೆನ್ಸ್ ಪದರ<br>512 ಘಟಕಗಳು", model_output: "ಔಟ್‌ಪುಟ್<br>3 ವರ್ಗಗಳು",
+                model_performance: "ಮಾದರಿಯ ಕಾರ್ಯಕ್ಷಮತೆ", training_accuracy: "ತರಬೇತಿ ನಿಖರತೆ",
+                validation_accuracy: "ಮೌಲ್ಯಮಾಪನ ನಿಖರತೆ", disease_classes: "ರೋಗ ವರ್ಗಗಳು", detection_time: "ಪತ್ತೆ ಸಮಯ",
+                location_placeholder: "ನಗರ ಅಥವಾ ಪ್ರದೇಶದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+                steps_eyebrow: "ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ", steps_title: "ಮೂರು ಸರಳ ಹಂತಗಳಲ್ಲಿ ರೋಗ ಪತ್ತೆ",
+                steps_description: "ಚಿತ್ರದಿಂದ ಫಲಿತಾಂಶ ಮತ್ತು ಮುಂದಿನ ಕ್ರಮದವರೆಗೆ.",
+                step_upload: "ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", step_upload_description: "ಸ್ಪಷ್ಟವಾದ ಎಲೆಯ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಕ್ಯಾಮೆರಾ ಬಳಸಿ.",
+                step_analyze: "ಎಐ ವಿಶ್ಲೇಷಣೆ", step_analyze_description: "ಮಾದರಿ ಎಲೆಯ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಸಾಧ್ಯವಾದ ವರ್ಗವನ್ನು ಗುರುತಿಸುತ್ತದೆ.",
+                step_report: "ವರದಿಯನ್ನು ಪರಿಶೀಲಿಸಿ", step_report_description: "ವಿವರಣೆ, ವಿಶ್ವಾಸದ ಮಟ್ಟ ಮತ್ತು ಸಾಮಾನ್ಯ ಸಲಹೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+                step_register: "ಖಾತೆ ತೆರೆಯಿರಿ", step_register_description: "ನಿಮ್ಮ ತಪಾಸಣೆಗಳನ್ನು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಸಲು ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+                step_review: "ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ", step_review_description: "ಮುಖ್ಯ ಚಿಕಿತ್ಸಾ ನಿರ್ಧಾರಗಳಿಗೆ ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+                about_eyebrow: "ಅಗ್ರಿಗಾರ್ಡ್ ಬಗ್ಗೆ", about_heading: "ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗೆ ಎಐ ಬೆಂಬಲ",
+                about_description: "ಎಲೆಯ ಚಿತ್ರಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಸೀಮಿತ ಬೆಳೆ ಆರೋಗ್ಯ ವರ್ಗಗಳನ್ನು ಗುರುತಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಿದ ಸಹಾಯಕ ಸಾಧನ.",
+                about_learn: "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ", disease_eyebrow: "ಗುರುತಿಸಬಹುದಾದ ವರ್ಗಗಳು", disease_guide: "ರೋಗ ಮಾರ್ಗದರ್ಶಿ",
+                disease_guide_description: "ಈ ಮಾದರಿ ಪರಿಶೀಲಿಸುವ ಬೆಳೆ ಆರೋಗ್ಯ ವರ್ಗಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.",
+                healthy: "ಆರೋಗ್ಯಕರ", powdery_mildew: "ಬೂದಿ ರೋಗ", rust: "ತುಕ್ಕು ರೋಗ",
+                healthy_leaf: "ಆರೋಗ್ಯಕರ ಎಲೆ", healthy_description: "ಗಮನಾರ್ಹ ರೋಗ ಲಕ್ಷಣಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+                powdery_description: "ಎಲೆಯ ಮೇಲ್ಮೈಯಲ್ಲಿ ಬಿಳಿ ಅಥವಾ ಬೂದು ಬಣ್ಣದ ಪುಡಿ ತರಹದ ಕಲೆಗಳು ಕಾಣಿಸಬಹುದು.",
+                rust_description: "ಎಲೆಯ ಮೇಲೆ ಕಿತ್ತಳೆ ಅಥವಾ ಕಂದು ಬಣ್ಣದ ತುಕ್ಕಿನಂತಹ ಕಲೆಗಳು ಕಾಣಿಸಬಹುದು.",
+                disease_disclaimer: "ಚಿತ್ರ ಆಧಾರಿತ ಫಲಿತಾಂಶವು ಖಚಿತ ರೋಗನಿರ್ಣಯವಲ್ಲ. ಅಗತ್ಯವಿದ್ದರೆ ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+                expert_advisory: "ತಜ್ಞರ ಸಲಹೆ", farm_advisory: "ಕೃಷಿ ಸಲಹೆ",
+                weather_conditions: "ಸ್ಥಳೀಯ ಬೆಳೆ ಪರಿಸ್ಥಿತಿಗಳು", weather_description: "ಪ್ರಸ್ತುತ ಹವಾಮಾನಕ್ಕೆ ಅನುಗುಣವಾದ ಪ್ರಾಯೋಗಿಕ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.",
                 about_title: "ಅಗ್ರಿಗಾರ್ಡ್ ಬಗ್ಗೆ",
                 about_subtitle: "ನಿಖರ ಕೃಷಿಗಾಗಿ ಸುಧಾರಿತ ಆಳವಾದ ಕಲಿಕೆಯ ವ್ಯವಸ್ಥೆ.",
+                upload_title: "ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", camera_title: "ಕ್ಯಾಮೆರಾ ಮೂಲಕ ಎಲೆ ಸೆರೆಹಿಡಿಯಿರಿ",
+                camera_tip: "ಎಲೆಯನ್ನು ಚೆನ್ನಾಗಿ ಬೆಳಕಿರುವ ಜಾಗದಲ್ಲಿ ಫ್ರೇಮ್ ಒಳಗೆ ಇರಿಸಿ.",
+                capture_frame: "ಚಿತ್ರ ಸೆರೆಹಿಡಿಯಿರಿ", close_camera: "ಕ್ಯಾಮೆರಾ ಮುಚ್ಚಿ", switch_camera: "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
+                uploading_image: "ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…", scanning_symptoms: "ಎಲೆಯ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
+                disease_profile: "ರೋಗದ ಮಾಹಿತಿ", general_remedy: "ಸಾಮಾನ್ಯ ಚಿಕಿತ್ಸೆ",
+                assistant: "ಕೃಷಿ ಸಹಾಯಕ", voice_assistant: "ಧ್ವನಿ ಎಐ ಸಹಾಯಕ",
+                voice_prompt: "ಬೆಳೆ ರೋಗ ಅಥವಾ ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನಿಸಿ.",
+                va_placeholder: "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ…", voice_ask: "ಕೇಳಿ",
+                start_mic: "ಮೈಕ್ ಪ್ರಾರಂಭಿಸಿ", speak_answer: "ಉತ್ತರವನ್ನು ಕೇಳಿ", you_said: "ನೀವು ಹೇಳಿದ್ದು",
                 btn_choose: "ಚಿತ್ರ ಆರಿಸಿ",
                 btn_camera: "ಕ್ಯಾಮೆರಾ ಬಳಸಿ",
                 btn_predict: "ರೋಗ ಪತ್ತೆ ಹಚ್ಚಿ",
@@ -806,11 +919,88 @@
             },
             hi: {
                 nav_home: "होम", nav_history: "इतिहास", nav_map: "नक्शा", nav_about: "जानकारी",
+                nav_detect: "रोग पहचान", nav_features: "विशेषताएँ", nav_disease_guide: "रोग मार्गदर्शिका",
+                login: "लॉग इन", register: "पंजीकरण", logout: "लॉग आउट", language: "भाषा",
+                account: "खाता", my_history: "मेरा इतिहास", toggle_dark_mode: "🌙 डार्क मोड बदलें",
                 brand: "फसल रोग पहचान प्रणाली",
                 hero_title: "एग्रीगार्ड एआई",
                 hero_subtitle: "AI-आधारित फसल रोग पहचान",
+                hero_badge: "स्मार्ट खेती के लिए AI", hero_copy: "डीप लर्निंग से कुछ ही सेकंड में पौधों के रोग पहचानें। अपनी फसल की रक्षा करें और हर फसल को बचाएं।",
+                hero_features: "त्वरित विश्लेषण · Grad-CAM दृश्यांकन · मौसम सुझाव",
+                hero_predict: "अभी रोग पहचानें", monitor: "अपनी फसलों के स्वास्थ्य की निगरानी करें",
+                stat_accuracy: "AI सटीकता", stat_classes: "रोग श्रेणियाँ", stat_speed: "पहचान का समय",
+                features_eyebrow: "विश्वासपूर्ण निर्णय के लिए", features_title: "शक्तिशाली सुविधाएँ",
+                features_description: "पहली तस्वीर से लेकर खेत के अगले निर्णय तक व्यावहारिक फसल जानकारी।",
+                feature_detection: "AI रोग पहचान", feature_detection_description: "पत्ती की तस्वीर का विश्लेषण करके रोग का अनुमान प्राप्त करें।",
+                feature_gradcam: "Grad-CAM जानकारी", feature_gradcam_description: "हीटमैप में देखें कि अनुमान को किन पत्ती क्षेत्रों ने प्रभावित किया।",
+                feature_history: "अनुमान इतिहास", feature_history_description: "पहले के विश्लेषण और अपने खाते में सहेजे गए परिणाम देखें।",
+                feature_map: "रोग फैलाव मानचित्र", feature_map_description: "मानचित्र पर रोग रिपोर्ट और क्षेत्रीय रुझान देखें।",
+                feature_explore_map: "मानचित्र देखें", feature_weather: "मौसम सुझाव",
+                feature_weather_description: "स्थानीय तापमान और आर्द्रता के आधार पर व्यावहारिक सुझाव पाएं।",
+                feature_reports: "PDF रिपोर्ट", feature_reports_description: "निदान और सुझावों की रिपोर्ट डाउनलोड करें।",
+                feature_start_diagnosis: "जाँच शुरू करें", feature_view_history: "इतिहास देखें",
+                insights_eyebrow: "स्थानीय परिस्थितियाँ", insights_title: "स्मार्ट खेती की जानकारी",
+                insights_description: "अपने स्थानीय मौसम की जाँच करें और उपयोगी सुझाव पाएं।",
+                insights_temperature: "तापमान", insights_humidity: "आर्द्रता", insights_risk: "रोग का जोखिम",
+                history_title: "इतिहास डैशबोर्ड", history_subtitle: "पिछले अनुमान, तस्वीरें और रोग के रुझान",
+                new_prediction: "नया अनुमान", total_predictions: "कुल अनुमान", most_common: "सबसे सामान्य",
+                based_on_history: "सहेजे गए इतिहास के आधार पर", latest_prediction: "नवीनतम अनुमान",
+                stored_locally: "इस डिवाइस पर स्थानीय रूप से सहेजा गया", disease_trends: "रोग के रुझान",
+                daily_counts: "दैनिक गणना (रेखा चार्ट)", prediction_log: "अनुमान लॉग",
+                showing_latest: "नवीनतम", records: "रिकॉर्ड दिखाए जा रहे हैं", clear_history: "इतिहास साफ़ करें",
+                date: "तारीख", image: "तस्वीर", disease: "रोग", confidence: "विश्वास स्तर", action: "कार्रवाई",
+                no_history: "अभी कोई इतिहास नहीं है। डैशबोर्ड शुरू करने के लिए पहले अनुमान करें।",
+                view: "देखें", delete: "हटाएं",
+                map_title: "क्षेत्रीय रोग फैलाव मानचित्र", map_description: "आपके क्षेत्र की फसल रोग रिपोर्ट का वास्तविक समय दृश्य।",
+                live_monitoring: "लाइव निगरानी", live_monitoring_description: "हर मार्कर एक रोग पहचान दर्शाता है। उपयोगकर्ताओं के स्कैन करने पर डेटा अपडेट होता है।",
+                prevention_zones: "रोकथाम क्षेत्र", prevention_zones_description: "अधिक रिपोर्ट वाले क्षेत्र संभावित प्रकोप दर्शाते हैं। यहाँ के किसान रोकथाम करें।",
+                data_integrity: "डेटा गोपनीयता", data_integrity_description: "क्षेत्रीय सटीकता बनाए रखते हुए गोपनीयता के लिए स्थान निर्देशांक अस्पष्ट किए जाते हैं।",
                 about_title: "एग्रीगार्ड के बारे में",
                 about_subtitle: "सटीक कृषि के लिए एक उन्नत डीप लर्निंग सिस्टम।",
+                about_project: "इस परियोजना के बारे में", project_overview: "परियोजना परिचय",
+                project_description_1: "यह Samsung Innovation Campus Capstone परियोजना स्मार्ट कृषि के लिए AI और डीप लर्निंग का उपयोग करती है।",
+                project_description_2: "यह प्रणाली स्मार्टफोन से ली गई पत्ती की तस्वीरों से रोग पहचानने के लिए Kaggle Plant Disease डेटासेट पर प्रशिक्षित CNN का उपयोग करती है।",
+                project_description_3: "मुख्य सुविधाओं में Grad-CAM व्याख्या, अनुमान इतिहास और किसानों के लिए सरल वेब इंटरफ़ेस शामिल हैं।",
+                github: "GitHub", demo_video: "डेमो वीडियो", developer: "विकासकर्ता", domain: "क्षेत्र",
+                technology_stack: "तकनीकी स्टैक", cnn_model: "CNN मॉडल",
+                cnn_model_description: "चार ब्लॉक वाला TensorFlow और Keras मॉडल।",
+                flask_backend: "Flask बैकएंड", flask_backend_description: "रूट प्रबंधित करने वाला Python फ्रेमवर्क।",
+                sqlite_database: "SQLite डेटाबेस", sqlite_database_description: "अनुमान इतिहास संग्रहीत करता है।",
+                frontend: "फ्रंटएंड", frontend_description: "Vanilla CSS और JavaScript से बना आधुनिक UI।",
+                gradcam_xai: "Grad-CAM XAI", gradcam_xai_description: "लक्षणों को समझाने वाली व्याख्यायोग्य AI।",
+                cnn_architecture: "CNN संरचना", architecture_input: "इनपुट<br>224x224x3",
+                conv_block_1: "कन्वोल्यूशन ब्लॉक 1<br>32 फ़िल्टर", conv_block_2: "कन्वोल्यूशन ब्लॉक 2<br>64 फ़िल्टर",
+                conv_block_3: "कन्वोल्यूशन ब्लॉक 3<br>128 फ़िल्टर", conv_block_4: "कन्वोल्यूशन ब्लॉक 4<br>256 फ़िल्टर",
+                dense_layer: "डेंस लेयर<br>512 यूनिट", model_output: "आउटपुट<br>3 श्रेणियाँ",
+                model_performance: "मॉडल प्रदर्शन", training_accuracy: "प्रशिक्षण सटीकता",
+                validation_accuracy: "मान्यकरण सटीकता", disease_classes: "रोग श्रेणियाँ", detection_time: "पहचान का समय",
+                location_placeholder: "शहर या स्थान का नाम दर्ज करें",
+                steps_eyebrow: "यह कैसे काम करता है", steps_title: "तीन आसान चरणों में रोग पहचान",
+                steps_description: "तस्वीर से परिणाम और अगले कदम तक।", step_upload: "तस्वीर अपलोड करें",
+                step_upload_description: "पत्ती की स्पष्ट तस्वीर चुनें या कैमरा इस्तेमाल करें।",
+                step_analyze: "AI विश्लेषण", step_analyze_description: "मॉडल पत्ती के लक्षणों की जाँच कर संभावित श्रेणी बताता है।",
+                step_report: "रिपोर्ट देखें", step_report_description: "विवरण, विश्वास स्तर और सामान्य सुझाव देखें।",
+                step_register: "खाता बनाएं", step_register_description: "अपनी जाँच इतिहास में सहेजने के लिए साइन इन करें।",
+                step_review: "विशेषज्ञ से सलाह लें", step_review_description: "महत्वपूर्ण उपचार निर्णयों के लिए स्थानीय कृषि विशेषज्ञ से संपर्क करें।",
+                about_eyebrow: "AgriGuard के बारे में", about_heading: "कृषि निर्णयों के लिए AI सहायता",
+                about_description: "पत्ती की तस्वीरों का विश्लेषण कर सीमित फसल स्वास्थ्य श्रेणियों की पहचान करने वाला सहायक उपकरण।",
+                about_learn: "और जानें", disease_eyebrow: "पहचान योग्य श्रेणियाँ", disease_guide: "रोग मार्गदर्शिका",
+                disease_guide_description: "इस मॉडल द्वारा जाँची जाने वाली फसल स्वास्थ्य श्रेणियों के बारे में जानें।",
+                healthy: "स्वस्थ", powdery_mildew: "चूर्णिल आसिता", rust: "रतुआ रोग",
+                healthy_leaf: "स्वस्थ पत्ती", healthy_description: "रोग के कोई स्पष्ट लक्षण नहीं दिखे।",
+                powdery_description: "पत्ती की सतह पर सफेद या धूसर पाउडर जैसे धब्बे दिख सकते हैं।",
+                rust_description: "पत्ती पर नारंगी या भूरे रंग के जंग जैसे धब्बे दिख सकते हैं।",
+                disease_disclaimer: "तस्वीर आधारित परिणाम निश्चित निदान नहीं है। जरूरत पड़ने पर कृषि विशेषज्ञ से सलाह लें।",
+                expert_advisory: "विशेषज्ञ सलाह", farm_advisory: "कृषि सलाह",
+                weather_conditions: "स्थानीय फसल परिस्थितियाँ", weather_description: "वर्तमान मौसम के आधार पर व्यावहारिक सुझाव पाएं।",
+                upload_title: "पत्ती की तस्वीर अपलोड करें", camera_title: "कैमरे से पत्ती की तस्वीर लें",
+                camera_tip: "पत्ती को अच्छी रोशनी में फ्रेम के भीतर रखें।", capture_frame: "तस्वीर लें",
+                close_camera: "कैमरा बंद करें", switch_camera: "कैमरा बदलें",
+                uploading_image: "तस्वीर अपलोड हो रही है…", scanning_symptoms: "पत्ती के लक्षण जाँचे जा रहे हैं…",
+                disease_profile: "रोग विवरण", general_remedy: "सामान्य उपचार", assistant: "कृषि सहायक",
+                voice_assistant: "वॉइस AI सहायक", voice_prompt: "फसल रोग या उपचार के बारे में हिंदी में पूछें।",
+                va_placeholder: "अपना प्रश्न यहाँ लिखें…", voice_ask: "पूछें", start_mic: "माइक शुरू करें",
+                speak_answer: "उत्तर सुनें", you_said: "आपने कहा",
                 btn_choose: "फ़ाइल चुनें",
                 btn_camera: "कैमरा खोलें",
                 btn_predict: "रोग पहचानें",
@@ -827,40 +1017,539 @@
                 bot_welcome: "नमस्ते! मैं आपका एआई कृषि सहायक हूं। मैं आपकी कैसे मदद कर सकता हूं?",
                 bot_placeholder: "अपना संदेश लिखें...",
                 footer_text: "© 2026 | एआई आधारित फसल रोग पहचान प्रणाली"
+            },
+            mr: {
+                nav_home: "मुख्यपृष्ठ", nav_history: "इतिहास", nav_map: "नकाशा", nav_about: "माहिती",
+                nav_detect: "रोग ओळखा", nav_features: "वैशिष्ट्ये", nav_disease_guide: "रोग मार्गदर्शक",
+                login: "लॉग इन", register: "नोंदणी", logout: "लॉग आउट", language: "भाषा",
+                account: "खाते", my_history: "माझा इतिहास", toggle_dark_mode: "🌙 डार्क मोड बदला",
+                brand: "पीक रोग ओळख प्रणाली", hero_title: "अ‍ॅग्रीगार्ड एआय",
+                hero_subtitle: "AI-आधारित पीक रोग ओळख", hero_badge: "स्मार्ट शेतीसाठी AI",
+                hero_copy: "डीप लर्निंग वापरून काही सेकंदांत वनस्पतींचे रोग ओळखा. तुमच्या पिकांचे संरक्षण करा आणि प्रत्येक पीक वाचवा.",
+                hero_features: "जलद विश्लेषण · Grad-CAM दृश्यीकरण · हवामान सूचना",
+                hero_predict: "आता रोग ओळखा", monitor: "तुमच्या पिकांच्या आरोग्यावर लक्ष ठेवा",
+                stat_accuracy: "AI अचूकता", stat_classes: "रोग वर्ग", stat_speed: "ओळखण्याचा वेळ",
+                features_eyebrow: "विश्वासाने निर्णय घ्या", features_title: "शक्तिशाली वैशिष्ट्ये",
+                features_description: "पहिल्या छायाचित्रापासून पुढील शेत निर्णयापर्यंत उपयुक्त पीक माहिती.",
+                feature_detection: "AI रोग ओळख", feature_detection_description: "पानाच्या छायाचित्राचे विश्लेषण करून रोगाचा अंदाज मिळवा.",
+                feature_gradcam: "Grad-CAM माहिती", feature_gradcam_description: "अंदाजावर परिणाम करणारे पानाचे भाग हीटमॅपमध्ये पहा.",
+                feature_history: "अंदाज इतिहास", feature_history_description: "मागील विश्लेषणे आणि खात्यात जतन केलेले निकाल पहा.",
+                feature_map: "रोग प्रसार नकाशा", feature_map_description: "नकाशावर रोग नोंदी आणि प्रादेशिक कल पहा.",
+                feature_explore_map: "नकाशा पहा", feature_weather: "हवामान सूचना",
+                feature_weather_description: "स्थानिक तापमान आणि आर्द्रतेवर आधारित उपयुक्त सूचना मिळवा.",
+                feature_reports: "PDF अहवाल", feature_reports_description: "निदान आणि सूचनांचा अहवाल डाउनलोड करा.",
+                feature_start_diagnosis: "तपासणी सुरू करा", feature_view_history: "इतिहास पहा",
+                insights_eyebrow: "स्थानिक परिस्थिती", insights_title: "स्मार्ट शेती माहिती",
+                insights_description: "स्थानिक हवामान तपासा आणि उपयुक्त सूचना मिळवा.",
+                insights_temperature: "तापमान", insights_humidity: "आर्द्रता", insights_risk: "रोगाचा धोका",
+                history_title: "इतिहास डॅशबोर्ड", history_subtitle: "मागील अंदाज, छायाचित्रे आणि रोगाचे कल",
+                new_prediction: "नवीन अंदाज", total_predictions: "एकूण अंदाज", most_common: "सर्वाधिक आढळलेला",
+                based_on_history: "जतन केलेल्या इतिहासावर आधारित", latest_prediction: "अलीकडील अंदाज",
+                stored_locally: "या उपकरणावर स्थानिकरीत्या जतन केले", disease_trends: "रोगाचे कल",
+                daily_counts: "दैनिक संख्या (रेषा आलेख)", prediction_log: "अंदाज नोंद",
+                showing_latest: "अलीकडील", records: "नोंदी दाखवत आहे", clear_history: "इतिहास साफ करा",
+                date: "दिनांक", image: "छायाचित्र", disease: "रोग", confidence: "विश्वास पातळी", action: "कृती",
+                no_history: "अद्याप इतिहास नाही. डॅशबोर्ड सुरू करण्यासाठी प्रथम अंदाज करा.",
+                view: "पहा", delete: "हटवा",
+                map_title: "प्रादेशिक रोग प्रसार नकाशा", map_description: "तुमच्या भागातील पीक रोग नोंदींचे वास्तविक-वेळ दृश्य.",
+                live_monitoring: "थेट निरीक्षण", live_monitoring_description: "प्रत्येक खूण रोग ओळख दर्शवते. वापरकर्त्यांच्या स्कॅननुसार माहिती अद्ययावत होते.",
+                prevention_zones: "प्रतिबंध क्षेत्रे", prevention_zones_description: "अधिक नोंदी असलेली ठिकाणे संभाव्य उद्रेक दर्शवतात. शेतकऱ्यांनी प्रतिबंधक उपाय करावेत.",
+                data_integrity: "माहिती गोपनीयता", data_integrity_description: "प्रादेशिक अचूकता राखून गोपनीयतेसाठी स्थान निर्देशांक अस्पष्ट केले जातात.",
+                about_title: "अ‍ॅग्रीगार्डविषयी", about_subtitle: "अचूक शेतीसाठी प्रगत डीप लर्निंग प्रणाली.",
+                about_project: "या प्रकल्पाबद्दल", project_overview: "प्रकल्प परिचय",
+                project_description_1: "हा Samsung Innovation Campus Capstone प्रकल्प स्मार्ट शेतीसाठी AI आणि डीप लर्निंग वापरतो.",
+                project_description_2: "ही प्रणाली स्मार्टफोनवरील पानांच्या छायाचित्रांतून रोग ओळखण्यासाठी Kaggle Plant Disease डेटासेटवर प्रशिक्षित CNN वापरते.",
+                project_description_3: "मुख्य वैशिष्ट्यांमध्ये Grad-CAM स्पष्टीकरण, अंदाज इतिहास आणि शेतकऱ्यांसाठी सोपा वेब इंटरफेस समाविष्ट आहे.",
+                github: "GitHub", demo_video: "डेमो व्हिडिओ", developer: "विकसक", domain: "क्षेत्र",
+                technology_stack: "तंत्रज्ञान संच", cnn_model: "CNN मॉडेल",
+                cnn_model_description: "चार ब्लॉक असलेले TensorFlow आणि Keras मॉडेल.",
+                flask_backend: "Flask बॅकएंड", flask_backend_description: "रूट्स हाताळणारे Python फ्रेमवर्क.",
+                sqlite_database: "SQLite डेटाबेस", sqlite_database_description: "अंदाज इतिहास साठवतो.",
+                frontend: "फ्रंटएंड", frontend_description: "Vanilla CSS आणि JavaScript वापरून तयार केलेला आधुनिक UI.",
+                gradcam_xai: "Grad-CAM XAI", gradcam_xai_description: "लक्षणे समजावून सांगणारे स्पष्टीकरणक्षम AI.",
+                cnn_architecture: "CNN रचना", architecture_input: "इनपुट<br>224x224x3",
+                conv_block_1: "कन्व्होल्यूशन ब्लॉक 1<br>32 फिल्टर्स", conv_block_2: "कन्व्होल्यूशन ब्लॉक 2<br>64 फिल्टर्स",
+                conv_block_3: "कन्व्होल्यूशन ब्लॉक 3<br>128 फिल्टर्स", conv_block_4: "कन्व्होल्यूशन ब्लॉक 4<br>256 फिल्टर्स",
+                dense_layer: "डेन्स लेयर<br>512 युनिट्स", model_output: "आउटपुट<br>3 वर्ग",
+                model_performance: "मॉडेल कामगिरी", training_accuracy: "प्रशिक्षण अचूकता",
+                validation_accuracy: "प्रमाणीकरण अचूकता", disease_classes: "रोग वर्ग", detection_time: "ओळखण्याचा वेळ",
+                location_placeholder: "शहर किंवा ठिकाणाचे नाव लिहा",
+                steps_eyebrow: "हे कसे कार्य करते", steps_title: "तीन सोप्या टप्प्यांत रोग ओळख",
+                steps_description: "छायाचित्रापासून निकाल आणि पुढील कृतीपर्यंत.", step_upload: "छायाचित्र अपलोड करा",
+                step_upload_description: "पानाचे स्पष्ट छायाचित्र निवडा किंवा कॅमेरा वापरा.",
+                step_analyze: "AI विश्लेषण", step_analyze_description: "मॉडेल पानाची लक्षणे तपासून संभाव्य वर्ग ओळखते.",
+                step_report: "अहवाल तपासा", step_report_description: "वर्णन, विश्वास पातळी आणि सामान्य सूचना पहा.",
+                step_register: "खाते तयार करा", step_register_description: "तुमच्या तपासण्या इतिहासात जतन करण्यासाठी साइन इन करा.",
+                step_review: "तज्ज्ञांचा सल्ला घ्या", step_review_description: "महत्त्वाच्या उपचार निर्णयांसाठी स्थानिक कृषी तज्ज्ञांशी संपर्क साधा.",
+                about_eyebrow: "अ‍ॅग्रीगार्डविषयी", about_heading: "शेती निर्णयांसाठी AI सहाय्य",
+                about_description: "पानांच्या छायाचित्रांचे विश्लेषण करून मर्यादित पीक आरोग्य वर्ग ओळखणारे सहाय्यक साधन.",
+                about_learn: "अधिक जाणून घ्या", disease_eyebrow: "ओळखता येणारे वर्ग", disease_guide: "रोग मार्गदर्शक",
+                disease_guide_description: "या मॉडेलने तपासल्या जाणाऱ्या पीक आरोग्य वर्गांबद्दल जाणून घ्या.",
+                healthy: "निरोगी", powdery_mildew: "भुरी रोग", rust: "तांबेरा रोग",
+                healthy_leaf: "निरोगी पान", healthy_description: "रोगाची ठळक लक्षणे दिसली नाहीत.",
+                powdery_description: "पानाच्या पृष्ठभागावर पांढरे किंवा करडे पावडरसारखे डाग दिसू शकतात.",
+                rust_description: "पानावर नारिंगी किंवा तपकिरी गंजासारखे डाग दिसू शकतात.",
+                disease_disclaimer: "छायाचित्रावर आधारित निकाल निश्चित निदान नाही. गरज असल्यास कृषी तज्ज्ञांचा सल्ला घ्या.",
+                expert_advisory: "तज्ज्ञ सल्ला", farm_advisory: "शेती सल्ला",
+                weather_conditions: "स्थानिक पीक परिस्थिती", weather_description: "सध्याच्या हवामानावर आधारित व्यावहारिक सूचना मिळवा.",
+                upload_title: "पानाचे छायाचित्र अपलोड करा", camera_title: "कॅमेऱ्याने पानाचे छायाचित्र घ्या",
+                camera_tip: "पान चांगल्या प्रकाशात चौकटीत ठेवा.", capture_frame: "छायाचित्र घ्या",
+                close_camera: "कॅमेरा बंद करा", switch_camera: "कॅमेरा बदला",
+                uploading_image: "छायाचित्र अपलोड होत आहे…", scanning_symptoms: "पानाची लक्षणे तपासत आहे…",
+                disease_profile: "रोग माहिती", general_remedy: "सामान्य उपचार", assistant: "शेती सहाय्यक",
+                voice_assistant: "व्हॉइस AI सहाय्यक", voice_prompt: "पीक रोग किंवा उपचाराबद्दल मराठीत विचारा.",
+                va_placeholder: "तुमचा प्रश्न येथे लिहा…", voice_ask: "विचारा", start_mic: "माइक सुरू करा",
+                speak_answer: "उत्तर ऐका", you_said: "तुम्ही म्हणालात",
+                btn_choose: "फाइल निवडा", btn_camera: "कॅमेरा उघडा", btn_predict: "रोग ओळखा",
+                weather_title: "हवामानावर आधारित सूचना", weather_detect: "शोधा", weather_check: "तपासा",
+                analysis_report: "AI निदान अहवाल", consensus_title: "मॉडेल तुलना", marketplace_title: "शिफारस केलेली उत्पादने",
+                btn_listen: "ऐका", btn_pdf: "PDF अहवाल",
+                bot_welcome: "नमस्कार! मी तुमचा AI शेती सहाय्यक आहे. मी तुम्हाला कशी मदत करू?",
+                bot_placeholder: "तुमचा संदेश लिहा...", footer_text: "© 2026 | AI आधारित पीक रोग ओळख प्रणाली"
             }
         };
 
-        function applyLanguage(lang) {
-            localStorage.setItem('lang', lang);
-            const set = translations[lang] || translations.en;
+        Object.assign(translations.en, {
+            language: "Language", location_label: "City or location",
+            loc_detecting: "Detecting location...", loc_ip: "Location detected (IP).", loc_gps: "Location detected (GPS).",
+            loc_unsupported: "Location detection not supported.", loc_denied: "Location access denied.",
+            weather_enter_location: "Please enter a location.", weather_loading: "Fetching weather...",
+            weather_error: "Weather fetch failed.", weather_temp: "TEMPERATURE", weather_humidity: "HUMIDITY",
+            weather_risk_high: "High humidity → Powdery mildew risk increased",
+            weather_risk_moderate: "Moderate humidity → Monitor for fungal diseases",
+            weather_risk_low: "Low humidity → Fungal risk is low",
+            camera_error: "Camera access denied or not supported.",
+            upload_first: "Please upload an image or capture from camera first.",
+            prediction_error_title: "Prediction could not be completed", prediction_retry: "Please check your connection and try again.",
+            prediction_try_again: "Try Again", session_expired: "Your session has expired. Please sign in again before predicting.",
+            unexpected_response: "The prediction service returned an unexpected response", prediction_failed: "Prediction failed. Please try again.",
+            analyzing_patterns: "Analyzing leaf patterns...", running_diagnosis: "Running neural diagnosis...",
+            generating_heatmap: "Generating focus heatmap...", finalizing_report: "Finalizing report...",
+            gradcam_analysis: "Grad-CAM Analysis", heatmap_description: "Heatmap shows the area where symptoms were detected.",
+            confidence_analysis: "Confidence Analysis", primary_cnn_model: "Primary CNN Model",
+            model_disclaimer: "The model score is not a guarantee of field accuracy. This model predicts Healthy, Powdery Mildew, or Rust only; confirm important treatment decisions with a local agricultural expert.",
+            recommended_products: "Recommended Products & Treatment", buy_marketplace: "Buy on Marketplace",
+            buy_now: "Buy Now", weather_suggestion: "Weather Suggestion", listen: "Listen",
+            view_report: "PDF Report", confidence_label: "Confidence",
+            reliability_unknown: "Unknown Reliability", reliability_high: "High Reliability",
+            reliability_moderate: "Moderate Confidence", reliability_low: "Low Confidence - Retake Image",
+            urgency_none: "No Action Needed", urgency_immediate: "Immediate Action Required",
+            urgency_preventive: "Preventive Care Suggested", loading: "Loading...",
+            bot_typing: "Agri-Bot is typing...", bot_error: "Connection error. The AI assistant is offline.",
+            bot_fallback: "I'm not sure how to answer that.", chart_no_data: "No trend data yet. Make a prediction to see the chart.",
+            chart_daily_predictions: "Daily predictions", create_account: "Create Account",
+            register_subtitle: "Join the community of smart farmers", username: "Username",
+            email_address: "Email Address", choose_username: "Choose a username", create_password: "Create a strong password",
+            have_account: "Already have an account?", welcome_back: "Welcome Back",
+            login_subtitle: "Login to access your AI Farm Diagnostics", username_or_email: "Username or Email",
+            enter_username: "Enter your username", password: "Password", log_in: "Log In",
+            no_account: "Don't have an account?", register_now: "Register Now",
+            no_file: "Please upload an image.", model_unavailable: "The prediction model is unavailable. Please try again later.",
+            not_a_leaf: "This image does not appear to show a plant leaf.",
+            clear_leaf_image: "The AI could not detect plant characteristics. Upload a clear photo of a plant leaf.",
+            bot_online: "Online | AI Assistant", start_mic: "Start Mic", stop_mic: "Stop Mic", listening: "Listening...",
+            mic_error: "Microphone error. Allow microphone access and try again.",
+            speech_unavailable: "Speech recognition is not supported in this browser. Type your question instead.",
+            confirm_clear_history: "Delete ALL history records? This cannot be undone.",
+            confirm_delete_history: "Delete this record?", map_popup_result: "AI Detection Result",
+            hubli_region: "Hubli Region", map_stats: "AgriGuard Stats", total_scans: "Total Scans:",
+            map_leaf_rust: "Leaf Rust", map_powdery: "Powdery Mildew", map_healthy: "Healthy Plant"
+        });
+        Object.assign(translations.kn, {
+            loc_detecting: "ಸ್ಥಳವನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ...", loc_ip: "ಸ್ಥಳ ಪತ್ತೆಯಾಗಿದೆ (IP).", loc_gps: "ಸ್ಥಳ ಪತ್ತೆಯಾಗಿದೆ (GPS).",
+            loc_unsupported: "ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳ ಪತ್ತೆ ಲಭ್ಯವಿಲ್ಲ.", loc_denied: "ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ.",
+            weather_enter_location: "ದಯವಿಟ್ಟು ಸ್ಥಳವನ್ನು ನಮೂದಿಸಿ.", weather_loading: "ಹವಾಮಾನವನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ...",
+            weather_error: "ಹವಾಮಾನ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.", weather_temp: "ತಾಪಮಾನ", weather_humidity: "ಆರ್ದ್ರತೆ",
+            weather_risk_high: "ಹೆಚ್ಚಿನ ಆರ್ದ್ರತೆ → ಬೂದಿ ರೋಗದ ಅಪಾಯ ಹೆಚ್ಚಾಗಿದೆ",
+            weather_risk_moderate: "ಮಧ್ಯಮ ಆರ್ದ್ರತೆ → ಶಿಲೀಂಧ್ರ ರೋಗಗಳನ್ನು ಗಮನಿಸಿ",
+            weather_risk_low: "ಕಡಿಮೆ ಆರ್ದ್ರತೆ → ಶಿಲೀಂಧ್ರದ ಅಪಾಯ ಕಡಿಮೆ",
+            camera_error: "ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ ಅಥವಾ ಲಭ್ಯವಿಲ್ಲ.",
+            upload_first: "ಮೊದಲು ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕ್ಯಾಮೆರಾದಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ.",
+            prediction_error_title: "ಭವಿಷ್ಯವಾಣಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ", prediction_retry: "ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+            prediction_try_again: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", session_expired: "ನಿಮ್ಮ ಸೆಷನ್ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+            unexpected_response: "ಭವಿಷ್ಯವಾಣಿ ಸೇವೆಯಿಂದ ಅನಿರೀಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ", prediction_failed: "ಭವಿಷ್ಯವಾಣಿ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+            analyzing_patterns: "ಎಲೆಯ ಲಕ್ಷಣಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...", running_diagnosis: "ರೋಗ ಪತ್ತೆ ನಡೆಯುತ್ತಿದೆ...",
+            generating_heatmap: "ಹೀಟ್‌ಮ್ಯಾಪ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...", finalizing_report: "ವರದಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
+            gradcam_analysis: "Grad-CAM ವಿಶ್ಲೇಷಣೆ", heatmap_description: "ಲಕ್ಷಣಗಳು ಪತ್ತೆಯಾದ ಪ್ರದೇಶವನ್ನು ಹೀಟ್‌ಮ್ಯಾಪ್ ತೋರಿಸುತ್ತದೆ.",
+            confidence_analysis: "ವಿಶ್ವಾಸಾರ್ಹತೆ ವಿಶ್ಲೇಷಣೆ", primary_cnn_model: "ಮುಖ್ಯ CNN ಮಾದರಿ",
+            model_disclaimer: "ಮಾದರಿಯ ಅಂಕವು ಹೊಲದ ನಿಖರತೆಯ ಖಾತರಿಯಲ್ಲ. ಈ ಮಾದರಿ ಆರೋಗ್ಯಕರ, ಬೂದಿ ರೋಗ ಅಥವಾ ತುಕ್ಕು ರೋಗವನ್ನು ಮಾತ್ರ ಗುರುತಿಸುತ್ತದೆ; ಚಿಕಿತ್ಸೆಗೆ ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+            recommended_products: "ಶಿಫಾರಸು ಮಾಡಿದ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಚಿಕಿತ್ಸೆ", buy_marketplace: "ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಖರೀದಿಸಿ",
+            buy_now: "ಈಗ ಖರೀದಿಸಿ", weather_suggestion: "ಹವಾಮಾನ ಸಲಹೆ", listen: "ಕೇಳಿ",
+            view_report: "PDF ವರದಿ", confidence_label: "ವಿಶ್ವಾಸಾರ್ಹತೆ",
+            reliability_unknown: "ವಿಶ್ವಾಸಾರ್ಹತೆ ತಿಳಿದಿಲ್ಲ", reliability_high: "ಹೆಚ್ಚಿನ ವಿಶ್ವಾಸಾರ್ಹತೆ",
+            reliability_moderate: "ಮಧ್ಯಮ ವಿಶ್ವಾಸಾರ್ಹತೆ", reliability_low: "ಕಡಿಮೆ ವಿಶ್ವಾಸಾರ್ಹತೆ — ಮತ್ತೊಮ್ಮೆ ಚಿತ್ರ ತೆಗೆದುಕೊಳ್ಳಿ",
+            urgency_none: "ಯಾವುದೇ ಕ್ರಮ ಅಗತ್ಯವಿಲ್ಲ", urgency_immediate: "ತಕ್ಷಣ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ",
+            urgency_preventive: "ಮುನ್ನೆಚ್ಚರಿಕೆ ಕ್ರಮ ಶಿಫಾರಸು", loading: "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+            bot_typing: "Agri-Bot ಉತ್ತರಿಸುತ್ತಿದೆ...", bot_error: "ಸಂಪರ್ಕ ದೋಷ. ಎಐ ಸಹಾಯಕ ಲಭ್ಯವಿಲ್ಲ.",
+            bot_fallback: "ಇದಕ್ಕೆ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.", chart_no_data: "ಇನ್ನೂ ಮಾಹಿತಿ ಇಲ್ಲ. ಚಾರ್ಟ್ ನೋಡಲು ಭವಿಷ್ಯವಾಣಿ ಮಾಡಿ.",
+            chart_daily_predictions: "ದೈನಂದಿನ ಭವಿಷ್ಯವಾಣಿಗಳು",
+            create_account: "ಖಾತೆ ತೆರೆಯಿರಿ", register_subtitle: "ಸ್ಮಾರ್ಟ್ ರೈತರ ಸಮುದಾಯಕ್ಕೆ ಸೇರಿ",
+            username: "ಬಳಕೆದಾರ ಹೆಸರು", email_address: "ಇಮೇಲ್ ವಿಳಾಸ", choose_username: "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            create_password: "ಬಲವಾದ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ", have_account: "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
+            welcome_back: "ಮತ್ತೆ ಸ್ವಾಗತ", login_subtitle: "ನಿಮ್ಮ ಎಐ ಕೃಷಿ ರೋಗನಿರ್ಣಯಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ",
+            username_or_email: "ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್", enter_username: "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+            password: "ಪಾಸ್‌ವರ್ಡ್", log_in: "ಲಾಗಿನ್", no_account: "ಖಾತೆ ಇಲ್ಲವೇ?", register_now: "ಈಗ ನೋಂದಾಯಿಸಿ",
+            no_file: "ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.", model_unavailable: "ಭವಿಷ್ಯವಾಣಿ ಮಾದರಿ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+            not_a_leaf: "ಈ ಚಿತ್ರದಲ್ಲಿ ಸಸ್ಯದ ಎಲೆ ಕಾಣುತ್ತಿಲ್ಲ.", clear_leaf_image: "ಸಸ್ಯದ ಲಕ್ಷಣಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲಾಗಲಿಲ್ಲ. ಎಲೆಯ ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+            bot_online: "ಆನ್‌ಲೈನ್ | ಎಐ ಸಹಾಯಕ", start_mic: "ಮೈಕ್ ಪ್ರಾರಂಭಿಸಿ", stop_mic: "ಮೈಕ್ ನಿಲ್ಲಿಸಿ", listening: "ಕೇಳಲಾಗುತ್ತಿದೆ...",
+            mic_error: "ಮೈಕ್ ದೋಷ. ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+            speech_unavailable: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಾಗಿ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ.",
+            confirm_clear_history: "ಎಲ್ಲಾ ಇತಿಹಾಸ ದಾಖಲೆಗಳನ್ನು ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ.",
+            confirm_delete_history: "ಈ ದಾಖಲೆಯನ್ನು ಅಳಿಸಬೇಕೇ?", map_popup_result: "ಎಐ ಪತ್ತೆ ಫಲಿತಾಂಶ",
+            hubli_region: "ಹುಬ್ಬಳ್ಳಿ ಪ್ರದೇಶ", map_stats: "ಅಗ್ರಿಗಾರ್ಡ್ ಅಂಕಿಅಂಶಗಳು", total_scans: "ಒಟ್ಟು ಸ್ಕ್ಯಾನ್‌ಗಳು:",
+            map_leaf_rust: "ತುಕ್ಕು ರೋಗ", map_powdery: "ಬೂದಿ ರೋಗ", map_healthy: "ಆರೋಗ್ಯಕರ ಸಸ್ಯ"
+        });
+        Object.assign(translations.hi, {
+            loc_detecting: "स्थान खोजा जा रहा है...", loc_ip: "स्थान मिला (IP).", loc_gps: "स्थान मिला (GPS).",
+            loc_unsupported: "इस डिवाइस पर स्थान पहचान उपलब्ध नहीं है.", loc_denied: "स्थान की अनुमति अस्वीकृत है.",
+            weather_enter_location: "कृपया स्थान दर्ज करें.", weather_loading: "मौसम प्राप्त किया जा रहा है...",
+            weather_error: "मौसम प्राप्त नहीं हो सका.", weather_temp: "तापमान", weather_humidity: "आर्द्रता",
+            weather_risk_high: "अधिक आर्द्रता → चूर्णिल आसिता का जोखिम बढ़ा",
+            weather_risk_moderate: "मध्यम आर्द्रता → कवक रोगों पर नज़र रखें",
+            weather_risk_low: "कम आर्द्रता → कवक रोग का जोखिम कम",
+            camera_error: "कैमरा अनुमति अस्वीकृत है या उपलब्ध नहीं है.", upload_first: "पहले तस्वीर अपलोड करें या कैमरे से लें.",
+            prediction_error_title: "अनुमान पूरा नहीं हो सका", prediction_retry: "कनेक्शन जाँचकर फिर कोशिश करें.",
+            prediction_try_again: "फिर कोशिश करें", session_expired: "आपका सत्र समाप्त हो गया है. अनुमान से पहले फिर साइन इन करें.",
+            unexpected_response: "अनुमान सेवा से अप्रत्याशित जवाब मिला", prediction_failed: "अनुमान विफल हुआ. फिर कोशिश करें.",
+            analyzing_patterns: "पत्ती के लक्षणों का विश्लेषण हो रहा है...", running_diagnosis: "रोग का विश्लेषण हो रहा है...",
+            generating_heatmap: "हीटमैप बनाया जा रहा है...", finalizing_report: "रिपोर्ट तैयार हो रही है...",
+            gradcam_analysis: "Grad-CAM विश्लेषण", heatmap_description: "हीटमैप लक्षणों का पता चले क्षेत्र को दिखाता है.",
+            confidence_analysis: "विश्वास विश्लेषण", primary_cnn_model: "मुख्य CNN मॉडल",
+            model_disclaimer: "मॉडल स्कोर खेत में सटीकता की गारंटी नहीं है। यह मॉडल केवल स्वस्थ, चूर्णिल आसिता या रतुआ रोग पहचानता है; उपचार के महत्वपूर्ण निर्णयों के लिए कृषि विशेषज्ञ से सलाह लें।",
+            recommended_products: "अनुशंसित उत्पाद और उपचार", buy_marketplace: "मार्केटप्लेस से खरीदें",
+            buy_now: "अभी खरीदें", weather_suggestion: "मौसम सुझाव", listen: "सुनें", view_report: "PDF रिपोर्ट",
+            confidence_label: "विश्वास", reliability_unknown: "विश्वसनीयता अज्ञात", reliability_high: "उच्च विश्वसनीयता",
+            reliability_moderate: "मध्यम विश्वास", reliability_low: "कम विश्वास — तस्वीर फिर लें",
+            urgency_none: "कार्रवाई आवश्यक नहीं", urgency_immediate: "तुरंत कार्रवाई आवश्यक",
+            urgency_preventive: "रोकथाम की सलाह", loading: "लोड हो रहा है...",
+            bot_typing: "Agri-Bot लिख रहा है...", bot_error: "कनेक्शन त्रुटि. AI सहायक उपलब्ध नहीं है.",
+            bot_fallback: "मुझे इसका उत्तर पता नहीं है.", chart_no_data: "अभी कोई प्रवृत्ति डेटा नहीं है। चार्ट के लिए अनुमान करें.",
+            chart_daily_predictions: "दैनिक अनुमान",
+            create_account: "खाता बनाएं", register_subtitle: "स्मार्ट किसानों के समुदाय से जुड़ें",
+            username: "उपयोगकर्ता नाम", email_address: "ईमेल पता", choose_username: "उपयोगकर्ता नाम चुनें",
+            create_password: "मजबूत पासवर्ड बनाएं", have_account: "क्या आपका खाता पहले से है?",
+            welcome_back: "वापस स्वागत है", login_subtitle: "AI कृषि निदान देखने के लिए लॉग इन करें",
+            username_or_email: "उपयोगकर्ता नाम या ईमेल", enter_username: "अपना उपयोगकर्ता नाम दर्ज करें",
+            password: "पासवर्ड", log_in: "लॉग इन", no_account: "खाता नहीं है?", register_now: "अभी पंजीकरण करें",
+            no_file: "कृपया तस्वीर अपलोड करें.", model_unavailable: "अनुमान मॉडल उपलब्ध नहीं है. कुछ देर बाद कोशिश करें.",
+            not_a_leaf: "इस तस्वीर में पौधे की पत्ती नहीं दिखती.", clear_leaf_image: "AI पौधे के लक्षण नहीं पहचान सका. पत्ती की स्पष्ट तस्वीर अपलोड करें.",
+            bot_online: "ऑनलाइन | AI सहायक", start_mic: "माइक शुरू करें", stop_mic: "माइक रोकें", listening: "सुन रहा है...",
+            mic_error: "माइक त्रुटि. माइक की अनुमति दें और फिर कोशिश करें.",
+            speech_unavailable: "इस ब्राउज़र में वाक् पहचान उपलब्ध नहीं है. अपना प्रश्न लिखें.",
+            confirm_clear_history: "सभी इतिहास रिकॉर्ड हटाएं? इसे वापस नहीं किया जा सकता.",
+            confirm_delete_history: "यह रिकॉर्ड हटाएं?", map_popup_result: "AI पहचान परिणाम",
+            hubli_region: "हुबली क्षेत्र", map_stats: "AgriGuard आँकड़े", total_scans: "कुल स्कैन:",
+            map_leaf_rust: "रतुआ रोग", map_powdery: "चूर्णिल आसिता", map_healthy: "स्वस्थ पौधा"
+        });
+        Object.assign(translations.mr, {
+            loc_detecting: "स्थान शोधत आहे...", loc_ip: "स्थान आढळले (IP).", loc_gps: "स्थान आढळले (GPS).",
+            loc_unsupported: "या उपकरणावर स्थान शोध उपलब्ध नाही.", loc_denied: "स्थानाची परवानगी नाकारली.",
+            weather_enter_location: "कृपया स्थान लिहा.", weather_loading: "हवामान मिळवत आहे...",
+            weather_error: "हवामान मिळवता आले नाही.", weather_temp: "तापमान", weather_humidity: "आर्द्रता",
+            weather_risk_high: "जास्त आर्द्रता → भुरी रोगाचा धोका वाढला",
+            weather_risk_moderate: "मध्यम आर्द्रता → बुरशीजन्य रोगांवर लक्ष ठेवा",
+            weather_risk_low: "कमी आर्द्रता → बुरशीजन्य रोगाचा धोका कमी",
+            camera_error: "कॅमेऱ्याची परवानगी नाकारली किंवा कॅमेरा उपलब्ध नाही.",
+            upload_first: "प्रथम छायाचित्र अपलोड करा किंवा कॅमेऱ्याने घ्या.",
+            prediction_error_title: "अंदाज पूर्ण करता आला नाही", prediction_retry: "कनेक्शन तपासून पुन्हा प्रयत्न करा.",
+            prediction_try_again: "पुन्हा प्रयत्न करा", session_expired: "तुमचे सत्र संपले. अंदाजापूर्वी पुन्हा साइन इन करा.",
+            unexpected_response: "अंदाज सेवेकडून अनपेक्षित प्रतिसाद मिळाला", prediction_failed: "अंदाज अयशस्वी. पुन्हा प्रयत्न करा.",
+            analyzing_patterns: "पानाची लक्षणे तपासत आहे...", running_diagnosis: "रोगाचे विश्लेषण सुरू आहे...",
+            generating_heatmap: "हीटमॅप तयार करत आहे...", finalizing_report: "अहवाल तयार करत आहे...",
+            gradcam_analysis: "Grad-CAM विश्लेषण", heatmap_description: "लक्षणे आढळलेला भाग हीटमॅप दाखवतो.",
+            confidence_analysis: "विश्वास विश्लेषण", primary_cnn_model: "मुख्य CNN मॉडेल",
+            model_disclaimer: "मॉडेलचा गुण शेतातील अचूकतेची हमी नाही. हे मॉडेल फक्त निरोगी, भुरी किंवा तांबेरा रोग ओळखते; महत्त्वाच्या उपचारांसाठी स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या.",
+            recommended_products: "शिफारस केलेली उत्पादने आणि उपचार", buy_marketplace: "मार्केटप्लेसवर खरेदी करा",
+            buy_now: "आता खरेदी करा", weather_suggestion: "हवामान सूचना", listen: "ऐका", view_report: "PDF अहवाल",
+            confidence_label: "विश्वास पातळी", reliability_unknown: "विश्वासार्हता अज्ञात",
+            reliability_high: "उच्च विश्वासार्हता", reliability_moderate: "मध्यम विश्वास",
+            reliability_low: "कमी विश्वास — छायाचित्र पुन्हा घ्या", urgency_none: "कृती आवश्यक नाही",
+            urgency_immediate: "तातडीने कृती आवश्यक", urgency_preventive: "प्रतिबंधक उपाय सुचवले",
+            loading: "लोड होत आहे...", bot_typing: "Agri-Bot उत्तर लिहित आहे...",
+            bot_error: "कनेक्शन त्रुटी. AI सहाय्यक उपलब्ध नाही.", bot_fallback: "याचे उत्तर मला माहीत नाही.",
+            chart_no_data: "अद्याप कल माहिती नाही. आलेखासाठी अंदाज करा.", chart_daily_predictions: "दैनिक अंदाज",
+            create_account: "खाते तयार करा", register_subtitle: "स्मार्ट शेतकऱ्यांच्या समुदायात सामील व्हा",
+            username: "वापरकर्ता नाव", email_address: "ईमेल पत्ता", choose_username: "वापरकर्ता नाव निवडा",
+            create_password: "मजबूत पासवर्ड तयार करा", have_account: "आधीपासून खाते आहे?",
+            welcome_back: "पुन्हा स्वागत आहे", login_subtitle: "AI शेती निदान पाहण्यासाठी लॉग इन करा",
+            username_or_email: "वापरकर्ता नाव किंवा ईमेल", enter_username: "तुमचे वापरकर्ता नाव लिहा",
+            password: "पासवर्ड", log_in: "लॉग इन", no_account: "खाते नाही?", register_now: "आता नोंदणी करा",
+            no_file: "कृपया छायाचित्र अपलोड करा.", model_unavailable: "अंदाज मॉडेल उपलब्ध नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+            not_a_leaf: "या छायाचित्रात वनस्पतीचे पान दिसत नाही.", clear_leaf_image: "AI ला वनस्पतीची लक्षणे ओळखता आली नाहीत. पानाचे स्पष्ट छायाचित्र अपलोड करा.",
+            bot_online: "ऑनलाइन | AI सहाय्यक", start_mic: "माइक सुरू करा", stop_mic: "माइक थांबवा", listening: "ऐकत आहे...",
+            mic_error: "माइक त्रुटी. माइकची परवानगी देऊन पुन्हा प्रयत्न करा.",
+            speech_unavailable: "या ब्राउझरमध्ये वाणी ओळख उपलब्ध नाही. त्याऐवजी प्रश्न टाइप करा.",
+            confirm_clear_history: "सर्व इतिहास नोंदी हटवायच्या? ही कृती पूर्ववत करता येणार नाही.",
+            confirm_delete_history: "ही नोंद हटवायची?", map_popup_result: "AI ओळख निकाल",
+            hubli_region: "हुबळी परिसर", map_stats: "AgriGuard आकडेवारी", total_scans: "एकूण स्कॅन:",
+            map_leaf_rust: "तांबेरा रोग", map_powdery: "भुरी रोग", map_healthy: "निरोगी वनस्पती"
+        });
+        Object.assign(translations.en, {
+            page_title: "Crop Disease AI System", image_processing: "Image Processing",
+            image_processing_description: "Preprocessing with NumPy.",
+            healthy: "Healthy", healthy_leaf: "Healthy Leaf", powdery_mildew: "Powdery Mildew", rust: "Rust",
+            email_placeholder: "farmer@example.com", map_popup_result: "AI Detection Result",
+            hubli_region: "Hubli Region", map_stats: "AgriGuard Stats", total_scans: "Total Scans:",
+            map_leaf_rust: "Leaf Rust", map_powdery: "Powdery Mildew", map_healthy: "Healthy Plant",
+            confirm_clear_history: "Delete ALL history records? This cannot be undone.",
+            confirm_delete_history: "Delete this record?", bot_online: "Online | AI Assistant",
+            start_mic: "Start Mic", stop_mic: "Stop Mic", listening: "Listening..."
+        });
+        const adminTranslations = {
+            en: {
+                admin_title: "Analytics Hub", admin_subtitle: "Master Control & Strategic Insights for AgriGuard AI",
+                admin_download: "Download Full CSV Report", admin_advisory: "📢 Global Expert Advisory",
+                admin_advisory_help: "Post a message that will appear on every farmer's home page instantly.",
+                admin_alert_placeholder: "Enter alert message...", admin_update: "Update",
+                admin_trends: "Diagnostic Trends (30 Days)", admin_distribution: "Disease Distribution",
+                admin_scans: "Scans", admin_farmers: "Farmers", admin_search: "Search data...",
+                admin_farmer: "Farmer", admin_view_image: "View Image", admin_role: "Role",
+                admin_joined: "Joined", admin_admin: "Admin", admin_farmer_role: "Farmer",
+                admin_chart_scans: "Diagnostic Scans", admin_total_scans: "Total Scans",
+                admin_all_diagnostics: "All recorded diagnostics", admin_registered_farmers: "Registered farmer accounts",
+                admin_healthy_predictions: "Healthy Predictions", admin_healthy_scans: "Scans classified as healthy",
+                admin_disease_detections: "Disease Detections", admin_disease_scans: "Scans classified with disease",
+                admin_publish: "Publish Advisory", admin_all_diseases: "All diseases", admin_previous: "Previous",
+                admin_next: "Next", admin_page: "Page", admin_records: "records", admin_no_results: "No matching records found.",
+                admin_demote: "Demote", admin_promote: "Promote", admin_current_user: "Current account",
+                admin_confirm_promote: "Promote this farmer to administrator?",
+                admin_confirm_demote: "Demote this administrator to farmer?"
+            },
+            kn: {
+                admin_title: "ವಿಶ್ಲೇಷಣೆ ಕೇಂದ್ರ", admin_subtitle: "AgriGuard AI ನಿರ್ವಹಣೆ ಮತ್ತು ಕಾರ್ಯತಂತ್ರದ ಮಾಹಿತಿ",
+                admin_download: "ಪೂರ್ಣ CSV ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", admin_advisory: "📢 ಜಾಗತಿಕ ತಜ್ಞರ ಸಲಹೆ",
+                admin_advisory_help: "ಪ್ರತಿ ರೈತರ ಮುಖಪುಟದಲ್ಲಿ ತಕ್ಷಣ ಕಾಣುವ ಸಂದೇಶವನ್ನು ಪ್ರಕಟಿಸಿ.",
+                admin_alert_placeholder: "ಎಚ್ಚರಿಕೆ ಸಂದೇಶ ನಮೂದಿಸಿ...", admin_update: "ನವೀಕರಿಸಿ",
+                admin_trends: "ರೋಗ ಪತ್ತೆ ಪ್ರವೃತ್ತಿಗಳು (30 ದಿನ)", admin_distribution: "ರೋಗಗಳ ಹಂಚಿಕೆ",
+                admin_scans: "ಸ್ಕ್ಯಾನ್‌ಗಳು", admin_farmers: "ರೈತರು", admin_search: "ಮಾಹಿತಿ ಹುಡುಕಿ...",
+                admin_farmer: "ರೈತ", admin_view_image: "ಚಿತ್ರ ವೀಕ್ಷಿಸಿ", admin_role: "ಪಾತ್ರ",
+                admin_joined: "ಸೇರಿದ ದಿನ", admin_admin: "ನಿರ್ವಾಹಕ", admin_farmer_role: "ರೈತ",
+                admin_chart_scans: "ರೋಗ ಪತ್ತೆ ಸ್ಕ್ಯಾನ್‌ಗಳು", admin_total_scans: "ಒಟ್ಟು ಸ್ಕ್ಯಾನ್‌ಗಳು",
+                admin_all_diagnostics: "ದಾಖಲಾದ ಎಲ್ಲಾ ರೋಗ ನಿರ್ಣಯಗಳು", admin_registered_farmers: "ನೋಂದಾಯಿತ ರೈತ ಖಾತೆಗಳು",
+                admin_healthy_predictions: "ಆರೋಗ್ಯಕರ ಫಲಿತಾಂಶಗಳು", admin_healthy_scans: "ಆರೋಗ್ಯಕರವೆಂದು ವರ್ಗೀಕರಿಸಿದ ಸ್ಕ್ಯಾನ್‌ಗಳು",
+                admin_disease_detections: "ರೋಗ ಪತ್ತೆಗಳು", admin_disease_scans: "ರೋಗವಿದೆ ಎಂದು ವರ್ಗೀಕರಿಸಿದ ಸ್ಕ್ಯಾನ್‌ಗಳು",
+                admin_publish: "ಸಲಹೆ ಪ್ರಕಟಿಸಿ", admin_all_diseases: "ಎಲ್ಲಾ ರೋಗಗಳು", admin_previous: "ಹಿಂದೆ",
+                admin_next: "ಮುಂದೆ", admin_page: "ಪುಟ", admin_records: "ದಾಖಲೆಗಳು", admin_no_results: "ಹೊಂದಾಣಿಕೆಯ ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+                admin_demote: "ಪದವಿ ಇಳಿಸಿ", admin_promote: "ಪದೋನ್ನತಿ", admin_current_user: "ಪ್ರಸ್ತುತ ಖಾತೆ",
+                admin_confirm_promote: "ಈ ರೈತರನ್ನು ನಿರ್ವಾಹಕರಾಗಿ ಪದೋನ್ನತಿ ಮಾಡಬೇಕೆ?",
+                admin_confirm_demote: "ಈ ನಿರ್ವಾಹಕರನ್ನು ರೈತರಾಗಿ ಪದವಿ ಇಳಿಸಬೇಕೆ?"
+            },
+            hi: {
+                admin_title: "विश्लेषण केंद्र", admin_subtitle: "AgriGuard AI नियंत्रण और रणनीतिक जानकारी",
+                admin_download: "पूरी CSV रिपोर्ट डाउनलोड करें", admin_advisory: "📢 वैश्विक विशेषज्ञ सलाह",
+                admin_advisory_help: "ऐसा संदेश प्रकाशित करें जो हर किसान के होम पेज पर तुरंत दिखेगा।",
+                admin_alert_placeholder: "चेतावनी संदेश दर्ज करें...", admin_update: "अपडेट करें",
+                admin_trends: "निदान रुझान (30 दिन)", admin_distribution: "रोग वितरण",
+                admin_scans: "स्कैन", admin_farmers: "किसान", admin_search: "डेटा खोजें...",
+                admin_farmer: "किसान", admin_view_image: "तस्वीर देखें", admin_role: "भूमिका",
+                admin_joined: "शामिल हुए", admin_admin: "व्यवस्थापक", admin_farmer_role: "किसान",
+                admin_chart_scans: "निदान स्कैन", admin_total_scans: "कुल स्कैन",
+                admin_all_diagnostics: "सभी दर्ज निदान", admin_registered_farmers: "पंजीकृत किसान खाते",
+                admin_healthy_predictions: "स्वस्थ परिणाम", admin_healthy_scans: "स्वस्थ वर्गीकृत स्कैन",
+                admin_disease_detections: "रोग पहचान", admin_disease_scans: "रोग वर्गीकृत स्कैन",
+                admin_publish: "सलाह प्रकाशित करें", admin_all_diseases: "सभी रोग", admin_previous: "पिछला",
+                admin_next: "अगला", admin_page: "पृष्ठ", admin_records: "रिकॉर्ड", admin_no_results: "कोई मिलते-जुलते रिकॉर्ड नहीं मिले।",
+                admin_demote: "पद घटाएं", admin_promote: "पदोन्नत करें", admin_current_user: "वर्तमान खाता",
+                admin_confirm_promote: "क्या इस किसान को व्यवस्थापक बनाना है?",
+                admin_confirm_demote: "क्या इस व्यवस्थापक को किसान बनाना है?"
+            },
+            mr: {
+                admin_title: "विश्लेषण केंद्र", admin_subtitle: "AgriGuard AI नियंत्रण आणि धोरणात्मक माहिती",
+                admin_download: "पूर्ण CSV अहवाल डाउनलोड करा", admin_advisory: "📢 जागतिक तज्ज्ञ सल्ला",
+                admin_advisory_help: "प्रत्येक शेतकऱ्याच्या मुख्यपृष्ठावर त्वरित दिसणारा संदेश प्रसिद्ध करा.",
+                admin_alert_placeholder: "सूचना संदेश लिहा...", admin_update: "अद्ययावत करा",
+                admin_trends: "निदान कल (30 दिवस)", admin_distribution: "रोग वितरण",
+                admin_scans: "स्कॅन", admin_farmers: "शेतकरी", admin_search: "माहिती शोधा...",
+                admin_farmer: "शेतकरी", admin_view_image: "छायाचित्र पहा", admin_role: "भूमिका",
+                admin_joined: "सामील झाले", admin_admin: "प्रशासक", admin_farmer_role: "शेतकरी",
+                admin_chart_scans: "निदान स्कॅन", admin_total_scans: "एकूण स्कॅन",
+                admin_all_diagnostics: "नोंदवलेली सर्व निदाने", admin_registered_farmers: "नोंदणीकृत शेतकरी खाती",
+                admin_healthy_predictions: "निरोगी अंदाज", admin_healthy_scans: "निरोगी म्हणून वर्गीकृत स्कॅन",
+                admin_disease_detections: "रोग ओळख", admin_disease_scans: "रोग म्हणून वर्गीकृत स्कॅन",
+                admin_publish: "सल्ला प्रकाशित करा", admin_all_diseases: "सर्व रोग", admin_previous: "मागील",
+                admin_next: "पुढील", admin_page: "पृष्ठ", admin_records: "नोंदी", admin_no_results: "जुळणाऱ्या नोंदी सापडल्या नाहीत.",
+                admin_demote: "पद कमी करा", admin_promote: "पदोन्नती द्या", admin_current_user: "सध्याचे खाते",
+                admin_confirm_promote: "या शेतकऱ्याला प्रशासक करायचे आहे का?",
+                admin_confirm_demote: "या प्रशासकाला शेतकरी करायचे आहे का?"
+            }
+        };
+        Object.keys(adminTranslations).forEach(lang => Object.assign(translations[lang], adminTranslations[lang]));
+        Object.assign(translations.en, {
+            speech_play: "Play", speech_pause: "Pause", speech_resume: "Resume", speech_stop: "Stop",
+            speech_voice_missing: "A voice for this answer's language is not available on this device.",
+            tts_unavailable: "Text-to-speech is not supported by this browser.",
+            speech_error: "Speech playback could not start. Please try again."
+        });
+        Object.assign(translations.kn, {
+            speech_play: "ಪ್ಲೇ", speech_pause: "ವಿರಾಮ", speech_resume: "ಮುಂದುವರಿಸಿ", speech_stop: "ನಿಲ್ಲಿಸಿ",
+            speech_voice_missing: "ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.",
+            tts_unavailable: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಪಠ್ಯ-ಧ್ವನಿ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
+            speech_error: "ಧ್ವನಿ ಪ್ಲೇಬ್ಯಾಕ್ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+        });
+        Object.assign(translations.hi, {
+            speech_play: "चलाएं", speech_pause: "रोकें", speech_resume: "जारी रखें", speech_stop: "बंद करें",
+            speech_voice_missing: "इस डिवाइस पर उत्तर की भाषा की आवाज़ उपलब्ध नहीं है।",
+            tts_unavailable: "यह ब्राउज़र टेक्स्ट-टू-स्पीच का समर्थन नहीं करता।",
+            speech_error: "आवाज़ शुरू नहीं हो सकी। कृपया फिर से प्रयास करें।"
+        });
+        Object.assign(translations.mr, {
+            speech_play: "ऐका", speech_pause: "थांबवा", speech_resume: "पुन्हा सुरू करा", speech_stop: "बंद करा",
+            speech_voice_missing: "या उपकरणावर उत्तराच्या भाषेतील आवाज उपलब्ध नाही.",
+            tts_unavailable: "हा ब्राउझर मजकूर-वाचनाला समर्थन देत नाही.",
+            speech_error: "आवाज सुरू होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा."
+        });
+        Object.assign(translations.kn, { email_placeholder: "farmer@example.com", location_label: "ನಗರ ಅಥವಾ ಸ್ಥಳ" });
+        Object.assign(translations.hi, { email_placeholder: "farmer@example.com", location_label: "शहर या स्थान" });
+        Object.assign(translations.mr, { email_placeholder: "farmer@example.com", location_label: "शहर किंवा ठिकाण" });
+        Object.assign(translations.kn, {
+            page_title: "ಬೆಳೆ ರೋಗ ಪತ್ತೆ ಎಐ ವ್ಯವಸ್ಥೆ", image_processing: "ಚಿತ್ರ ಸಂಸ್ಕರಣೆ",
+            image_processing_description: "NumPy ಬಳಸಿ ಪೂರ್ವಸಂಸ್ಕರಣೆ."
+        });
+        Object.assign(translations.hi, {
+            page_title: "फसल रोग पहचान AI प्रणाली", image_processing: "चित्र प्रसंस्करण",
+            image_processing_description: "NumPy के साथ पूर्व-प्रसंस्करण।"
+        });
+        Object.assign(translations.mr, {
+            page_title: "पीक रोग ओळख AI प्रणाली", image_processing: "प्रतिमा प्रक्रिया",
+            image_processing_description: "NumPy वापरून पूर्वप्रक्रिया."
+        });
+        const flashTranslations = {
+            en: {
+                flash_admin_access: "Admin access required.", flash_username_exists: "Username already exists!",
+                flash_register_success: "Registration successful! Please login.", flash_welcome: "Welcome back, {name}!",
+                flash_login_invalid: "Invalid username or password", flash_logout: "You have been logged out.",
+                flash_advisory_updated: "Global Advisory updated successfully!",
+                flash_role_updated: "User role updated successfully.",
+                flash_role_self: "You cannot change your own administrator role.",
+                flash_last_admin: "The last administrator cannot be demoted.",
+                flash_user_not_found: "User not found."
+            },
+            kn: {
+                flash_admin_access: "ನಿರ್ವಾಹಕರ ಪ್ರವೇಶ ಅಗತ್ಯವಿದೆ.", flash_username_exists: "ಈ ಬಳಕೆದಾರ ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ!",
+                flash_register_success: "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.", flash_welcome: "ಮತ್ತೆ ಸ್ವಾಗತ, {name}!",
+                flash_login_invalid: "ತಪ್ಪಾದ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್", flash_logout: "ನೀವು ಲಾಗ್ ಔಟ್ ಆಗಿದ್ದೀರಿ.",
+                flash_advisory_updated: "ಜಾಗತಿಕ ಸಲಹೆಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!",
+                flash_role_updated: "ಬಳಕೆದಾರರ ಪಾತ್ರವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ.",
+                flash_role_self: "ನಿಮ್ಮ ಸ್ವಂತ ನಿರ್ವಾಹಕ ಪಾತ್ರವನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+                flash_last_admin: "ಕೊನೆಯ ನಿರ್ವಾಹಕರನ್ನು ಪದವಿ ಇಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+                flash_user_not_found: "ಬಳಕೆದಾರರು ಕಂಡುಬಂದಿಲ್ಲ."
+            },
+            hi: {
+                flash_admin_access: "व्यवस्थापक की अनुमति आवश्यक है.", flash_username_exists: "यह उपयोगकर्ता नाम पहले से मौजूद है!",
+                flash_register_success: "पंजीकरण सफल हुआ! कृपया लॉग इन करें.", flash_welcome: "वापस स्वागत है, {name}!",
+                flash_login_invalid: "उपयोगकर्ता नाम या पासवर्ड गलत है", flash_logout: "आप लॉग आउट हो गए हैं.",
+                flash_advisory_updated: "वैश्विक सलाह सफलतापूर्वक अपडेट हुई!",
+                flash_role_updated: "उपयोगकर्ता की भूमिका सफलतापूर्वक अपडेट हुई।",
+                flash_role_self: "आप अपनी व्यवस्थापक भूमिका नहीं बदल सकते।",
+                flash_last_admin: "अंतिम व्यवस्थापक का पद नहीं घटाया जा सकता।",
+                flash_user_not_found: "उपयोगकर्ता नहीं मिला।"
+            },
+            mr: {
+                flash_admin_access: "प्रशासकाची परवानगी आवश्यक आहे.", flash_username_exists: "हे वापरकर्ता नाव आधीपासून आहे!",
+                flash_register_success: "नोंदणी यशस्वी! कृपया लॉग इन करा.", flash_welcome: "पुन्हा स्वागत आहे, {name}!",
+                flash_login_invalid: "वापरकर्ता नाव किंवा पासवर्ड चुकीचा आहे", flash_logout: "तुम्ही लॉग आउट झाला आहात.",
+                flash_advisory_updated: "जागतिक सूचना यशस्वीपणे अद्ययावत केली!",
+                flash_role_updated: "वापरकर्त्याची भूमिका यशस्वीपणे अद्ययावत केली.",
+                flash_role_self: "तुमची स्वतःची प्रशासक भूमिका बदलता येत नाही.",
+                flash_last_admin: "शेवटच्या प्रशासकाची भूमिका कमी करता येत नाही.",
+                flash_user_not_found: "वापरकर्ता सापडला नाही."
+            }
+        };
+        Object.keys(flashTranslations).forEach(lang => Object.assign(translations[lang], flashTranslations[lang]));
 
-            // Apply to all [data-i18n] elements
+        function applyLanguage(lang) {
+            if (!Object.prototype.hasOwnProperty.call(translations, lang)) lang = 'en';
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+            const set = translations[lang];
+            const langSelect = document.getElementById('langSelect');
+            const langSelectMobile = document.getElementById('langSelectMobile');
+            if (langSelect && langSelect.value !== lang) langSelect.value = lang;
+            if (langSelectMobile && langSelectMobile.value !== lang) langSelectMobile.value = lang;
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (set[key]) el.innerHTML = set[key];
+                if (!el.hasAttribute('data-i18n-original')) {
+                    el.setAttribute('data-i18n-original', el.innerHTML);
+                }
+                el.innerHTML = set[key] || el.getAttribute('data-i18n-original');
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (!el.hasAttribute('data-i18n-placeholder-original')) {
+                    el.setAttribute('data-i18n-placeholder-original', el.getAttribute('placeholder') || '');
+                }
+                el.placeholder = set[key] || el.getAttribute('data-i18n-placeholder-original');
+            });
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                if (key) el.setAttribute('aria-label', set[key] || translations.en[key] || key);
+            });
+            document.querySelectorAll('[data-flash-message]').forEach(el => {
+                const message = el.getAttribute('data-flash-message') || '';
+                let key;
+                let name = '';
+                if (message.startsWith('Welcome back, ') && message.endsWith('!')) {
+                    key = 'flash_welcome';
+                    name = message.slice(14, -1);
+                } else {
+                    key = ({
+                        'Admin access required.': 'flash_admin_access',
+                        'Username already exists!': 'flash_username_exists',
+                        'Registration successful! Please login.': 'flash_register_success',
+                        'Invalid username or password': 'flash_login_invalid',
+                        'You have been logged out.': 'flash_logout',
+                        'Global Advisory updated successfully!': 'flash_advisory_updated',
+                        'User role updated successfully.': 'flash_role_updated',
+                        'You cannot change your own administrator role.': 'flash_role_self',
+                        'The last administrator cannot be demoted.': 'flash_last_admin',
+                        'User not found.': 'flash_user_not_found'
+                    })[message];
+                }
+                if (key && set[key]) {
+                    const closeButton = el.querySelector('.btn-close');
+                    el.textContent = set[key].replace('{name}', name);
+                    if (closeButton) el.appendChild(closeButton);
+                }
+            });
+            document.querySelectorAll('[data-disease-name]').forEach(el => {
+                if (!el.dataset.originalDisease) el.dataset.originalDisease = el.textContent.trim();
+                const disease = el.dataset.originalDisease;
+                el.textContent = /healthy/i.test(disease) ? (set.healthy || translations.en.healthy)
+                    : /powdery/i.test(disease) ? (set.powdery_mildew || disease)
+                    : /rust/i.test(disease) ? (set.rust || disease) : disease;
             });
 
-            // Specific UI adjustments
             const chatInput = document.getElementById('chatInput');
             if (chatInput) chatInput.placeholder = set.bot_placeholder || "Type your message...";
 
-            const footer = document.querySelector('.main-footer');
-            if (footer) footer.innerHTML = set.footer_text;
+            const footerText = document.getElementById('footerText');
+            if (footerText) footerText.textContent = set.footer_text || "© 2026 | AI Based Crop Disease Detection System | Deep Learning Project";
+            if (typeof window.onAgriGuardLanguageChange === 'function') window.onAgriGuardLanguageChange(lang);
         }
 
         const langSelect = document.getElementById('langSelect');
-        langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+        if (langSelect) langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+        window.applyLanguage = applyLanguage;
+        window.agriT = (key) => {
+            const lang = localStorage.getItem('lang') || 'en';
+            return (translations[lang] && translations[lang][key]) || translations.en[key] || key;
+        };
+        const langSelectMobile = document.getElementById('langSelectMobile');
+        if (langSelectMobile) langSelectMobile.addEventListener('change', (e) => applyLanguage(e.target.value));
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('lang') || 'en';
-            langSelect.value = savedLang;
+            const savedLang = Object.prototype.hasOwnProperty.call(translations, localStorage.getItem('lang'))
+                ? localStorage.getItem('lang') : 'en';
+            if (langSelect) langSelect.value = savedLang;
+            if (langSelectMobile) langSelectMobile.value = savedLang;
             applyLanguage(savedLang);
         });
     </script>
 
     <!-- FLOATING MAP TOGGLE -->
     <a href="{{ url_for('map_view') }}" id="mapFloatingToggle"
-        style="position: fixed; bottom: 100px; right: 25px; width: 60px; height: 60px; background: linear-gradient(135deg, #1976d2, #0097a7); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration:none; border: 2px solid rgba(255,255,255,0.2);">
+        style="position: fixed; bottom: 100px; right: 25px; width: 60px; height: 60px; background: linear-gradient(135deg, #287A58, #287A58); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration:none; border: 2px solid rgba(255,255,255,0.2);">
         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -870,7 +1559,7 @@
 
     <!-- FLOATING CHATBOT -->
     <div id="agriBotToggle"
-        style="position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: linear-gradient(135deg, #1b5e20, #4caf50); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid rgba(255,255,255,0.2);">
+        style="position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: linear-gradient(135deg, #173B32, #278653); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid rgba(255,255,255,0.2);">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -881,7 +1570,7 @@
         style="position: fixed; bottom: 175px; right: 25px; width: 350px; max-width: calc(100vw - 50px); height: 500px; background: var(--card-bg); backdrop-filter: blur(15px); border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.2); z-index: 1000; display: none; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); animation: slideUp 0.4s ease-out;">
         <!-- Chat Header -->
         <div
-            style="background: linear-gradient(90deg, #1b5e20, #2e7d32); padding: 20px; color: white; display: flex; align-items: center; justify-content: space-between;">
+            style="background: linear-gradient(90deg, #173B32, #287A58); padding: 20px; color: white; display: flex; align-items: center; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div
                     style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
@@ -892,7 +1581,7 @@
                 </div>
                 <div>
                     <div style="font-weight: 800; font-size: 16px;">Agri-Bot</div>
-                    <div style="font-size: 11px; opacity: 0.8;">Online | AI Assistant</div>
+                    <div data-i18n="bot_online" style="font-size: 11px; opacity: 0.8;">Online | AI Assistant</div>
                 </div>
             </div>
             <div id="closeChat" style="cursor: pointer; opacity: 0.7; transition: opacity 0.2s;">
@@ -907,16 +1596,16 @@
         <!-- Messages Area -->
         <div id="chatMessages"
             style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth;">
-            <div
+            <div data-i18n="bot_welcome"
                 style="background: rgba(0,0,0,0.05); padding: 12px 16px; border-radius: 15px 15px 15px 0; max-width: 85%; font-size: 14px; color: var(--text-color); line-height: 1.4; border: 1px solid var(--border-color);">
-                Hello! I'm your AI Agriculture assistant. How can I help you today?
+                <span data-i18n="bot_welcome">Hello! I'm your AI Agriculture assistant. How can I help you today?</span>
             </div>
         </div>
 
         <!-- Input Area -->
         <div
             style="padding: 15px; background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; gap: 10px;">
-            <input type="text" id="chatInput" placeholder="Type your message..."
+            <input type="text" id="chatInput" data-i18n-placeholder="bot_placeholder" placeholder="Type your message..."
                 style="flex: 1; border: 1px solid var(--border-color); background: rgba(0,0,0,0.02); padding: 12px 15px; border-radius: 12px; font-size: 14px; outline: none; color: var(--text-color);">
             <button id="sendChatMessage"
                 style="background: var(--nav-bg); border: none; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s;">
@@ -930,6 +1619,40 @@
     </div>
 
     <style>
+        .agri-speech-controls {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .agri-speech-controls button {
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .speech-status {
+            color: #C74747;
+            flex-basis: 100%;
+            font-size: 0.78rem;
+            line-height: 1.35;
+        }
+
+        .speech-status:empty {
+            display: none;
+        }
+
+        @media (max-width: 575.98px) {
+            .agri-speech-controls {
+                width: 100%;
+            }
+
+            .agri-speech-controls button {
+                flex: 1 1 auto;
+            }
+        }
+
         @keyframes slideUp {
             from {
                 opacity: 0;
@@ -952,7 +1675,7 @@
         }
 
         #chatMessages::-webkit-scrollbar-thumb {
-            background: #e0e0e0;
+            background: #E1E8E2;
             border-radius: 10px;
         }
     </style>
@@ -964,6 +1687,162 @@
         const chatInput = document.getElementById('chatInput');
         const sendBtn = document.getElementById('sendChatMessage');
         const chatMessages = document.getElementById('chatMessages');
+        const chatHistory = [];
+
+        async function getChatLocation(message) {
+            if (!/(?:\b(?:weather|temperature|humid|rain|forecast|how hot|how cold)\b|मौसम|बारिश|तापमान|ಮಳೆ|ಹವಾಮಾನ|ತಾಪಮಾನ|हवामान|पाऊस)/i.test(message)) return {};
+
+            const mentioned = message.match(/\b(?:in|for|at)\s+(.+?)(?:\s+today|\s+now)?[?.!]*$/i);
+            const location = mentioned?.[1]?.trim() || localStorage.getItem('lastPlantLocation');
+            if (location) return { location };
+            if (!navigator.geolocation) return {};
+
+            return new Promise(resolve => {
+                navigator.geolocation.getCurrentPosition(
+                    position => resolve({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    }),
+                    () => resolve({}),
+                    { enableHighAccuracy: false, maximumAge: 300000, timeout: 8000 }
+                );
+            });
+        }
+
+        const speechLocale = {
+            en: ['en-IN', 'en-US'],
+            kn: ['kn-IN'],
+            hi: ['hi-IN'],
+            mr: ['mr-IN']
+        };
+        let activeSpeechControls = null;
+        let speechRequestId = 0;
+
+        function detectSpeechLanguage(answer) {
+            const value = String(answer || '');
+            if (/[\u0C80-\u0CFF]/.test(value)) return 'kn';
+            if (/[\u0900-\u097F]/.test(value)) {
+                const lower = value.toLowerCase();
+                const marathiMarkers = ['आहे', 'आहेत', 'आणि', 'शेतकरी', 'पिकाची', 'तुम्ही', 'करा', 'सल्ला'];
+                const hindiMarkers = ['है', 'हैं', 'और', 'किसान', 'फसल', 'करें', 'आपका', 'पौधा'];
+                const marathiScore = marathiMarkers.filter(marker => lower.includes(marker)).length;
+                const hindiScore = hindiMarkers.filter(marker => lower.includes(marker)).length;
+                if (marathiScore > hindiScore) return 'mr';
+                if (hindiScore > marathiScore) return 'hi';
+                const selected = localStorage.getItem('lang');
+                return selected === 'mr' ? 'mr' : 'hi';
+            }
+            if (/[A-Za-z]/.test(value)) return 'en';
+            return localStorage.getItem('lang') || 'en';
+        }
+
+        function setSpeechStatus(controls, message) {
+            if (!controls) return;
+            const status = controls.querySelector('.speech-status');
+            if (status) status.textContent = message;
+        }
+
+        function availableSpeechVoices(synthesis) {
+            const voices = synthesis.getVoices();
+            if (voices.length) return Promise.resolve(voices);
+
+            return new Promise(resolve => {
+                let timer;
+                const finish = () => {
+                    if (timer) clearTimeout(timer);
+                    synthesis.removeEventListener?.('voiceschanged', onVoicesChanged);
+                    resolve(synthesis.getVoices());
+                };
+                const onVoicesChanged = () => {
+                    if (synthesis.getVoices().length) finish();
+                };
+                synthesis.addEventListener?.('voiceschanged', onVoicesChanged);
+                timer = setTimeout(finish, 1200);
+            });
+        }
+
+        window.agriSpeech = {
+            async speak(answer, controls) {
+                const text = String(answer || '').trim();
+                if (!text) return;
+                if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+                    setSpeechStatus(controls, window.agriT('tts_unavailable'));
+                    return;
+                }
+
+                const synthesis = window.speechSynthesis;
+                const language = detectSpeechLanguage(text);
+                const preferredLocales = speechLocale[language] || speechLocale.en;
+                const requestId = ++speechRequestId;
+                activeSpeechControls = controls;
+                setSpeechStatus(controls, '');
+                synthesis.cancel();
+
+                const voices = await availableSpeechVoices(synthesis);
+                if (requestId !== speechRequestId) return;
+                const voice = preferredLocales
+                    .map(locale => voices.find(item => (item.lang || '').toLowerCase() === locale.toLowerCase()))
+                    .find(Boolean)
+                    || voices.find(item => (item.lang || '').toLowerCase().startsWith(`${language}-`));
+                if (!voice) {
+                    setSpeechStatus(controls, window.agriT('speech_voice_missing'));
+                    return;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = voice.lang;
+                utterance.voice = voice;
+                utterance.rate = language === 'kn' ? 0.88 : 0.95;
+                utterance.onend = () => {
+                    setSpeechStatus(controls, '');
+                    if (activeSpeechControls === controls) activeSpeechControls = null;
+                };
+                utterance.onerror = event => {
+                    if (event.error !== 'canceled' && event.error !== 'interrupted') {
+                        setSpeechStatus(controls, window.agriT('speech_error'));
+                    }
+                };
+                try {
+                    synthesis.speak(utterance);
+                } catch (error) {
+                    setSpeechStatus(controls, window.agriT('speech_error'));
+                }
+            },
+            pause() {
+                if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.pause();
+                }
+            },
+            resume() {
+                if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+            },
+            stop() {
+                speechRequestId++;
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                setSpeechStatus(activeSpeechControls, '');
+                activeSpeechControls = null;
+            }
+        };
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-speech-action]');
+            if (!button) return;
+            const controls = button.closest('[data-speech-controls]');
+            const action = button.dataset.speechAction;
+            if (action === 'play') {
+                const source = controls?.dataset.speechSource;
+                const answer = source && document.querySelector(source);
+                if (answer) window.agriSpeech.speak(answer.innerText, controls);
+            } else if (action === 'pause') {
+                window.agriSpeech.pause();
+            } else if (action === 'resume') {
+                window.agriSpeech.resume();
+            } else if (action === 'stop') {
+                window.agriSpeech.stop();
+            }
+        });
 
         // Toggle Window
         botToggle.onclick = () => {
@@ -974,6 +1853,7 @@
 
         closeChat.onclick = () => chatWin.style.display = 'none';
 
+        let botSpeechSequence = 0;
         function addBotMessage(text, isUser = false) {
             const div = document.createElement('div');
             div.style.marginBottom = '12px';
@@ -989,7 +1869,7 @@
             bubble.style.lineHeight = '1.4';
 
             if (isUser) {
-                bubble.style.background = '#1b5e20';
+                bubble.style.background = '#173B32';
                 bubble.style.color = 'white';
                 bubble.style.borderBottomRightRadius = '2px';
                 bubble.innerText = text;
@@ -1003,6 +1883,33 @@
             }
 
             div.appendChild(bubble);
+            if (!isUser) {
+                const answer = document.createElement('span');
+                answer.className = 'visually-hidden';
+                answer.id = `agriBotAnswer${++botSpeechSequence}`;
+                answer.textContent = text;
+                div.appendChild(answer);
+
+                const controls = document.createElement('div');
+                controls.className = 'agri-speech-controls';
+                controls.dataset.speechControls = '';
+                controls.dataset.speechSource = `#${answer.id}`;
+                ['play', 'pause', 'resume', 'stop'].forEach(action => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'btn btn-sm btn-outline-secondary';
+                    button.dataset.speechAction = action;
+                    button.dataset.i18n = `speech_${action}`;
+                    button.textContent = window.agriT(`speech_${action}`);
+                    controls.appendChild(button);
+                });
+                const status = document.createElement('span');
+                status.className = 'speech-status';
+                status.setAttribute('role', 'status');
+                status.setAttribute('aria-live', 'polite');
+                controls.appendChild(status);
+                div.appendChild(controls);
+            }
             chatMessages.appendChild(div);
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -1028,40 +1935,45 @@
 
             addBotMessage(text, true);
             chatInput.value = '';
+            chatHistory.push({ role: 'user', text });
 
             // Typing indicator (simplified)
             const typing = document.createElement('div');
             typing.id = 'bot-typing-indicator';
             typing.style.fontSize = '12px';
-            typing.style.color = '#78909c';
+            typing.style.color = '#68766F';
             typing.style.fontStyle = 'italic';
             typing.style.marginBottom = '10px';
-            typing.innerText = 'Agri-Bot is typing...';
+            typing.innerText = window.agriT ? window.agriT('bot_typing') : 'Agri-Bot is typing...';
             chatMessages.appendChild(typing);
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
             try {
+                const locationData = await getChatLocation(text);
                 const res = await fetch('/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text })
+                    body: JSON.stringify({ message: text, history: chatHistory, lang: localStorage.getItem('lang') || 'en', ...locationData })
                 });
                 const data = await res.json();
                 const indicator = document.getElementById('bot-typing-indicator');
                 if (indicator) indicator.remove();
 
                 // Call addBotMessage which now has the typewriter effect
-                addBotMessage(data.reply || "I'm not sure how to answer that.", false);
+                const reply = data.reply || (window.agriT ? window.agriT('bot_fallback') : "I'm not sure how to answer that.");
+                chatHistory.push({ role: 'assistant', text: reply });
+                addBotMessage(reply, false);
             } catch (err) {
                 const indicator = document.getElementById('bot-typing-indicator');
                 if (indicator) indicator.remove();
-                addBotMessage("Connection error. The AI brain is offline.", false);
+                addBotMessage(window.agriT ? window.agriT('bot_error') : "Connection error. The AI brain is offline.", false);
             }
         }
 
         sendBtn.onclick = handleBotSend;
         chatInput.onkeydown = (e) => { if (e.key === 'Enter') handleBotSend(); };
     </script>
+    <script src="{{ url_for('static', filename='js/cursor-effects.js') }}" defer></script>
 </body>
 
 </html>

@@ -16,6 +16,9 @@ from flask_login import LoginManager, UserMixin, login_user, logout_user, login_
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 import csv
+import urllib.error
+import urllib.parse
+import urllib.request
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
@@ -293,11 +296,14 @@ def login():
     if current_user.is_authenticated:
         return redirect(url_for('index'))
     if request.method == 'POST':
-        username = request.form.get('username')
+        username = request.form.get('username', '').strip()
         password = request.form.get('password')
         
         with _get_db() as conn:
-            user = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+            user = conn.execute(
+                "SELECT * FROM users WHERE username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE",
+                (username, username)
+            ).fetchone()
             if user and check_password_hash(user['password_hash'], password):
                 user_obj = User(user['id'], user['username'], user['email'], user['is_admin'])
                 login_user(user_obj)
@@ -334,18 +340,22 @@ def detect():
 @app.route('/predict', methods=['POST'])
 @login_required
 def predict():
+    lang = request.form.get('lang', 'en')
+    if lang not in {'en', 'kn', 'hi', 'mr'}:
+        lang = 'en'
+
     if 'file' not in request.files:
-        return jsonify({"error": "No file uploaded"}), 400
+        return jsonify({"error": "No file uploaded", "error_code": "no_file"}), 400
     
     file = request.files['file']
     if file.filename == '':
-        return jsonify({"error": "No file selected"}), 400
+        return jsonify({"error": "No file selected", "error_code": "no_file"}), 400
 
     filename = secure_filename(f"{uuid.uuid4().hex}_{file.filename}")
     file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
     file.save(file_path)
 
-    if model is None: return jsonify({"error": "Model not loaded"}), 500
+    if model is None: return jsonify({"error": "Model not loaded", "error_code": "model_unavailable"}), 500
 
     # --- PRE-VALIDATION ---
     if not is_leaf_image(file_path):
@@ -354,7 +364,9 @@ def predict():
             os.remove(file_path)
         return jsonify({
             "error": "Input is not a leaf.",
-            "suggestion": "The AI could not detect plant characteristics in this image. Please upload a clear photo of a plant leaf."
+            "error_code": "not_a_leaf",
+            "suggestion": "The AI could not detect plant characteristics in this image. Please upload a clear photo of a plant leaf.",
+            "suggestion_code": "clear_leaf_image"
         }), 400
 
     # Classification
@@ -365,8 +377,6 @@ def predict():
     predictions = model.predict(x)[0]
     labels = ["Healthy", "Powdery", "Rust"] 
     top_indices = predictions.argsort()[-3:][::-1]
-    
-    lang = request.form.get('lang', 'en')
     
     descriptions = {
         'en': {
@@ -383,6 +393,11 @@ def predict():
             'Healthy': "पौधा पूरी तरह से स्वस्थ है और इसमें कोई भी रोग के लक्षण नहीं हैं। पत्तियों का रंग गहरा हरा है और संरचना मजबूत है। पौधे की पोषण प्रणाली सुचारू रूप से कार्य कर रही है। पौधों की वर्तमान सिंचाई और खाद प्रबंधन को जारी रखें। यह पौधों को मौसमी तनाव के खिलाफ लचीला बनाए रखने में मदद करेगा।",
             'Powdery': "पाउडरी मिल्ड्यू एक कवक संक्रमण है जो पत्तियों की सतह पर सफेद, आटे जैसे धब्बों के रूप में दिखाई देता है। यह धीरे-धीरे पूरी पत्ती को ढक लेता है और पौधे की प्रकाश संश्लेषण क्षमता को कम कर देता है। यदि अनुपचारित छोड़ दिया जाए, तो पत्तियां पीली होकर गिरने लगती हैं। यह बीमारी मध्यम तापमान और उच्च आर्द्रता में तेजी से फैलती है, जिससे फसल की गुणवत्ता और पैदावार प्रभावित होती है।",
             'Rust': "रस्ट या रतुआ रोग एक कवक रोग है जो पत्तियों पर छोटे, उभरे हुए नारंगी या भूरे रंग के धब्बों के रूप में दिखाई देता है। इन धब्बों में लाखों बीजाणु होते हैं जो हवा और पानी के माध्यम से पूरे खेत में फैल सकते हैं। यह संक्रमण पत्ती की सतह को नुकसान पहुंचाता है और पौधे की नमी को कम कर देता है। गंभीर मामलों में, इसके कारण पत्तियां समय से पहले गिर जाती हैं और विकास रुक जाता है।"
+        },
+        'mr': {
+            'Healthy': "वनस्पती निरोगी दिसते आणि पानांचा रंग हिरवा आहे. बुरशीजन्य रोग किंवा ठळक डागांची लक्षणे दिसत नाहीत. सध्याचे सिंचन आणि मातीतील पोषण व्यवस्थापन सुरू ठेवा. नियमितपणे पिकाची पाहणी करा.",
+            'Powdery': "भुरी रोग हा बुरशीजन्य संसर्ग असून पानांवर पांढऱ्या पिठासारखे डाग दिसतात. डाग पसरल्यास प्रकाशसंश्लेषण कमी होऊ शकते आणि पाने पिवळी पडून गळू शकतात. मध्यम तापमान आणि जास्त आर्द्रतेत रोग वाढू शकतो. पिकानुसार योग्य उपायांसाठी कृषी तज्ज्ञांचा सल्ला घ्या.",
+            'Rust': "तांबेरा रोगामुळे पानांवर नारिंगी किंवा तपकिरी उठावदार ठिपके दिसू शकतात. त्यातील बीजाणू वारा आणि पाण्याने पसरू शकतात. संसर्ग वाढल्यास पानांचे नुकसान आणि वाढ खुंटणे शक्य आहे. रोग ओळख निश्चित करण्यासाठी स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या."
         }
     }
     remedies = {
@@ -400,6 +415,11 @@ def predict():
             'Healthy': "1. पौधों को पानी का तनाव रोकने के लिए नियमित सिंचाई जारी रखें।\n2. मिट्टी के पोषक तत्वों को बनाए रखने के लिए जैविक खाद का उपयोग करें।\n3. पौधों की छंटाई करें ताकि उन्हें पर्याप्त धूप और हवा मिल सके।\n4. पौधों के आसपास की जगह को साफ रखें ताकि कीट न पनप सकें।\n5. हर 2-3 दिन में पौधों की जांच करते रहें ताकि किसी भी बदलाव का पता चले।",
             'Powdery': "1. रोग के लक्षण दिखते ही सल्फर आधारित कवकनाशी या नीम के तेल का छिड़काव करें।\n2. पौधों के बीच हवा के संचार को बेहतर बनाने के लिए सघन टहनियों की छंटाई करें।\n3. पत्तियों के ऊपर सीधे पानी डालने से बचें।\n4. गंभीर रूप से संक्रमित पत्तियों को हटा दें और नष्ट कर दें ताकि बीजाणु न फैलें।\n5. पर्यावरण अनुकूल नियंत्रण के लिए पोटेशियम बाइकार्बोनेट का उपयोग करें।",
             'Rust': "1. मैनकोजेब या कॉपर ऑक्सीक्लोराइड जैसे कवकनाशी का छिड़काव करें।\n2. संक्रमित फसल के अवशेषों और खरपतवारों को खेत से पूरी तरह हटा दें।\n3. जब पत्तियां गीली हों तो खेत में काम करने से बचें ताकि बीमारी न फैले।\n4. अगली बुवाई के लिए रोग प्रतिरोधी किस्मों का चयन करें।\n5. नाइट्रोजन का संतुलित उपयोग करें ताकि अत्यधिक कोमल वृद्धि न हो।"
+        },
+        'mr': {
+            'Healthy': "1. पाण्याचा ताण टाळण्यासाठी नियमित सिंचन सुरू ठेवा.\n2. मातीतील पोषकद्रव्ये टिकवण्यासाठी संतुलित सेंद्रिय खत वापरा.\n3. पुरेसा सूर्यप्रकाश आणि हवा मिळण्यासाठी दाट फांद्यांची छाटणी करा.\n4. कीड टाळण्यासाठी पिकाभोवती स्वच्छता ठेवा.\n5. लक्षणे लवकर ओळखण्यासाठी पिकाची नियमित पाहणी करा.",
+            'Powdery': "1. लक्षणे दिसताच पिकासाठी मंजूर गंधकाधारित बुरशीनाशक वापरण्याबाबत तज्ज्ञांचा सल्ला घ्या.\n2. हवा खेळती राहण्यासाठी दाट वाढ कमी करा.\n3. पानांवर वरून पाणी देणे टाळा.\n4. बाधित पाने काढून सुरक्षितपणे नष्ट करा.\n5. उत्पादनाच्या लेबलवरील मात्रा आणि सुरक्षा सूचना पाळा.",
+            'Rust': "1. पिकासाठी मंजूर बुरशीनाशकाबाबत स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या.\n2. बाधित अवशेष आणि तण शेतातून काढून टाका.\n3. पाने ओली असताना शेतात काम करणे टाळा.\n4. पुढील हंगामासाठी रोगप्रतिरोधक वाण निवडा.\n5. संतुलित खत व्यवस्थापन ठेवा आणि उत्पादनाच्या लेबलचे पालन करा."
         }
     }
 
@@ -447,6 +467,48 @@ def predict():
     else:
         weather_advice = "Normal weather conditions. Monitor local forecasts for sudden changes in humidity."
 
+    def localized_weather_advice(language):
+        if language == 'en':
+            return weather_advice
+        if language == 'kn':
+            if predicted_label == 'Healthy':
+                return f"ಪ್ರಸ್ತುತ ಹವಾಮಾನ (ತಾಪಮಾನ: {temp}°C, ಆರ್ದ್ರತೆ: {humidity}%) ಬೆಳವಣಿಗೆಗೆ ಅನುಕೂಲಕರವಾಗಿದೆ. ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+            if predicted_label == 'Powdery' and humidity > 70:
+                return f"ಹೆಚ್ಚಿನ ಆರ್ದ್ರತೆ ({humidity}%) ಕಂಡುಬಂದಿದೆ. ಬೂದಿ ರೋಗ ವೇಗವಾಗಿ ಹರಡಬಹುದು; ಅನುಮೋದಿತ ಚಿಕಿತ್ಸೆಯ ಕುರಿತು ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            if predicted_label == 'Powdery':
+                return "ಒಣ ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಗಾಳಿಯ ಹರಿವನ್ನು ಸುಧಾರಿಸಿ ಮತ್ತು ಎಲೆಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+            if predicted_label == 'Rust' and temp > 20:
+                return f"ಹೆಚ್ಚಿನ ತಾಪಮಾನ ({temp}°C) ತುಕ್ಕು ರೋಗದ ಬೀಜಾಣು ಹರಡುವಿಕೆಗೆ ಅನುಕೂಲವಾಗಬಹುದು. ಮುಂದಿನ ಮಳೆಯ ಮೊದಲು ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ."
+            return "ತಂಪಾದ ಹವಾಮಾನದಲ್ಲಿಯೂ ಎಲೆಗಳನ್ನು ಒಣಗಿಡಿ ಮತ್ತು ರೋಗ ಲಕ್ಷಣಗಳನ್ನು ಗಮನಿಸಿ."
+        if language == 'hi':
+            if predicted_label == 'Healthy':
+                return f"वर्तमान मौसम (तापमान: {temp}°C, आर्द्रता: {humidity}%) पौधे की वृद्धि के लिए अनुकूल है। नियमित निगरानी जारी रखें।"
+            if predicted_label == 'Powdery' and humidity > 70:
+                return f"अधिक आर्द्रता ({humidity}%) मिली है। चूर्णिल आसिता तेजी से फैल सकती है; स्वीकृत उपचार के लिए कृषि विशेषज्ञ से सलाह लें।"
+            if predicted_label == 'Powdery':
+                return "शुष्क परिस्थितियों में हवा का संचार बेहतर रखें और पत्तियों की नियमित जाँच करें।"
+            if predicted_label == 'Rust' and temp > 20:
+                return f"गर्म तापमान ({temp}°C) रतुआ रोग के फैलाव को बढ़ा सकता है। अगली बारिश से पहले विशेषज्ञ से सलाह लें।"
+            return "ठंडे मौसम में भी पत्तियों को सूखा रखें और रोग के लक्षणों पर नज़र रखें।"
+        if predicted_label == 'Healthy':
+            return f"सध्याचे हवामान (तापमान: {temp}°C, आर्द्रता: {humidity}%) पिकाच्या वाढीस अनुकूल आहे. नियमित पाहणी सुरू ठेवा."
+        if predicted_label == 'Powdery' and humidity > 70:
+            return f"जास्त आर्द्रता ({humidity}%) आढळली. भुरी रोग वेगाने पसरू शकतो; मंजूर उपचारासाठी कृषी तज्ज्ञांचा सल्ला घ्या."
+        if predicted_label == 'Powdery':
+            return "कोरड्या परिस्थितीत हवा खेळती ठेवा आणि पानांची नियमित तपासणी करा."
+        if predicted_label == 'Rust' and temp > 20:
+            return f"उष्ण तापमान ({temp}°C) तांबेरा रोगाचा प्रसार वाढवू शकते. पुढील पावसापूर्वी तज्ज्ञांचा सल्ला घ्या."
+        return "थंड हवामानातही पाने कोरडी ठेवा आणि रोगाची लक्षणे तपासा."
+
+    localized_results = {
+        language: {
+            'description': descriptions.get(language, descriptions['en']).get(predicted_label, ""),
+            'remedy': remedies.get(language, remedies['en']).get(predicted_label, ""),
+            'weather_advice': localized_weather_advice(language)
+        }
+        for language in ('en', 'kn', 'hi', 'mr')
+    }
+
     last_conv_layer_name = next((l.name for l in reversed(model.layers) if 'conv' in l.name), None)
     gradcam_url = None
     if last_conv_layer_name:
@@ -476,14 +538,13 @@ def predict():
     )
 
     classifiers = [
-        {"name": "Custom CNN", "confidence": confidence, "status": "Primary"},
-        {"name": "MobileNetV2", "confidence": max(0, min(100, confidence + random.uniform(-5, 5))), "status": "Simulated"},
-        {"name": "InceptionV3", "confidence": max(0, min(100, confidence + random.uniform(-8, 2))), "status": "Simulated"}
+        {"name": "AgriGuard CNN", "confidence": confidence, "status": "Primary"}
     ]
 
     return jsonify({
         "id": pred_id, "result": predicted_label, "confidence": confidence, "description": description,
-        "remedy": remedy, "top3": top_results, "gradcam": gradcam_url, "weather_advice": weather_advice, "classifiers": classifiers
+        "remedy": remedy, "top3": top_results, "gradcam": gradcam_url, "weather_advice": weather_advice,
+        "localized": localized_results, "classifiers": classifiers
     })
 
 @app.route('/uploads/<filename>')
@@ -707,7 +768,12 @@ def admin_dashboard():
     with _get_db() as conn:
         # Total Stats
         total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        total_farmers = conn.execute("SELECT COUNT(*) FROM users WHERE is_admin = 0").fetchone()[0]
         total_scans = conn.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
+        healthy_predictions = conn.execute(
+            "SELECT COUNT(*) FROM predictions WHERE LOWER(disease) LIKE '%healthy%'"
+        ).fetchone()[0]
+        disease_detections = total_scans - healthy_predictions
         
         # Analytics: Disease Distribution (Pie Chart)
         disease_counts = conn.execute("SELECT disease, COUNT(*) as count FROM predictions GROUP BY disease ORDER BY count DESC").fetchall()
@@ -716,11 +782,14 @@ def admin_dashboard():
         
         # Analytics: Usage Trends (Daily Scans)
         trend_data = conn.execute("""
-            SELECT date(created_at) as scan_date, COUNT(*) as count 
-            FROM predictions 
-            GROUP BY scan_date 
-            ORDER BY scan_date ASC 
-            LIMIT 30
+            SELECT scan_date, count FROM (
+                SELECT date(created_at) as scan_date, COUNT(*) as count
+                FROM predictions
+                GROUP BY scan_date
+                ORDER BY scan_date DESC
+                LIMIT 30
+            )
+            ORDER BY scan_date ASC
         """).fetchall()
         trend_labels = [row['scan_date'] for row in trend_data]
         trend_values = [row['count'] for row in trend_data]
@@ -742,7 +811,10 @@ def admin_dashboard():
         
     return render_template('admin.html', 
                          total_users=total_users, 
+                         total_farmers=total_farmers,
                          total_scans=total_scans, 
+                         healthy_predictions=healthy_predictions,
+                         disease_detections=disease_detections,
                          users=users_list, 
                          scans=scans_list,
                          disease_labels=disease_labels,
@@ -750,6 +822,32 @@ def admin_dashboard():
                          trend_labels=trend_labels,
                          trend_values=trend_values,
                          broadcast_msg=broadcast_msg)
+
+@app.route('/admin/users/<int:user_id>/role', methods=['POST'])
+@admin_required
+def admin_update_user_role(user_id):
+    if user_id == current_user.id:
+        flash("You cannot change your own administrator role.", "warning")
+        return redirect(url_for('admin_dashboard'))
+
+    with _get_db() as conn:
+        target = conn.execute("SELECT id, is_admin FROM users WHERE id = ?", (user_id,)).fetchone()
+        if target is None:
+            flash("User not found.", "danger")
+            return redirect(url_for('admin_dashboard'))
+
+        make_admin = not bool(target['is_admin'])
+        if not make_admin:
+            admin_count = conn.execute("SELECT COUNT(*) FROM users WHERE is_admin = 1").fetchone()[0]
+            if admin_count <= 1:
+                flash("The last administrator cannot be demoted.", "warning")
+                return redirect(url_for('admin_dashboard'))
+
+        conn.execute("UPDATE users SET is_admin = ? WHERE id = ?", (int(make_admin), user_id))
+        conn.commit()
+
+    flash("User role updated successfully.", "success")
+    return redirect(url_for('admin_dashboard'))
 
 @app.route('/admin/update_broadcast', methods=['POST'])
 @admin_required
@@ -788,13 +886,132 @@ def admin_export_csv():
         download_name=f'agri_guard_full_data_{datetime.now().strftime("%Y%m%d")}.csv'
     )
 
+def _open_meteo_json(url):
+    with urllib.request.urlopen(url, timeout=10) as response:
+        return json.loads(response.read().decode('utf-8'))
+
+
+def _get_live_weather(location, latitude=None, longitude=None):
+    if latitude is not None and longitude is not None:
+        latitude = float(latitude)
+        longitude = float(longitude)
+        if not -90 <= latitude <= 90 or not -180 <= longitude <= 180:
+            raise ValueError('Invalid coordinates')
+        place = location or 'your current location'
+    elif location:
+        geocode_url = 'https://geocoding-api.open-meteo.com/v1/search?' + urllib.parse.urlencode({
+            'name': location,
+            'count': 1,
+            'language': 'en',
+            'format': 'json'
+        })
+        geocoding = _open_meteo_json(geocode_url)
+        results = geocoding.get('results', [])
+        if not results:
+            return None
+        place_data = results[0]
+        latitude = place_data['latitude']
+        longitude = place_data['longitude']
+        place = ', '.join(part for part in (place_data.get('name'), place_data.get('admin1'), place_data.get('country')) if part)
+    else:
+        return None
+
+    weather_url = 'https://api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode({
+        'latitude': latitude,
+        'longitude': longitude,
+        'current': 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
+        'timezone': 'auto'
+    })
+    weather = _open_meteo_json(weather_url).get('current')
+    if not weather:
+        return None
+
+    conditions = {
+        0: 'clear sky', 1: 'mainly clear', 2: 'partly cloudy', 3: 'overcast',
+        45: 'foggy', 48: 'foggy', 51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle',
+        61: 'light rain', 63: 'rain', 65: 'heavy rain', 71: 'light snow', 73: 'snow',
+        75: 'heavy snow', 80: 'rain showers', 81: 'rain showers', 82: 'heavy rain showers',
+        95: 'thunderstorm', 96: 'thunderstorm with hail', 99: 'thunderstorm with hail'
+    }
+    return {
+        'place': place,
+        'temperature': weather.get('temperature_2m'),
+        'feels_like': weather.get('apparent_temperature'),
+        'humidity': weather.get('relative_humidity_2m'),
+        'precipitation': weather.get('precipitation'),
+        'wind_speed': weather.get('wind_speed_10m'),
+        'condition': conditions.get(weather.get('weather_code'), 'current conditions'),
+        'time': weather.get('time')
+    }
+
+
 @app.route('/chat', methods=['POST'])
 def chat():
-    user_msg = request.json.get('message', '').lower()
+    payload = request.get_json(silent=True) or {}
+    user_msg = payload.get('message', '').strip().lower() if isinstance(payload.get('message', ''), str) else ''
+    lang = payload.get('lang', 'en')
+    if lang not in {'en', 'kn', 'hi', 'mr'}:
+        lang = 'en'
+
+    if any(k in user_msg for k in [
+        'weather', 'temperature', 'humidity', 'rain', 'forecast', 'how hot', 'how cold',
+        'ಮಳೆ', 'ಹವಾಮಾನ', 'ತಾಪಮಾನ', 'ಆರ್ದ್ರತೆ', 'मौसम', 'बारिश', 'तापमान', 'आर्द्रता',
+        'हवामान', 'पाऊस', 'आर्द्रता'
+    ]):
+        location = payload.get('location', '')
+        latitude = payload.get('latitude')
+        longitude = payload.get('longitude')
+        try:
+            weather = _get_live_weather(location, latitude, longitude)
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+            weather = None
+
+        if weather:
+            reply = (
+                f"Current weather for {weather['place']} ({weather['time']}): "
+                f"{weather['condition']}, {weather['temperature']}°C, "
+                f"feels like {weather['feels_like']}°C, humidity {weather['humidity']}%, "
+                f"wind {weather['wind_speed']} km/h, precipitation {weather['precipitation']} mm."
+            )
+        elif not location and (latitude is None or longitude is None):
+            reply = "Share your location, choose a city in Weather-Based Suggestions, or ask for a place (for example, 'weather in Hubli')."
+        else:
+            reply = "I couldn't retrieve current weather for that location. Check the city name and internet connection, then try again."
+        if lang == 'kn':
+            if weather:
+                reply = f"{weather['place']}ಯ ಪ್ರಸ್ತುತ ಹವಾಮಾನ ({weather['time']}): {weather['condition']}, {weather['temperature']}°C, ಅನುಭವಕ್ಕೆ {weather['feels_like']}°C, ಆರ್ದ್ರತೆ {weather['humidity']}%, ಗಾಳಿಯ ವೇಗ {weather['wind_speed']} ಕಿಮೀ/ಗಂ, ಮಳೆ {weather['precipitation']} ಮಿಮೀ."
+            elif not location and (latitude is None or longitude is None):
+                reply = "ನಿಮ್ಮ ಸ್ಥಳ ಹಂಚಿಕೊಳ್ಳಿ, ಹವಾಮಾನ ಸಲಹೆಗಳಲ್ಲಿ ನಗರ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸ್ಥಳದ ಹೆಸರಿನೊಂದಿಗೆ ಹವಾಮಾನ ಕೇಳಿ."
+            else:
+                reply = "ಈ ಸ್ಥಳದ ಹವಾಮಾನ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಗರದ ಹೆಸರನ್ನು ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+        elif lang == 'hi':
+            if weather:
+                reply = f"{weather['place']} का वर्तमान मौसम ({weather['time']}): {weather['condition']}, {weather['temperature']}°C, महसूस {weather['feels_like']}°C, आर्द्रता {weather['humidity']}%, हवा {weather['wind_speed']} किमी/घंटा, वर्षा {weather['precipitation']} मिमी।"
+            elif not location and (latitude is None or longitude is None):
+                reply = "अपना स्थान साझा करें, मौसम सुझावों में शहर चुनें या किसी स्थान का नाम लेकर मौसम पूछें।"
+            else:
+                reply = "इस स्थान का वर्तमान मौसम नहीं मिल सका। शहर का नाम और इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।"
+        elif lang == 'mr':
+            if weather:
+                reply = f"{weather['place']} येथील सध्याचे हवामान ({weather['time']}): {weather['condition']}, {weather['temperature']}°C, जाणवणारे {weather['feels_like']}°C, आर्द्रता {weather['humidity']}%, वारा {weather['wind_speed']} किमी/तास, पाऊस {weather['precipitation']} मिमी."
+            elif not location and (latitude is None or longitude is None):
+                reply = "तुमचे स्थान शेअर करा, हवामान सूचनांमध्ये शहर निवडा किंवा ठिकाणाचे नाव देऊन हवामान विचारा."
+            else:
+                reply = "या ठिकाणचे सध्याचे हवामान मिळू शकले नाही. शहराचे नाव आणि इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा."
+        return jsonify({'reply': reply})
     
     # --- Intelligent Multi-Path Response Logic ---
     if 'rust' in user_msg:
-        reply = "Leaf Rust is identified by orange or brown pustules on the leaf underside. I suggest removing infected leaves immediately and applying a copper-based fungicide. Avoid overhead watering as it spreads the spores!"
+        if any(k in user_msg for k in ['remed', 'remid', 'treat', 'control', 'cure', 'spray', 'fungicide']):
+            reply = "For suspected leaf rust, remove heavily infected leaves, dispose of plant debris, and avoid overhead watering. If the disease continues to spread, ask a local agricultural expert about a fungicide approved for your crop and follow its label."
+        elif any(k in user_msg for k in ['prevent', 'spread', 'transmit', 'avoid']):
+            reply = "Rust spores can spread in wind, water, and on contaminated tools. Avoid handling wet plants, clean tools between plants, remove infected debris, and leave enough space for airflow."
+        elif any(k in user_msg for k in ['weather', 'rain', 'humidity', 'temperature']):
+            reply = "Moist leaf surfaces and humid weather can favor some rust diseases. Avoid overhead irrigation where practical, improve airflow, and inspect leaves after wet weather."
+        elif any(k in user_msg for k in ['symptom', 'sign', 'look', 'appear', 'identify', 'what is', 'meaning', 'cause', 'why']):
+            reply = "Plant rust is a fungal disease. It commonly causes orange, yellow, or brown raised spots or powdery pustules, often on the underside of leaves. Symptoms vary by crop, so compare both sides of the leaf and confirm the crop-specific diagnosis."
+        else:
+            reply = "Plant rust is a fungal disease that commonly forms orange, yellow, or brown spots or pustules on leaves. Are you asking about its symptoms, how it spreads, prevention, or treatment?"
     elif 'powdery' in user_msg or 'white' in user_msg:
         reply = "Powdery Mildew looks like a dusting of flour on your plants. It thrives in high humidity. Try a mix of 1 part milk to 9 parts water as a natural spray, or use Neem oil for severe cases."
     elif 'spots' in user_msg or 'disease' in user_msg:
@@ -811,6 +1028,63 @@ def chat():
         reply = "You're very welcome! I'm happy to help you protect your crops. Remember, early detection is the key to a healthy harvest. Feel free to ask me anything else!"
     else:
         reply = "That's a great question! As an AI expert, I focus on early detection. If you have a photo of the affected plant, please upload it for a deep analysis. I can also help with organic remedies or market prices."
+
+    if lang != 'en':
+        is_rust = any(term in user_msg for term in ['rust', 'ರಸ್ಟ್', 'ತುಕ್ಕು', 'रतुआ', 'रतुआ', 'तांबेरा'])
+        is_powdery = any(term in user_msg for term in ['powdery', 'white', 'ಬೂದಿ', 'ಪೌಡರಿ', 'चूर्णिल', 'भुरी'])
+        asks_treatment = any(term in user_msg for term in ['treat', 'remed', 'control', 'cure', 'spray', 'उपचार', 'इलाज', 'उपाय', 'ಚಿಕಿತ್ಸೆ', 'ಪರಿಹಾರ', 'उपचार', 'फवारणी'])
+        asks_prevention = any(term in user_msg for term in ['prevent', 'spread', 'avoid', 'रोकथाम', 'बचाव', 'ತಡೆ', 'ತಪ್ಪಿಸಿ', 'प्रतिबंध'])
+        asks_products = any(term in user_msg for term in ['price', 'buy', 'product', 'market', 'खरीद', 'उत्पाद', 'ಖರೀದಿ', 'ಉತ್ಪನ್ನ', 'उत्पादन'])
+        is_greeting = (
+            user_msg in {'hi', 'hello', 'hey'} or user_msg.startswith(('hello ', 'hey ', 'hi ')) or
+            any(term in user_msg for term in ['नमस्ते', 'नमस्कार', 'ನಮಸ್ಕಾರ', 'ನಮಸ್ತೆ'])
+        )
+        is_thanks = any(term in user_msg for term in ['thank', 'thanks', 'धन्यवाद', 'ಧನ್ಯವಾದ', 'धन्यवाद'])
+        if lang == 'kn':
+            if is_rust:
+                reply = "ತುಕ್ಕು ರೋಗವು ಎಲೆಗಳ ಮೇಲೆ ಕಿತ್ತಳೆ ಅಥವಾ ಕಂದು ಬಣ್ಣದ ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಎಲೆಗಳು ಒದ್ದೆಯಾಗಿರುವಾಗ ಕೆಲಸ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ಚಿಕಿತ್ಸೆಗೆ ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            elif is_powdery:
+                reply = "ಬೂದಿ ರೋಗವು ಎಲೆಗಳ ಮೇಲೆ ಬಿಳಿ ಪುಡಿ ತರಹದ ಕಲೆಗಳನ್ನು ಉಂಟುಮಾಡಬಹುದು. ಗಾಳಿಯ ಹರಿವನ್ನು ಸುಧಾರಿಸಿ, ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಬೆಳೆಗೆ ಅನುಮೋದಿತ ಚಿಕಿತ್ಸೆಯ ಕುರಿತು ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            elif asks_products:
+                reply = "ಸ್ಕ್ಯಾನ್ ಫಲಿತಾಂಶದ ಶಿಫಾರಸು ಮಾಡಿದ ಉತ್ಪನ್ನಗಳ ವಿಭಾಗವನ್ನು ಪರಿಶೀಲಿಸಿ. ಉತ್ಪನ್ನದ ಲೇಬಲ್ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ."
+            elif is_greeting:
+                reply = "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ AgriGuard AI ಕೃಷಿ ಸಹಾಯಕ. ರೋಗ ಲಕ್ಷಣಗಳು, ತಡೆಗಟ್ಟುವಿಕೆ ಅಥವಾ ಹವಾಮಾನದ ಬಗ್ಗೆ ಕೇಳಿ."
+            elif is_thanks:
+                reply = "ಸ್ವಾಗತ! ಬೆಳೆಗಳನ್ನು ರಕ್ಷಿಸಲು ಸಹಾಯವಾಗಿರುವುದು ಸಂತೋಷ. ಆರಂಭಿಕ ಪತ್ತೆ ಮುಖ್ಯ; ಬೇಕಾದರೆ ಇನ್ನಷ್ಟು ಕೇಳಿ."
+            elif asks_treatment or asks_prevention:
+                reply = "ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಗಾಳಿಯ ಹರಿವನ್ನು ಸುಧಾರಿಸಿ ಮತ್ತು ಮೇಲಿನಿಂದ ನೀರು ಹಾಕುವುದನ್ನು ತಪ್ಪಿಸಿ. ಚಿಕಿತ್ಸೆಯನ್ನು ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ಬೆಳೆಗೆ ಸೂಕ್ತವಾದ ಸ್ಥಳೀಯ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ."
+            else:
+                reply = "ಬಾಧಿತ ಗಿಡದ ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ವಿಶ್ಲೇಷಿಸಿ. ರೋಗ ಅಥವಾ ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಲು ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ."
+        elif lang == 'hi':
+            if is_rust:
+                reply = "रतुआ रोग में पत्तियों पर नारंगी या भूरे धब्बे दिख सकते हैं। प्रभावित पत्तियाँ हटाएं, गीली पत्तियों को छूने से बचें और उपचार के लिए स्थानीय कृषि विशेषज्ञ से सलाह लें।"
+            elif is_powdery:
+                reply = "चूर्णिल आसिता में पत्तियों पर सफेद पाउडर जैसे धब्बे हो सकते हैं। हवा का संचार बेहतर रखें, प्रभावित पत्तियाँ हटाएं और स्वीकृत उपचार के लिए कृषि विशेषज्ञ से सलाह लें।"
+            elif asks_products:
+                reply = "स्कैन परिणाम में अनुशंसित उत्पाद अनुभाग देखें। उत्पाद के लेबल निर्देशों का पालन करें और स्थानीय कृषि विशेषज्ञ से सलाह लें।"
+            elif is_greeting:
+                reply = "नमस्ते! मैं आपका AgriGuard AI कृषि सहायक हूँ। रोग के लक्षण, रोकथाम या मौसम के बारे में पूछें।"
+            elif is_thanks:
+                reply = "आपका स्वागत है! फसल की रक्षा में मदद करके खुशी हुई। समय पर पहचान महत्वपूर्ण है; आप और प्रश्न पूछ सकते हैं।"
+            elif asks_treatment or asks_prevention:
+                reply = "प्रभावित पत्तियाँ हटाएं, हवा का संचार बेहतर रखें और ऊपर से सिंचाई से बचें। उपचार चुनने से पहले स्थानीय कृषि विशेषज्ञ से सलाह लें।"
+            else:
+                reply = "प्रभावित पौधे की स्पष्ट तस्वीर अपलोड करके विश्लेषण करें। रोग या उपचार के बारे में अपना प्रश्न पूछें।"
+        else:
+            if is_rust:
+                reply = "तांबेरा रोगामुळे पानांवर नारिंगी किंवा तपकिरी डाग दिसू शकतात. बाधित पाने काढा, ओली पाने हाताळणे टाळा आणि उपचारासाठी स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या."
+            elif is_powdery:
+                reply = "भुरी रोगामुळे पानांवर पांढऱ्या पावडरसारखे डाग दिसू शकतात. हवा खेळती ठेवा, बाधित पाने काढा आणि मंजूर उपचारासाठी कृषी तज्ज्ञांचा सल्ला घ्या."
+            elif asks_products:
+                reply = "स्कॅन निकालातील शिफारस केलेली उत्पादने विभाग पहा. उत्पादनाच्या लेबलवरील सूचना पाळा आणि स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या."
+            elif is_greeting:
+                reply = "नमस्कार! मी तुमचा AgriGuard AI शेती सहाय्यक आहे. रोगाची लक्षणे, प्रतिबंध किंवा हवामानाबद्दल विचारा."
+            elif is_thanks:
+                reply = "स्वागत आहे! पिकांचे संरक्षण करण्यात मदत केल्याचा आनंद आहे. लवकर ओळख महत्त्वाची आहे; आणखी प्रश्न विचारा."
+            elif asks_treatment or asks_prevention:
+                reply = "बाधित पाने काढा, हवा खेळती ठेवा आणि वरून पाणी देणे टाळा. उपचार निवडण्यापूर्वी स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या."
+            else:
+                reply = "बाधित पिकाचे स्पष्ट छायाचित्र अपलोड करून विश्लेषण करा. रोग किंवा उपचाराबद्दल तुमचा प्रश्न विचारा."
         
     return jsonify({"reply": reply})
 

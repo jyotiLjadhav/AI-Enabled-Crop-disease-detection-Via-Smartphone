@@ -1,0 +1,83 @@
+.agri-cursor {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.agri-cursor__ring,
+.agri-cursor__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border-radius: 50%;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform;
+}
+
+.agri-cursor__ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid rgba(40, 122, 88, 0.5);
+    background: rgba(91, 178, 120, 0.07);
+    box-shadow: 0 0 20px rgba(67, 164, 99, 0.16);
+    transition: width 180ms ease, height 180ms ease, margin 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.agri-cursor__dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #287A58;
+    box-shadow: 0 0 12px rgba(40, 122, 88, 0.8);
+}
+
+.agri-cursor.is-hovering .agri-cursor__ring {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-color: rgba(40, 122, 88, 0.75);
+    background: rgba(91, 178, 120, 0.13);
+}
+
+.agri-cursor__ripple {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 1px solid rgba(40, 122, 88, 0.7);
+    border-radius: 50%;
+    animation: agri-cursor-ripple 520ms ease-out forwards;
+}
+
+@keyframes agri-cursor-ripple {
+    to {
+        opacity: 0;
+        transform: scale(3.2);
+    }
+}
+
+.btn,
+.feature-card,
+.glass-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .agri-cursor {
+        display: block;
+    }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .agri-cursor {
+        display: none !important;
+    }
+}

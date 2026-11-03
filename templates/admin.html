@@ -3,64 +3,112 @@
 {% block content %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<div class="container py-5">
+<div class="container py-5 admin-page">
     <div class="row mb-4 align-items-center">
         <div class="col-md-8">
-            <h1 class="display-5 fw-bold text-success mb-0">Analytics Hub</h1>
-            <p class="text-muted">Master Control & Strategic Insights for AgriGuard AI</p>
+            <h1 class="display-5 fw-bold text-success mb-0" data-i18n="admin_title">Analytics Hub</h1>
+            <p class="text-muted" data-i18n="admin_subtitle">Master Control & Strategic Insights for AgriGuard AI</p>
         </div>
         <div class="col-md-4 text-md-end">
             <a href="{{ url_for('admin_export_csv') }}" class="btn btn-success rounded-pill px-4 shadow-sm fw-bold">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download Full CSV Report
+                <span data-i18n="admin_download">Download Full CSV Report</span>
             </a>
         </div>
     </div>
 
-    <!-- ANALYTICS WIDGETS -->
+    <div class="row g-3 mb-4 admin-stat-grid">
+        <div class="col-6 col-xl-3">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon admin-stat-icon--forest"><i class="fas fa-chart-line"></i></span>
+                <div class="admin-stat-label" data-i18n="admin_total_scans">Total Scans</div>
+                <div class="admin-stat-value">{{ total_scans }}</div>
+                <div class="admin-stat-note" data-i18n="admin_all_diagnostics">All recorded diagnostics</div>
+            </article>
+        </div>
+        <div class="col-6 col-xl-3">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon admin-stat-icon--mint"><i class="fas fa-users"></i></span>
+                <div class="admin-stat-label" data-i18n="admin_farmers">Farmers</div>
+                <div class="admin-stat-value">{{ total_farmers }}</div>
+                <div class="admin-stat-note" data-i18n="admin_registered_farmers">Registered farmer accounts</div>
+            </article>
+        </div>
+        <div class="col-6 col-xl-3">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon admin-stat-icon--healthy"><i class="fas fa-leaf"></i></span>
+                <div class="admin-stat-label" data-i18n="admin_healthy_predictions">Healthy Predictions</div>
+                <div class="admin-stat-value">{{ healthy_predictions }}</div>
+                <div class="admin-stat-note" data-i18n="admin_healthy_scans">Scans classified as healthy</div>
+            </article>
+        </div>
+        <div class="col-6 col-xl-3">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon admin-stat-icon--amber"><i class="fas fa-stethoscope"></i></span>
+                <div class="admin-stat-label" data-i18n="admin_disease_detections">Disease Detections</div>
+                <div class="admin-stat-value">{{ disease_detections }}</div>
+                <div class="admin-stat-note" data-i18n="admin_disease_scans">Scans classified with disease</div>
+            </article>
+        </div>
+    </div>
+
+    <!-- GLOBAL EXPERT ADVISORY -->
     <div class="row g-4 mb-4">
         <div class="col-md-12">
-            <div class="card border-0 shadow-sm rounded-4 p-4" style="background: #fffbe6; border: 1px solid #ffe58f !important;">
-                <div class="row align-items-center">
-                    <div class="col-md-8">
-                        <h5 class="fw-bold mb-1 text-warning-emphasis">📢 Global Expert Advisory</h5>
-                        <p class="text-muted small mb-0">Post a message that will appear on every farmer's home page instantly.</p>
-                    </div>
-                    <div class="col-md-4">
-                        <form action="{{ url_for('admin_update_broadcast') }}" method="POST" class="d-flex gap-2">
-                            <input type="text" name="broadcast_msg" class="form-control rounded-pill" value="{{ broadcast_msg }}" placeholder="Enter alert message...">
-                            <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold">Update</button>
-                        </form>
+            <div class="admin-advisory-card">
+                <div class="admin-advisory-heading">
+                    <span class="admin-advisory-icon"><i class="fas fa-bullhorn"></i></span>
+                    <div>
+                        <h5 class="fw-bold mb-1" data-i18n="admin_advisory">Global Expert Advisory</h5>
+                        <p class="small mb-0" data-i18n="admin_advisory_help">Post a message that will appear on every farmer's home page instantly.</p>
                     </div>
                 </div>
+                <form action="{{ url_for('admin_update_broadcast') }}" method="POST" class="admin-advisory-form">
+                    <div class="admin-advisory-input-wrap">
+                        <textarea id="broadcastMessage" name="broadcast_msg" class="form-control" rows="2" maxlength="500" data-i18n-placeholder="admin_alert_placeholder" placeholder="Write an announcement for all farmers...">{{ broadcast_msg }}</textarea>
+                        <span id="broadcastCount" class="admin-character-count">0 / 500</span>
+                    </div>
+                    <button type="submit" class="btn admin-primary-button">
+                        <i class="fas fa-paper-plane me-2"></i><span data-i18n="admin_publish">Publish Advisory</span>
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 
+    <!-- ANALYTICS -->
     <div class="row g-4 mb-5">
         <div class="col-md-7">
-            <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
-                <h5 class="fw-bold mb-4">Diagnostic Trends (30 Days)</h5>
-                <canvas id="trendsChart" height="250"></canvas>
+            <div class="card admin-panel-card h-100 p-4">
+                <h5 class="fw-bold mb-4" data-i18n="admin_trends">Diagnostic Trends (30 Days)</h5>
+                <div class="admin-chart-wrap"><canvas id="trendsChart"></canvas></div>
             </div>
         </div>
         <div class="col-md-5">
-            <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
-                <h5 class="fw-bold mb-4">Disease Distribution</h5>
-                <canvas id="diseaseChart" height="250"></canvas>
+            <div class="card admin-panel-card h-100 p-4">
+                <h5 class="fw-bold mb-4" data-i18n="admin_distribution">Disease Distribution</h5>
+                <div class="admin-chart-wrap admin-chart-wrap--doughnut"><canvas id="diseaseChart"></canvas></div>
             </div>
         </div>
     </div>
 
-    <!-- TABBED INTERFACE WITH SEARCH -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
-        <div class="card-header bg-white p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <!-- PREDICTION AND FARMER MANAGEMENT -->
+    <div class="card admin-panel-card overflow-hidden mb-5">
+        <div class="card-header admin-table-toolbar">
             <ul class="nav nav-pills" id="adminTabs" role="tablist">
-                <li class="nav-item"><button class="nav-link active fw-bold" id="scans-tab" data-bs-toggle="tab" data-bs-target="#scans" type="button">Scans</button></li>
-                <li class="nav-item"><button class="nav-link fw-bold" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button">Farmers</button></li>
+                <li class="nav-item"><button class="nav-link active fw-bold" id="scans-tab" data-bs-toggle="tab" data-bs-target="#scans" type="button" data-i18n="admin_scans">Scans</button></li>
+                <li class="nav-item"><button class="nav-link fw-bold" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" data-i18n="admin_farmers">Farmers</button></li>
             </ul>
-            <div class="search-box">
-                <input type="text" id="adminSearch" class="form-control rounded-pill border-0 bg-light px-4" placeholder="Search data..." style="min-width: 300px;">
+            <div class="admin-table-controls">
+                <input type="search" id="adminSearch" class="form-control" data-i18n-placeholder="admin_search" placeholder="Search records...">
+                <select id="diseaseFilter" class="form-select" aria-label="Filter by disease">
+                    <option value="" data-i18n="admin_all_diseases">All diseases</option>
+                </select>
+                <select id="pageSize" class="form-select" aria-label="Rows per page">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
             </div>
         </div>
         <div class="card-body p-0">
@@ -71,26 +119,27 @@
                         <table class="table table-hover align-middle mb-0" id="scansTable">
                             <thead class="bg-light">
                                 <tr>
-                                    <th class="ps-4">Date</th>
-                                    <th>Farmer</th>
-                                    <th>Disease</th>
-                                    <th>Confidence</th>
-                                    <th class="text-end pe-4">Action</th>
+                                    <th class="ps-4" data-i18n="date">Date</th>
+                                    <th data-i18n="admin_farmer">Farmer</th>
+                                    <th data-i18n="disease">Disease</th>
+                                    <th data-i18n="confidence">Confidence</th>
+                                    <th class="text-end pe-4" data-i18n="action">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for scan in scans %}
-                                <tr>
+                                <tr data-disease="{{ scan.disease }}">
                                     <td class="ps-4 small text-muted">{{ scan.created_at[:16] }}</td>
                                     <td class="fw-bold">{{ scan.username or 'Guest' }}</td>
                                     <td>
                                         <span class="badge {% if 'Healthy' in scan.disease %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %} border rounded-pill px-3">
-                                            {{ scan.disease }}
+                                            <span data-disease-name>{{ scan.disease }}</span>
                                         </span>
                                     </td>
-                                    <td class="small">{{ (scan.confidence * 100)|round(1) }}%</td>
+                                    {% set scan_confidence = scan.confidence or 0 %}
+                                    <td class="small fw-semibold">{{ ((scan_confidence * 100) if scan_confidence <= 1 else scan_confidence)|round(1) }}%</td>
                                     <td class="text-end pe-4">
-                                        <a href="{{ url_for('static', filename='uploads/' + scan.image_filename) }}" target="_blank" class="btn btn-sm btn-light rounded-pill px-3">View Image</a>
+                                        <a href="{{ url_for('static', filename='uploads/' + scan.image_filename) }}" target="_blank" class="btn btn-sm btn-light rounded-pill px-3" data-i18n="admin_view_image">View Image</a>
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -106,10 +155,11 @@
                             <thead class="bg-light">
                                 <tr>
                                     <th class="ps-4">ID</th>
-                                    <th>Username</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th class="text-end pe-4">Joined</th>
+                                    <th data-i18n="username">Username</th>
+                                    <th data-i18n="email_address">Email</th>
+                                    <th data-i18n="admin_role">Role</th>
+                                    <th data-i18n="admin_joined">Joined</th>
+                                    <th class="text-end pe-4" data-i18n="action">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -119,15 +169,46 @@
                                     <td class="fw-bold">{{ user.username }}</td>
                                     <td>{{ user.email or 'N/A' }}</td>
                                     <td>
-                                        <span class="badge {% if user.is_admin %}bg-danger{% else %}bg-success{% endif %} rounded-pill px-3">
-                                            {{ 'Admin' if user.is_admin else 'Farmer' }}
-                                        </span>
+                                        {% if user.is_admin %}
+                                        <span class="badge bg-danger rounded-pill px-3" data-i18n="admin_admin">Admin</span>
+                                        {% else %}
+                                        <span class="badge bg-success rounded-pill px-3" data-i18n="admin_farmer_role">Farmer</span>
+                                        {% endif %}
                                     </td>
-                                    <td class="text-end pe-4 small text-muted">{{ user.created_at[:10] }}</td>
+                                    <td class="text-end pe-4 small text-muted">{{ (user.created_at or '—')[:10] }}</td>
+                                    <td class="text-end pe-4">
+                                        {% if user.id != current_user.id %}
+                                        <form action="{{ url_for('admin_update_user_role', user_id=user.id) }}" method="POST" class="d-inline admin-role-form">
+                                            {% if user.is_admin %}
+                                            <button type="submit" class="btn btn-sm admin-role-button admin-role-button--demote" data-role-action="demote">
+                                                <i class="fas fa-user-minus me-1"></i><span data-i18n="admin_demote">Demote</span>
+                                            </button>
+                                            {% else %}
+                                            <button type="submit" class="btn btn-sm admin-role-button" data-role-action="promote">
+                                                <i class="fas fa-user-shield me-1"></i><span data-i18n="admin_promote">Promote</span>
+                                            </button>
+                                            {% endif %}
+                                        </form>
+                                        {% else %}
+                                        <span class="text-muted small" data-i18n="admin_current_user">Current account</span>
+                                        {% endif %}
+                                    </td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
+                    </div>
+                </div>
+                <div id="tableEmptyState" class="admin-empty-state" hidden>
+                    <i class="fas fa-search"></i>
+                    <span data-i18n="admin_no_results">No matching records found.</span>
+                </div>
+                <div class="admin-table-footer">
+                    <span id="tableResultsCount" class="admin-results-count"></span>
+                    <div class="admin-pagination">
+                        <button type="button" id="previousPage" class="btn btn-sm admin-page-button" data-i18n="admin_previous">Previous</button>
+                        <span id="pageIndicator" class="admin-page-indicator"></span>
+                        <button type="button" id="nextPage" class="btn btn-sm admin-page-button" data-i18n="admin_next">Next</button>
                     </div>
                 </div>
             </div>
@@ -136,39 +217,55 @@
 </div>
 
 <script>
-    // Trends Chart
-    new Chart(document.getElementById('trendsChart'), {
+    const text = key => window.agriT ? window.agriT(key) : key;
+    const rawDiseaseLabels = {{ disease_labels|tojson }};
+    const diseaseLabel = value => {
+        if (/healthy/i.test(value)) return text('healthy_leaf');
+        if (/powdery/i.test(value)) return text('powdery_mildew');
+        if (/rust/i.test(value)) return text('rust');
+        return value;
+    };
+    const trendsChart = new Chart(document.getElementById('trendsChart'), {
         type: 'line',
         data: {
             labels: {{ trend_labels|tojson }},
             datasets: [{
-                label: 'Diagnostic Scans',
+                label: text('admin_chart_scans'),
                 data: {{ trend_values|tojson }},
-                borderColor: '#2e7d32',
-                backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                borderColor: '#287A58',
+                backgroundColor: 'rgba(40, 122, 88, 0.1)',
                 fill: true,
                 tension: 0.4
             }]
         },
-        options: { responsive: true, plugins: { legend: { display: false } } }
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { intersect: false, mode: 'index' },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(23,59,50,.08)' } },
+                x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
     });
 
     // Disease Distribution Chart
-    new Chart(document.getElementById('diseaseChart'), {
+    const diseaseChart = new Chart(document.getElementById('diseaseChart'), {
         type: 'doughnut',
         data: {
-            labels: {{ disease_labels|tojson }},
+            labels: rawDiseaseLabels.map(diseaseLabel),
             datasets: [{
                 data: {{ disease_values|tojson }},
                 backgroundColor: [
-                    '#2e7d32', // Deep Green
-                    '#c62828', // Bright Red
-                    '#1565c0', // Royal Blue
-                    '#ef6c00', // Strong Orange
-                    '#6a1b9a', // Deep Purple
-                    '#00838f', // Cyan
-                    '#ad1457', // Pink/Magenta
-                    '#f9a825'  // Yellow
+                    '#173B32',
+                    '#C74747',
+                    '#287A58',
+                    '#D69A32',
+                    '#278653',
+                    '#D6A044',
+                    '#C74747',
+                    '#D69A32'
                 ],
                 borderWidth: 2,
                 borderColor: '#ffffff'
@@ -176,35 +273,162 @@
         },
         options: { 
             responsive: true, 
-            plugins: { 
-                legend: { 
+            plugins: {
+                legend: {
                     position: 'bottom',
                     labels: {
                         padding: 20,
                         usePointStyle: true,
                         font: { weight: 'bold' }
                     }
-                } 
+                },
+                tooltip: { callbacks: { label: item => ` ${item.label}: ${item.formattedValue}` } }
             },
-            cutout: '65%'
+            cutout: '68%'
         }
     });
+    window.onAgriGuardLanguageChange = () => {
+            trendsChart.data.datasets[0].label = text('admin_chart_scans');
+            trendsChart.update();
+            diseaseChart.data.labels = rawDiseaseLabels.map(diseaseLabel);
+            diseaseChart.update();
+            populateDiseaseFilter();
+            updateTable();
+    };
 
-    // Simple Table Search
-    document.getElementById('adminSearch').addEventListener('keyup', function() {
-        let value = this.value.toLowerCase();
-        document.querySelectorAll('tbody tr').forEach(row => {
-            row.style.display = row.innerText.toLowerCase().includes(value) ? '' : 'none';
-        });
-    });
+    const adminSearch = document.getElementById('adminSearch');
+    const diseaseFilter = document.getElementById('diseaseFilter');
+    const pageSize = document.getElementById('pageSize');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const resultsCount = document.getElementById('tableResultsCount');
+    const emptyState = document.getElementById('tableEmptyState');
+    let currentPage = 1;
+
+    function populateDiseaseFilter() {
+        const selected = diseaseFilter.value;
+        diseaseFilter.replaceChildren(new Option(text('admin_all_diseases'), ''));
+        const diseases = [...new Set([...document.querySelectorAll('#scansTable tbody tr')].map(row => row.dataset.disease))];
+        diseases.forEach(disease => diseaseFilter.add(new Option(diseaseLabel(disease), disease)));
+        diseaseFilter.value = diseases.includes(selected) ? selected : '';
+    }
+
+    function activeTable() {
+        return document.querySelector('#adminTabsContent .tab-pane.active table');
+    }
+
+    function updateTable() {
+        const table = activeTable();
+        const isScans = table && table.id === 'scansTable';
+        diseaseFilter.hidden = !isScans;
+        const query = adminSearch.value.trim().toLocaleLowerCase();
+        const disease = isScans ? diseaseFilter.value : '';
+        const rows = table ? [...table.querySelectorAll('tbody tr')] : [];
+        const matches = rows.filter(row =>
+            row.innerText.toLocaleLowerCase().includes(query)
+            && (!disease || row.dataset.disease === disease)
+        );
+        const size = Number(pageSize.value) || 10;
+        const pageCount = Math.max(1, Math.ceil(matches.length / size));
+        currentPage = Math.min(currentPage, pageCount);
+        const visible = new Set(matches.slice((currentPage - 1) * size, currentPage * size));
+
+        rows.forEach(row => { row.hidden = !visible.has(row); });
+        emptyState.hidden = matches.length > 0;
+        resultsCount.textContent = `${matches.length} ${text('admin_records')}`;
+        pageIndicator.textContent = `${text('admin_page')} ${currentPage} / ${pageCount}`;
+        document.getElementById('previousPage').disabled = currentPage <= 1;
+        document.getElementById('nextPage').disabled = currentPage >= pageCount;
+    }
+
+    adminSearch.addEventListener('input', () => { currentPage = 1; updateTable(); });
+    diseaseFilter.addEventListener('change', () => { currentPage = 1; updateTable(); });
+    pageSize.addEventListener('change', () => { currentPage = 1; updateTable(); });
+    document.getElementById('previousPage').addEventListener('click', () => { currentPage--; updateTable(); });
+    document.getElementById('nextPage').addEventListener('click', () => { currentPage++; updateTable(); });
+    document.getElementById('adminTabs').addEventListener('shown.bs.tab', () => { currentPage = 1; updateTable(); });
+    document.querySelectorAll('.admin-role-form').forEach(form => form.addEventListener('submit', event => {
+        const action = form.querySelector('[data-role-action]').dataset.roleAction;
+        const key = action === 'promote' ? 'admin_confirm_promote' : 'admin_confirm_demote';
+        if (!window.confirm(text(key))) event.preventDefault();
+    }));
+
+    const broadcastMessage = document.getElementById('broadcastMessage');
+    const broadcastCount = document.getElementById('broadcastCount');
+    const updateBroadcastCount = () => { broadcastCount.textContent = `${broadcastMessage.value.length} / 500`; };
+    broadcastMessage.addEventListener('input', updateBroadcastCount);
+    updateBroadcastCount();
+    populateDiseaseFilter();
+    updateTable();
 </script>
 
 <style>
-    .nav-pills .nav-link.active { background-color: #1b5e20 !important; }
-    .nav-pills .nav-link { color: #6c757d; }
-    [data-theme="dark"] .card { background: #1e293b; border: 1px solid #334155 !important; }
-    [data-theme="dark"] .bg-light { background: #334155 !important; }
-    [data-theme="dark"] .table { color: #f1f5f9; border-color: #334155; }
-    [data-theme="dark"] .nav-link { color: #94a3b8; }
+    .admin-page { --admin-forest: #173B32; --admin-green: #287A58; --admin-mint: #EAF5EE; --admin-line: #E1EAE3; color: #202B27; }
+    .admin-stat-card, .admin-panel-card { background: #fff; border: 1px solid var(--admin-line) !important; border-radius: 20px; box-shadow: 0 8px 26px rgba(23,59,50,.055); }
+    .admin-stat-card { height: 100%; min-height: 166px; padding: 22px; position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; animation: admin-enter .45s ease both; }
+    .admin-stat-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(23,59,50,.11); }
+    .admin-stat-icon { align-items: center; border-radius: 14px; display: inline-flex; height: 42px; justify-content: center; margin-bottom: 15px; width: 42px; }
+    .admin-stat-icon--forest { background: #EAF1EC; color: #173B32; }
+    .admin-stat-icon--mint { background: #E7F5EE; color: #287A58; }
+    .admin-stat-icon--healthy { background: #EAF5E9; color: #278653; }
+    .admin-stat-icon--amber { background: #FBF3E2; color: #B77B18; }
+    .admin-stat-label { color: #68766F; font-size: .82rem; font-weight: 700; }
+    .admin-stat-value { color: #173B32; font-size: 2rem; font-weight: 850; letter-spacing: -.04em; line-height: 1.2; margin-top: 4px; }
+    .admin-stat-note { color: #8A9690; font-size: .72rem; margin-top: 6px; }
+    .admin-advisory-card { align-items: center; background: linear-gradient(115deg,#F0F8F2,#F8FBF8); border: 1px solid #DCEBE0; border-radius: 20px; display: flex; gap: 24px; justify-content: space-between; padding: 24px; }
+    .admin-advisory-heading { align-items: center; display: flex; gap: 14px; min-width: 260px; }
+    .admin-advisory-heading h5 { color: #173B32; }
+    .admin-advisory-heading p { color: #68766F; }
+    .admin-advisory-icon { align-items: center; background: #DDEFE3; border-radius: 14px; color: #287A58; display: inline-flex; flex: 0 0 46px; height: 46px; justify-content: center; }
+    .admin-advisory-form { align-items: flex-start; display: flex; flex: 1; gap: 12px; }
+    .admin-advisory-input-wrap { flex: 1; position: relative; }
+    .admin-advisory-form textarea { border: 1px solid #DCE6DE; border-radius: 14px; min-height: 68px; padding: 12px 78px 12px 14px; resize: vertical; }
+    .admin-character-count { bottom: 8px; color: #8A9690; font-size: .7rem; position: absolute; right: 12px; }
+    .admin-primary-button { background: #173B32; border: 0; border-radius: 13px; color: #fff; font-weight: 750; min-height: 46px; padding: 0 18px; white-space: nowrap; }
+    .admin-primary-button:hover { background: #287A58; color: #fff; }
+    .admin-chart-wrap { height: 285px; position: relative; }
+    .admin-chart-wrap--doughnut { height: 285px; }
+    .admin-panel-card h5 { color: #173B32; }
+    .admin-table-toolbar { align-items: center; background: #fff; border-bottom: 1px solid var(--admin-line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding: 16px; }
+    .admin-table-controls { align-items: center; display: flex; flex: 1; flex-wrap: wrap; gap: 9px; justify-content: flex-end; }
+    .admin-table-controls input { max-width: 270px; min-width: 180px; }
+    .admin-table-controls select { max-width: 165px; }
+    .admin-table-controls .form-control, .admin-table-controls .form-select { border-color: var(--admin-line); border-radius: 11px; min-height: 42px; }
+    .admin-page .nav-pills { gap: 6px; }
+    .admin-page .nav-pills .nav-link { border-radius: 11px; color: #68766F; padding: 10px 15px; }
+    .admin-page .nav-pills .nav-link.active { background: #173B32 !important; color: #fff; }
+    .admin-page .table { color: #202B27; margin: 0; }
+    .admin-page .table thead th { background: #F1F7F2; border-bottom: 1px solid var(--admin-line); color: #52665B; font-size: .72rem; letter-spacing: .045em; padding-bottom: 14px; padding-top: 14px; text-transform: uppercase; white-space: nowrap; }
+    .admin-page .table tbody td { border-color: #EFF3EF; padding-bottom: 13px; padding-top: 13px; }
+    .admin-role-button, .admin-page-button { background: #EAF5EE; border: 1px solid #D8E9DD; border-radius: 9px; color: #216346; font-weight: 700; white-space: nowrap; }
+    .admin-role-button:hover, .admin-page-button:hover:not(:disabled) { background: #173B32; color: white; }
+    .admin-role-button--demote { background: #FFF4E8; border-color: #F1E0C5; color: #9A6820; }
+    .admin-table-footer { align-items: center; border-top: 1px solid var(--admin-line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 14px 18px; }
+    .admin-results-count, .admin-page-indicator { color: #68766F; font-size: .82rem; font-weight: 650; }
+    .admin-pagination { align-items: center; display: flex; gap: 10px; }
+    .admin-page-button:disabled { cursor: not-allowed; opacity: .45; }
+    .admin-empty-state { color: #68766F; padding: 36px 16px; text-align: center; }
+    .admin-empty-state i { color: #8AACA0; display: block; font-size: 1.6rem; margin-bottom: 9px; }
+    .admin-page .table-responsive { min-height: 120px; }
+    [data-theme="dark"] .admin-stat-card, [data-theme="dark"] .admin-panel-card, [data-theme="dark"] .admin-table-toolbar { background: #1E2A25; border-color: #34443B !important; }
+    [data-theme="dark"] .admin-stat-value, [data-theme="dark"] .admin-panel-card h5, [data-theme="dark"] .admin-advisory-heading h5 { color: #EAF5EE; }
+    [data-theme="dark"] .admin-stat-label, [data-theme="dark"] .admin-stat-note, [data-theme="dark"] .admin-results-count, [data-theme="dark"] .admin-page-indicator { color: #B7C7BC; }
+    [data-theme="dark"] .admin-advisory-card { background: #202F28; border-color: #34483B; }
+    [data-theme="dark"] .admin-advisory-heading p { color: #B7C7BC; }
+    [data-theme="dark"] .admin-advisory-form textarea, [data-theme="dark"] .admin-table-controls .form-control, [data-theme="dark"] .admin-table-controls .form-select { background: #18221D; border-color: #3B4D42; color: #F4F7F4; }
+    [data-theme="dark"] .admin-page .table { --bs-table-bg: #1E2A25; --bs-table-color: #F4F7F4; --bs-table-hover-bg: #26372F; color: #F4F7F4; }
+    [data-theme="dark"] .admin-page .table thead th { background: #24352C; color: #C5D7CA; }
+    [data-theme="dark"] .admin-page .table tbody td { border-color: #34443B; }
+    [data-theme="dark"] .admin-table-footer { border-color: #34443B; }
+    @keyframes admin-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 767.98px) {
+        .admin-page { padding-bottom: 2rem !important; padding-top: 2rem !important; }
+        .admin-advisory-card, .admin-advisory-form { align-items: stretch; flex-direction: column; }
+        .admin-advisory-heading { min-width: 0; }
+        .admin-table-toolbar { align-items: stretch; }
+        .admin-table-controls { justify-content: stretch; }
+        .admin-table-controls input { max-width: none; width: 100%; }
+        .admin-table-controls select { flex: 1; max-width: none; }
+        .admin-chart-wrap, .admin-chart-wrap--doughnut { height: 240px; }
+    }
 </style>
 {% endblock %}

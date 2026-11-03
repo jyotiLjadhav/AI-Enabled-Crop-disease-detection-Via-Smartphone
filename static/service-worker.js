@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plant-disease-cache-v2';
+const CACHE_NAME = 'plant-disease-cache-v17';
 
 // App shell files (available offline)
 const PRECACHE_URLS = [
@@ -10,9 +10,15 @@ const PRECACHE_URLS = [
   '/static/icons/icon-512.png',
   '/static/css/bootstrap.min.css',
   '/static/css/test.css',
+  '/static/css/botanical-theme.css',
+  '/static/css/app-polish.css',
+  '/static/css/cursor-effects.css',
+  '/static/css/home-hero.css',
   '/static/js/jquery.min.js',
   '/static/js/bootstrap.min.js',
   '/static/js/chart.umd.min.js',
+  '/static/js/home-hero-3d.js',
+  '/static/js/cursor-effects.js',
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,6 +42,9 @@ self.addEventListener('fetch', (event) => {
 
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
+
+  // Leave form submissions and API mutations to the network.
+  if (req.method !== 'GET') return;
 
   const isNavigation = req.mode === 'navigate' || (req.method === 'GET' && req.headers.get('accept')?.includes('text/html'));
 
