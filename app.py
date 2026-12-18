@@ -23,7 +23,7 @@ import urllib.request
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['DATABASE'] = 'predictions.sqlite3'
-app.config['SECRET_KEY'] = 'agri-guard-secret-key-123' # Change in production
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'local-development-only')
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 # --- AUTH LOGIC ---
@@ -117,16 +117,18 @@ def _init_db():
         if not exists:
             conn.execute("INSERT INTO settings (key, value) VALUES ('broadcast_message', 'Welcome to AgriGuard AI. Stay safe and monitor your crops!')")
             
-        # AUTO-CREATE MASTER ADMIN
-        admin_user = conn.execute("SELECT * FROM users WHERE username = 'admin'").fetchone()
-        hashed_pw = generate_password_hash('admin123')
-        if not admin_user:
-            conn.execute("INSERT INTO users (username, password_hash, is_admin, created_at) VALUES (?, ?, ?, ?)",
-                        ('admin', hashed_pw, 1, datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
-            print("Master Admin account 'admin' created successfully.")
+        admin_username = os.environ.get('ADMIN_USERNAME')
+        admin_password = os.environ.get('ADMIN_PASSWORD')
+        if admin_username and admin_password:
+            admin_user = conn.execute(
+                "SELECT * FROM users WHERE username = ?", (admin_username,)
+            ).fetchone()
         else:
-            # Force update password to admin123 just in case
-            conn.execute("UPDATE users SET password_hash = ?, is_admin = 1 WHERE username = 'admin'", (hashed_pw,))
+            admin_user = None
+        if admin_username and admin_password and not admin_user:
+            conn.execute("INSERT INTO users (username, password_hash, is_admin, created_at) VALUES (?, ?, ?, ?)",
+                        (admin_username, generate_password_hash(admin_password), 1,
+                         datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
 
 def _record_prediction(
     image_filename: str,

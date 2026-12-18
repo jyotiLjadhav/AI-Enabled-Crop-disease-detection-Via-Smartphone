@@ -158,6 +158,24 @@ Open browser:
 http://127.0.0.1:5000/
 ```
 
+## Deploy on Render
+
+This Flask application can be deployed from the included `render.yaml` Blueprint.
+
+1. Install Git LFS, then add `model.h5` to Git LFS. The model is larger than GitHub's 100 MB per-file limit:
+
+	```bash
+	git lfs install
+	git add .gitattributes
+	git add -f model.h5
+	```
+
+2. Push the project to GitHub, making sure `model.h5` is included through Git LFS.
+3. In Render, choose **New + > Blueprint**, connect the repository, and deploy.
+4. In the Render service's environment settings, set `ADMIN_USERNAME` and `ADMIN_PASSWORD` if you need an admin account. Render generates `SECRET_KEY` automatically.
+
+The free service filesystem is temporary, so uploaded images and SQLite records may be lost after a restart or redeploy. Use persistent storage before relying on retained records. TensorFlow may also need a Render instance with more memory if the free instance cannot load the model.
+
 ---
 
 # 📱 PWA Support
